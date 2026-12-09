@@ -1,0 +1,55 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · sidebar khu vực bếp. Trang đặt fnbNav = dashboard | queue | demand.
+     Sidebar cao bằng màn hình và đứng yên khi cuộn. --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/><%-- Biến ctx = context path --%>
+<%-- Giữ nguyên ngày đang xem khi bấm các mục menu: ngày của bảng tổng quan → ngày phục vụ của đơn → ?date= → ngày xem
+     gần nhất
+     (lưu trong session, chỉ là trạng thái giao diện; server vẫn kiểm tra ngày bằng FnbGuard.parseDate) --%>
+<c:set var="fnbDay" value="${not empty dashboard ? dashboard.isoDate : (not empty order.isoDate ? order.isoDate : (not empty param.date ? param.date : sessionScope.fnbChefDay))}"/><%-- Ngày đang làm việc: lấy từ bảng bếp / đơn / tham số date --%>
+<c:if test="${not empty dashboard or not empty order.isoDate or not empty param.date}"><c:set var="fnbChefDay" value="${fnbDay}" scope="session"/></c:if><%-- Nhớ ngày đang làm việc vào session (fnbChefDay) --%>
+<c:url var="fnbDashHref" value="/fnb/chef/dashboard"><c:if test="${not empty fnbDay}"><c:param name="date" value="${fnbDay}"/></c:if></c:url><%-- Địa chỉ về bảng bếp kèm ngày --%>
+<%-- Cùng kiểu với sidebar Lễ tân (reception/fragments/rc-top.jspf): thương hiệu, khu làm việc, "đang trong ca",
+     các mục chữ, thẻ cơ sở + ngày hôm nay, và tài khoản ở cuối. --%>
+<c:set var="fnbIsService" value="${fn:containsIgnoreCase(sessionScope.role, 'F&B')}"/><%-- Vai trò là F&B Staff (phục vụ) hay Chef --%>
+<aside class="fnb-side"><%-- Menu trái của màn nhân viên --%>
+  <%-- [ĐIỀU HƯỚNG] LINK logo thanh bên (về bảng điều khiển bếp)
+       → Đích            : GET /fnb/chef/dashboard?date=<fnbDay> (c:url fnbDashHref, dòng 10)
+       → Servlet xử lý   : MealPrepDashboardServlet.java doGet() dòng 60 để dựng lại bảng bếp → chef-dashboard.jsp
+       → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /fnb/chef/dashboard?date=<fnbDay> ; F12 > Network
+           thấy GET Status 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở
+           trên. --%>
+<%-- LogoNhanVien-1 → MealPrepDashboardServlet.java dòng 32 --%>  <a class="fnb-side__brand" href="${fn:escapeXml(fnbDashHref)}"><%-- Logo, bấm về bảng bếp --%>
+    <span class="fnb-side__brand-name">The Grand Haven</span><%-- Tên khách sạn --%>
+    <span class="fnb-side__sub"><fmt:message key="chef.side.staff"/><%-- VI: Vận hành nhân viên --%></span>
+  </a>
+  <p class="fnb-side__workspace"><fmt:message key="${fnbIsService ? 'chef.side.workspaceService' : 'chef.side.workspaceKitchen'}"/></p><%-- Tên khu làm việc: Phục vụ / Bếp --%>
+  <span class="fnb-shift"><fmt:message key="chef.side.onShift"/><%-- VI: Đang ca làm --%></span>
+  <nav class="fnb-side__nav" aria-label="<fmt:message key='chef.side.navLabel'/>"><%-- Danh sách mục menu --%>
+    <%-- [ĐIỀU HƯỚNG] LINK "Tổng quan"
+         → Đích            : GET /fnb/chef/dashboard (fnbDashHref)
+         → Servlet xử lý   : MealPrepDashboardServlet.java doGet() dòng 60 để dựng lại bảng bếp → chef-dashboard.jsp
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /fnb/chef/dashboard ; F12 > Network thấy GET
+             Status 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TongQuanBep-1 → MealPrepDashboardServlet.java dòng 32 --%>    <a class="${fnbNav == 'dashboard' ? 'is-active' : ''}" href="${fn:escapeXml(fnbDashHref)}" data-nav="top"><fmt:message key="chef.side.overview"/><%-- VI: Tổng quan bếp --%></a>
+    <%-- [ĐIỀU HƯỚNG] LINK "Hàng đợi"
+         → Đích            : GET /fnb/chef/dashboard#queue (cuộn tới mục hàng đợi trên cùng trang)
+         → Servlet xử lý   : MealPrepDashboardServlet.java doGet() dòng 60 để dựng lại bảng bếp → chef-dashboard.jsp
+         → Chứng minh      : bấm link → URL thêm phần #..., trang cuộn tới mục đó, KHÔNG gọi server. --%>
+<%-- HangDoi-1 → fnb-chef.js dòng 404 --%>    <a class="${fnbNav == 'queue' ? 'is-active' : ''}" href="${fn:escapeXml(fnbDashHref)}#queue" data-nav="queue"><fmt:message key="chef.side.queue"/><%-- VI: Hàng đợi chế biến --%></a>
+    <%-- [ĐIỀU HƯỚNG] LINK "Nhu cầu"
+         → Đích            : GET /fnb/chef/dashboard#demand (cuộn tới mục nhu cầu trên cùng trang)
+         → Servlet xử lý   : MealPrepDashboardServlet.java doGet() dòng 60 để dựng lại bảng bếp → chef-dashboard.jsp
+         → Chứng minh      : bấm link → URL thêm phần #..., trang cuộn tới mục đó, KHÔNG gọi server. --%>
+<%-- NhuCau-1 → fnb-chef.js dòng 404 --%>    <a class="${fnbNav == 'demand' ? 'is-active' : ''}" href="${fn:escapeXml(fnbDashHref)}#demand" data-nav="demand"><fmt:message key="chef.side.demand"/><%-- VI: Nhu cầu theo bữa --%></a>
+  </nav>
+  <div class="fnb-side__property"><%-- Thẻ cơ sở --%>
+    <span><fmt:message key="chef.side.property"/><%-- VI: Cơ sở --%></span>
+    <strong>The Grand Haven</strong><%-- Tên --%>
+    <small data-fnb-today></small><%-- Ngày hôm nay (JS ở _staff-topbar.jspf dòng 53 ghi) --%>
+  </div>
+  <%-- Tài khoản ở cuối như sidebar Lễ tân (Đăng xuất nằm ở thanh trên) --%>
+  <div class="fnb-side__user"><%-- Thẻ tài khoản --%>
+    <strong><c:out value="${empty sessionScope.user.fullName ? 'Staff' : sessionScope.user.fullName}"/></strong><%-- Tên nhân viên (session user), không có thì "Staff" --%>
+    <small><fmt:message key="${fnbIsService ? 'chef.side.roleService' : 'chef.side.roleChef'}"/></small><%-- Vai trò đã dịch --%>
+  </div>
+</aside>

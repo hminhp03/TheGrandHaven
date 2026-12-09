@@ -1,0 +1,26 @@
+{
+  "BKG-FLOW-04": {
+    "status": "Passed",
+    "date": "11/11/2026",
+    "tester": "Nhóm (kiểm thử thủ công và demo)",
+    "notes": [
+      "Kết quả theo xác nhận của nhóm ngày 11/11/2026: thanh toán thẻ qua VNPay sandbox đã được nhóm kiểm thử thủ công và chạy demo nhiều lần trước đó. Playwright không chạy lại bước này (đi qua cổng bên thứ ba và không nhập thông tin thẻ); round này không có ảnh chụp đi kèm."
+    ],
+    "evidence": [
+      "Nguồn kết quả: xác nhận của nhóm về các lần test/demo trước, không phải lần chạy của round này"
+    ],
+    "screenshots": []
+  },
+  "CHK-FLOW-04": {
+    "status": "Passed",
+    "date": "11/11/2026",
+    "tester": "Nhóm (kiểm thử thủ công và demo)",
+    "notes": [
+      "Kết quả theo xác nhận của nhóm ngày 11/11/2026: chốt hóa đơn, thanh toán, trả phòng đã được nhóm kiểm thử thủ công và chạy demo nhiều lần trước đó. Playwright không chạy lại các bước này (thanh toán qua cổng bên thứ ba, kết thúc lưu trú); round này không có ảnh chụp đi kèm. Phần hóa đơn chỉ-đọc do Playwright kiểm ở evidence."
+    ],
+    "evidence": [
+      "Nguồn kết quả: xác nhận của nhóm về các lần test/demo trước, không phải lần chạy của round này"
+    ],
+    "screenshots": []
+  }
+}

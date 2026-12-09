@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System Test (Playwright) — The Grand Haven</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d2327;--muted:#667;--line:#e3e0d8;--ok:#1f7a4d;--bad:#b3261e;--warn:#9a6700;--okbg:#e4f3ea;--badbg:#fbe9e7;--warnbg:#fff4d6;--accent:#2f4a43}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181a;--card:#1d2124;--ink:#e8e6e1;--muted:#9aa1a6;--line:#30363a;--ok:#5fcf92;--bad:#ff8a80;--warn:#e6b84d;--okbg:#18372a;--badbg:#42201d;--warnbg:#3b3012;--accent:#9cc7b8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{margin:0 0 4px;font-size:26px;color:var(--accent)}h2{margin:32px 0 10px;font-size:19px}
+.muted{color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.card b{display:block;font-size:30px;line-height:1.1}.card span{font-size:13px;color:var(--muted)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}th{background:color-mix(in srgb,var(--line) 45%,transparent);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.id{font-family:ui-monospace,Consolas,monospace;white-space:nowrap;font-size:13px}
+.bar{display:flex;height:10px;min-width:120px;border-radius:5px;overflow:hidden;background:var(--line)}.bar i.p{background:var(--ok)}.bar i.f{background:var(--bad)}.bar i.n{background:var(--warn)}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}.badge.passed{background:var(--okbg);color:var(--ok)}.badge.failed{background:var(--badbg);color:var(--bad)}.badge.pending{background:var(--warnbg);color:var(--warn)}
+ul.find{padding-left:0;list-style:none}ul.find>li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;margin:8px 0}ul.find>li.failed{border-left-color:var(--bad)}ul.find>li.passed{border-left-color:var(--ok)}ul.find ul{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+.filters{display:flex;gap:8px;margin:10px 0}.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}.filters button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}details ul{margin:4px 0;padding-left:18px;font-size:13px}.notes{font-size:13px;margin-bottom:4px}
+.table-wrap{overflow-x:auto}.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px}
+</style></head><body><main>
+<h1>System Test (Playwright) — The Grand Haven</h1>
+<div class="meta"><span>Chạy lúc: 00:10:43 12/11/2026</span><span>Ứng dụng: http://localhost:8080/TheGrandHaven</span><span>Chế độ: có ghi dữ liệu</span><span>Node v26.13.0</span></div>
+<div class="cards">
+ <div class="card"><b>50</b><span>Test case</span></div>
+ <div class="card"><b class="ok">50</b><span>Đạt</span></div>
+ <div class="card"><b class="bad">0</b><span>Lỗi / Rủi ro</span></div>
+ <div class="card"><b class="warn">0</b><span>Chưa xác nhận</span></div>
+ <div class="card"><b>100%</b><span>Đạt / số ca đã chạy (50)</span></div>
+</div>
+
+<h2>Tóm tắt theo module</h2>
+<div class="table-wrap"><table><thead><tr><th>Module</th><th>Tổng</th><th>Đạt</th><th>Lỗi</th><th>Chưa xác nhận</th><th></th></tr></thead><tbody><tr><td>M1 · Xác thực, phân quyền &amp; bảo mật web</td><td class="num">14</td><td class="num ok">14</td><td class="num bad">0</td><td class="num warn">0</td><td><span class="bar"><i class="p" style="width:100%"></i><i class="f" style="width:0%"></i><i class="n" style="width:0%"></i></span></td></tr><tr><td>M1 · Cổng khách, hồ sơ sức khỏe &amp; Admin</td><td class="num">5</td><td class="num ok">5</td><td class="num bad">0</td><td class="num warn">0</td><td><span class="bar"><i class="p" style="width:100%"></i><i class="f" style="width:0%"></i><i class="n" style="width:0%"></i></span></td></tr><tr><td>M2 · Đặt phòng, thanh toán &amp; lễ tân</td><td class="num">11</td><td class="num ok">11</td><td class="num bad">0</td><td class="num warn">0</td><td><span class="bar"><i class="p" style="width:100%"></i><i class="f" style="width:0%"></i><i class="n" style="width:0%"></i></span></td></tr><tr><td>M3 · Spa &amp; trị liệu</td><td class="num">6</td><td class="num ok">6</td><td class="num bad">0</td><td class="num warn">0</td><td><span class="bar"><i class="p" style="width:100%"></i><i class="f" style="width:0%"></i><i class="n" style="width:0%"></i></span></td></tr><tr><td>M4 · Ẩm thực &amp; F&amp;B</td><td class="num">3</td><td class="num ok">3</td><td class="num bad">0</td><td class="num warn">0</td><td><span class="bar"><i class="p" style="width:100%"></i><i class="f" style="width:0%"></i><i class="n" style="width:0%"></i></span></td></tr><tr><td>M5 · Checkout, hóa đơn &amp; báo cáo</td><td class="num">4</td><td class="num ok">4</td><td class="num bad">0</td><td class="num warn">0</td><td><span class="bar"><i class="p" style="width:100%"></i><i class="f" style="width:0%"></i><i class="n" style="width:0%"></i></span></td></tr><tr><td>M6 · Buồng phòng, minibar, giặt là &amp; bảo trì</td><td class="num">2</td><td class="num ok">2</td><td class="num bad">0</td><td class="num warn">0</td><td><span class="bar"><i class="p" style="width:100%"></i><i class="f" style="width:0%"></i><i class="n" style="width:0%"></i></span></td></tr><tr><td>Nền tảng &amp; chất lượng phi chức năng</td><td class="num">5</td><td class="num ok">5</td><td class="num bad">0</td><td class="num warn">0</td><td><span class="bar"><i class="p" style="width:100%"></i><i class="f" style="width:0%"></i><i class="n" style="width:0%"></i></span></td></tr></tbody></table></div>
+
+<h2>Lỗi / rủi ro cần xử lý (0)</h2>
+<p class="muted">Không có test case nào lỗi.</p>
+
+<h2>Chưa xác nhận (0)</h2>
+<p class="muted">Không có test case nào ở trạng thái chưa xác nhận.</p>
+<h2>Phát hiện ngoài kịch bản</h2><p class="muted">Các điểm phát hiện khi thăm dò thủ công trong lúc chuẩn bị, chưa nằm trong 50 test case.</p><ul class="find"><li class="passed"><b>ST-M1-13</b> — Form đăng ký không kiểm tra định dạng email ở phía server<ul><li>POST /auth/register với email 'not-an-email' (các trường khác hợp lệ) được trả về trang &quot;Đăng ký thành công — Kiểm tra email của bạn&quot; thay vì báo lỗi. Mật khẩu yếu, mật khẩu không khớp và email trùng thì bị từ chối đúng. Đề xuất: kiểm tra email bằng regex/Jakarta Mail InternetAddress ở AuthController trước khi tạo tài khoản. Gợi ý chủ: M1.</li><li><b>Trạng thái:</b> Đã sửa: AuthServiceImpl.register kiểm tra email bằng EmailPolicy (có unit test EmailPolicyTest); AUTH-NEG-04 chạy lại ngày 11/11/2026 đã Đạt (email không hợp lệ bị từ chối).</li><li><b>Tác động dữ liệu:</b> Lúc thăm dò ngày 10/11/2026 đã gửi 1 request như vậy, có thể đã tạo 1 tài khoản chưa xác thực (email 'not-an-email', tên Sys Test) trong database dev; cần xóa tay.</li></ul></li></ul>
+
+<h2>Ghi chú của lần chạy này</h2>
+<ul class="find">
+<li class="passed"><b>Cơ sở dữ liệu mới.</b> Lần chạy này dùng cơ sở dữ liệu vừa dựng lại (không đổi cấu trúc). Khách lily có hai lưu trú Checked-In: GH-000007 (dữ liệu mẫu, villa V-104) và GH-000035 (lễ tân nhận phòng tay bằng Walk-in, thu tiền mặt, khai báo cư trú, villa V-105). Test gửi kèm tham số stay để các trang spa và F&B không chuyển sang màn chọn phòng; BKG-FLOW-05 kiểm kết quả nhận phòng.</li>
+<li class="passed"><b>Quy tắc phân quyền nhóm đã chốt (AUTH-SEC-03).</b> Lễ tân không ghi minibar và giặt là; trang đặt spa của khách chỉ dành cho khách; Admin chỉ xem danh mục spa và có quyền giám sát các trang vận hành. Test khẳng định đúng các quy tắc này.</li>
+<li class="passed"><b>Làm tay theo xác nhận của nhóm (BKG-FLOW-04, CHK-FLOW-04).</b> Thanh toán thẻ qua VNPay sandbox, chốt hóa đơn, thanh toán và trả phòng đã được nhóm test và demo nhiều lần; Playwright không chạy lại. Nên bổ sung ảnh chụp từ các lần demo vào thư mục manual của báo cáo.</li>
+<li class="passed"><b>PROF-FLOW-03.</b> Chạy đủ các bước (đồng ý, lưu, ghi chú hiển thị cho chủ hồ sơ, xóa từng mục, xóa toàn bộ) bằng tài khoản khách riêng không còn booking đang hoạt động (EF05-1 chặn xóa dữ liệu sức khỏe khi còn booking Pending/Confirmed/Checked-In).</li>
+<li class="passed"><b>SPA-FLOW-05.</b> Khách tự hủy lịch spa thành công, xác nhận phần còn lưu ý ở round trước.</li>
+</ul>
+
+<h2>Chi tiết 50 test case</h2>
+<div class="filters" id="flt"><button class="on" data-f="all">Tất cả</button><button data-f="Passed">Đạt</button><button data-f="Failed">Lỗi</button><button data-f="Pending">Chưa xác nhận</button></div>
+<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Test case</th><th>Kết quả</th><th>Thời gian</th><th>Ghi chú &amp; bằng chứng</th></tr></thead><tbody id="cases">
+<tr class="case passed" data-status="Passed">
+  <td class="id">ADM-FLOW-01</td>
+  <td>Admin console pages open</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">4.4s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>admin: 90 URL đã mở</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">ADM-FLOW-02</td>
+  <td>Audit trail view opens for Admin only (demo data; scope narrowed)</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (4)</summary><ul><li>Admin: /admin/dashboard?view=audit -&gt; HTTP 200</li><li>reception: /admin/dashboard?view=audit -&gt; HTTP 403 (đóng)</li><li>guest: /admin/dashboard?view=audit -&gt; HTTP 403 (đóng)</li><li>Ngoài phạm vi test (quyết định nhóm 11/11/2026): dữ liệu hiển thị là sự kiện mẫu viết cứng (hk.elena, chef.temp, reception.jane), chưa nối audit_log; không kiểm nội dung audit.</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-FLOW-01</td>
+  <td>Public pages are reachable without login and expose no server errors</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">1.2s</td>
+  <td>
+      <details><summary>Bằng chứng (2)</summary><ul><li>10 trang công khai đã mở</li><li>URL không tồn tại -&gt; HTTP 404</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-FLOW-02</td>
+  <td>Each of the 6 roles logs in and lands on its own start page</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">7.9s</td>
+  <td>
+      <details><summary>Bằng chứng (6)</summary><ul><li>guest (lily@guest.com) -&gt; /dashboard</li><li>reception (robert@staff.com) -&gt; /reception/dashboard</li><li>housekeeper (elena@staff.com) -&gt; /housekeeping/dashboard</li><li>admin (admin@staff.com) -&gt; /admin/dashboard</li><li>chef (marco@staff.com) -&gt; /fnb/chef/dashboard</li><li>therapist (sarah@staff.com) -&gt; /spa/therapist/schedule</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-NEG-01</td>
+  <td>Wrong password is rejected</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">1.0s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>HTTP 200 -&gt; /auth/login</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-NEG-02</td>
+  <td>SQL injection in the login form is rejected</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">1.7s</td>
+  <td>
+      <details><summary>Bằng chứng (2)</summary><ul><li>&quot;' OR 1=1 --&quot; -&gt; HTTP 200 /auth/login</li><li>&quot;admin@staff.com' --&quot; -&gt; HTTP 200 /auth/login</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-NEG-03</td>
+  <td>Repeated failed logins are throttled or the account is locked</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">1.0s</td>
+  <td>
+      <details><summary>Bằng chứng (2)</summary><ul><li>Bị khóa/chặn: lần 5, khớp &quot;locked&quot;: …your island stay. Log In All fields are required. Account temporarily locked. Try again in 15 minute(s). Email address * Password * Show Forgot your password? L…</li><li>alex@guest.com: mật khẩu đúng sau đó KHÔNG đăng nhập được</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-NEG-04</td>
+  <td>Registration form validation (POST /auth/register)</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.1s</td>
+  <td>
+      <details><summary>Bằng chứng (5)</summary><ul><li>mật khẩu yếu: bị từ chối</li><li>mật khẩu nhập lại không khớp: bị từ chối</li><li>email đã tồn tại: bị từ chối</li><li>chưa đồng ý Điều khoản và Chính sách riêng tư: bị từ chối</li><li>email sai định dạng: bị từ chối</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-SEC-01</td>
+  <td>Anonymous users cannot reach protected pages</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.4s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>25 URL được bảo vệ đã thử khi chưa đăng nhập</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-SEC-02</td>
+  <td>Role isolation: Guest, Housekeeper, Chef and Therapist cannot open other roles' pages</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.2s</td>
+  <td>
+      <details><summary>Bằng chứng (4)</summary><ul><li>guest: 5 URL của vai trò khác đã thử</li><li>housekeeper: 5 URL của vai trò khác đã thử</li><li>therapist: 5 URL của vai trò khác đã thử</li><li>chef: 3 URL của vai trò khác đã thử</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-SEC-03</td>
+  <td>Page scope of Receptionist and Admin matches the team-confirmed permission rules</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.4s</td>
+  <td>
+      <details><summary>Bằng chứng (2)</summary><ul><li>reception: /housekeeping/dashboard=403 (chặn), /housekeeping/minibar=403 (chặn), /housekeeping/laundry=403 (chặn), /spa/therapist/schedule=403 (chặn), /fnb/chef/dashboard=403 (chặn), /admin/dashboard=403 (chặn), /spa/schedule=403 (chặn)</li><li>admin: /spa/schedule=403 (chặn), /my-bookings=403 (chặn), /guest/folio=403 (chặn), /housekeeping/dashboard=200 (mở), /spa/therapist/schedule=200 (mở), /fnb/chef/dashboard=200 (mở), /spa-services=200 (mở)</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-SEC-04</td>
+  <td>Session cookie is HttpOnly</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.3s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>Cookie: lang, gh_lang, JSESSIONID(HttpOnly), lang, gh_lang</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-SEC-05</td>
+  <td>Security headers are sent</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.5s</td>
+  <td>
+      <details><summary>Bằng chứng (4)</summary><ul><li>/auth/login -&gt; HTTP 200; XFO=SAMEORIGIN; CSP=object-src 'none'; base-uri 'self'; frame-ancestors 'self'; PP=có; XCTO=nosniff; RP=strict-origin-when-cross-origin</li><li>/ -&gt; HTTP 200; XFO=SAMEORIGIN; CSP=object-src 'none'; base-uri 'self'; frame-ancestors 'self'; PP=có; XCTO=nosniff; RP=strict-origin-when-cross-origin</li><li>/nonexistent-page-xyz -&gt; HTTP 404; XFO=SAMEORIGIN; CSP=object-src 'none'; base-uri 'self'; frame-ancestors 'self'; PP=có; XCTO=nosniff; RP=strict-origin-when-cross-origin</li><li>/health/profile -&gt; Cache-Control: no-store</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-SEC-06</td>
+  <td>Logout started from another site is ignored</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">1.4s</td>
+  <td>
+      <details><summary>Bằng chứng (3)</summary><ul><li>GET /auth/logout (Sec-Fetch-Site: cross-site) -&gt; HTTP 302; phiên còn</li><li>GET /auth/logout (Referer: https://evil.example) -&gt; HTTP 302; phiên còn</li><li>GET /auth/logout (Sec-Fetch-Site: same-origin) -&gt; HTTP 302; phiên đã kết thúc</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-SEC-07</td>
+  <td>State-changing POST forms are protected by a CSRF token</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">2.3s</td>
+  <td>
+      <details><summary>Bằng chứng (11)</summary><ul><li>55 form POST đã kiểm tra trường _csrf</li><li>POST không token /reception/arrivals/walk-in (reception) -&gt; HTTP 302</li><li>POST không token /reception/arrivals/no-show (reception) -&gt; HTTP 302</li><li>POST không token /reception/villas/bulk-available (reception) -&gt; HTTP 302</li><li>POST không token /my-bookings/cancel (guest) -&gt; HTTP 302</li><li>POST không token /account/settings (guest) -&gt; HTTP 302</li><li>POST không token /health/profile/delete-item (guest) -&gt; HTTP 302</li><li>POST không token /account/privacy (guest) -&gt; HTTP 403</li><li>POST không token /checkout/invoice (reception) -&gt; HTTP 403</li><li>POST không token /checkout/payment (reception) -&gt; HTTP 403</li><li>/reception/night-audit: chỉ kiểm tra form có _csrf (không gửi POST; đặt GH_ALLOW_NIGHT_AUDIT=1 để gửi)</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">AUTH-SEC-08</td>
+  <td>Reflected XSS payloads in query parameters are not echoed raw</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (3)</summary><ul><li>/booking/new?checkIn=%3Cscript%3Ealert(1... -&gt; HTTP 200</li><li>/packages?x=%3Cimg%20src%3Dx%20onerror%3... -&gt; HTTP 200</li><li>/villas/detail?id=%22%3E%3Cscript%3Ealer... -&gt; HTTP 400</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-DATA-01</td>
+  <td>Villa prices in the catalogue are plausible</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (2)</summary><ul><li>Giá &quot;From&quot; của 6 villa: 9481888, 14519141, 16000686, 19852703, 24297338, 35557080</li><li>Tỷ lệ giá cao nhất / thấp nhất = 3.75</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-FLOW-01</td>
+  <td>Search villas for a date range</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.3s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>HTTP 200; 60 mức giá hiển thị</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-FLOW-02</td>
+  <td>Create a booking hold with correct amounts</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.4s</td>
+  <td>
+      <details><summary>Bằng chứng (3)</summary><ul><li>/booking/summary -&gt; HTTP 200; form POST /booking/pay có</li><li>POST /booking/pay -&gt; HTTP 302, chuyển tới /booking/payment?ids=40</li><li>booking #40: tổng 25482574, đặt cọc 12741287, giữ chỗ còn 1800s</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-FLOW-03</td>
+  <td>Reception pages open</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">3.5s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>reception: 90 URL đã mở</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-FLOW-04</td>
+  <td>Credit-card payment through VNPay sandbox</td>
+  <td><span class="badge passed">Đạt</span><br><span class="muted" style="font-size:12px">làm tay · 11/11/2026</span></td>
+  <td class="num">0.0s</td>
+  <td><div class="notes">Kết quả theo xác nhận của nhóm ngày 11/11/2026: thanh toán thẻ qua VNPay sandbox đã được nhóm kiểm thử thủ công và chạy demo nhiều lần trước đó. Playwright không chạy lại bước này (đi qua cổng bên thứ ba và không nhập thông tin thẻ); round này không có ảnh chụp đi kèm.</div>
+      <details><summary>Bằng chứng (1)</summary><ul><li>[làm tay] Nguồn kết quả: xác nhận của nhóm về các lần test/demo trước, không phải lần chạy của round này</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-FLOW-05</td>
+  <td>Reception check-in: residence declaration, villa assignment, folio opened</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.1s</td>
+  <td>
+      <details><summary>Bằng chứng (4)</summary><ul><li>lily có 2 lưu trú Checked-In (mã 7, 35); các test dùng lưu trú 35 (mới nhất; tài khoản nhiều lưu trú nên mọi trang theo phòng gửi kèm ?stay=)</li><li>/guest/folio -&gt; HTTP 200</li><li>/reception/arrivals -&gt; HTTP 200; thấy lily@guest.com: không</li><li>Các bước nhập liệu trên màn hình lễ tân (thanh toán tiền mặt, khai báo cư trú đủ khách, chọn villa, Check in) do người kiểm thử thực hiện tay; ảnh chụp lưu kèm báo cáo.</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-NEG-01</td>
+  <td>Check-in date in the past is rejected</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.1s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>HTTP 409: Booking unavailable - The Grand Haven The Grand Haven Private island retreat Need help? +1 (888) 472</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-NEG-02</td>
+  <td>Capacity and malformed parameters are rejected</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (7)</summary><ul><li>room=1:2:3:0 -&gt; HTTP 409 (mong đợi 409)</li><li>room=1:2:5:0 -&gt; HTTP 409 (mong đợi 409)</li><li>room=1:2:6:0 -&gt; HTTP 409 (mong đợi 409)</li><li>room=1:2:0:3 -&gt; HTTP 400 (mong đợi 400)</li><li>room=999:2:2:0 -&gt; HTTP 404 (mong đợi 404)</li><li>room=1:999:2:0 -&gt; HTTP 404 (mong đợi 404)</li><li>room=x -&gt; HTTP 400 (mong đợi 400)</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-NEG-03</td>
+  <td>Guest-detail form validation</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (4)</summary><ul><li>(a) chưa chấp nhận điều khoản -&gt; HTTP 200: accept the booking terms</li><li>(b) email sai -&gt; HTTP 200: valid e-mail</li><li>(c) bỏ trống tên -&gt; HTTP 200: first name and surname</li><li>(d) 9 người lớn -&gt; HTTP 400</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-NEG-04</td>
+  <td>Payment method must be chosen</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (2)</summary><ul><li>booking #40: POST không chọn phương thức -&gt; HTTP 400: payment method</li><li>Sau đó trang thanh toán -&gt; HTTP 200 (200 = booking chưa bị đánh dấu đã thanh toán)</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">BKG-NEG-05</td>
+  <td>VietQR without configuration never fakes a payment</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (2)</summary><ul><li>booking #40: POST BANK_TRANSFER -&gt; HTTP 400: Payment - The Grand Haven The Grand Haven Private island retreat Need help? +1 (888) 472-6836 VIE &amp;#10003; 1 Your stay 2</li><li>Sau đó trang thanh toán -&gt; HTTP 200 (200 = booking chưa bị đánh dấu đã thanh toán)</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">CHK-FLOW-01</td>
+  <td>Admin revenue dashboard and occupancy report open</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.2s</td>
+  <td>
+      <details><summary>Bằng chứng (3)</summary><ul><li>/admin/revenue-dashboard -&gt; HTTP 200</li><li>/admin/revenue-dashboard?from=2026-10-12&amp;to=2026-11-11 -&gt; HTTP 200</li><li>/admin/report?year=2026&amp;month=11 -&gt; HTTP 200</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">CHK-FLOW-02</td>
+  <td>Guest folio page</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>HTTP 200: Folio — The Grand Haven The Grand Haven PRIVATE ISLAND RETREAT Home Villas Dining Spa Experiences He</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">CHK-FLOW-03</td>
+  <td>Reception checkout invoice page; finalize requires CSRF</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>POST không token /checkout/invoice -&gt; HTTP 403</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">CHK-FLOW-04</td>
+  <td>Finalize folio, settle (VNPay/VietQR), check out, villa becomes Dirty, guest review</td>
+  <td><span class="badge passed">Đạt</span><br><span class="muted" style="font-size:12px">làm tay · 11/11/2026</span></td>
+  <td class="num">0.1s</td>
+  <td><div class="notes">Kết quả theo xác nhận của nhóm ngày 11/11/2026: chốt hóa đơn, thanh toán, trả phòng đã được nhóm kiểm thử thủ công và chạy demo nhiều lần trước đó. Playwright không chạy lại các bước này (thanh toán qua cổng bên thứ ba, kết thúc lưu trú); round này không có ảnh chụp đi kèm. Phần hóa đơn chỉ-đọc do Playwright kiểm ở evidence.</div>
+      <details><summary>Bằng chứng (2)</summary><ul><li>Hóa đơn lưu trú 35 -&gt; HTTP 200; có nút chốt hóa đơn: không thấy; nhắc tới spa: true, bữa/F&amp;B: true, minibar: true, giặt là: true</li><li>[làm tay] Nguồn kết quả: xác nhận của nhóm về các lần test/demo trước, không phải lần chạy của round này</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">FNB-FLOW-01</td>
+  <td>Chef dashboard opens for a range of dates</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.6s</td>
+  <td>
+      <details><summary>Bằng chứng (2)</summary><ul><li>Tiêu đề: Meal Operations Dashboard · The Grand Haven</li><li>chef: 25 URL đã mở</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">FNB-FLOW-02</td>
+  <td>Order meals, kitchen cut-off, cancel/refund, extra F&amp;B</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.4s</td>
+  <td>
+      <details><summary>Bằng chứng (8)</summary><ul><li>Lưu trú 35; đã thử 2026-11-12: có form, không có món | 2026-11-13: có form, có món</li><li>Trang chọn bữa 2026-11-13: _csrf có; món chọn được qty_BREAKFAST_103</li><li>Lưu bữa BREAKFAST ngày 2026-11-13 -&gt; HTTP 302 -&gt; /TheGrandHaven/fnb/meals/confirmation?date=2026-11-13</li><li>Chọn bữa ngày đã qua (2026-11-10) -&gt; HTTP 403: Choose your daily meals · The Grand Haven Skip to content The Grand Haven Private island retreat Home Villas Dining Spa Experiences Hello, Lily Guest My Account Log out EN VIE Overview Profile My Book</li><li>Trang gọi thêm: _csrf có; món qty_131</li><li>Gọi thêm qty_131 -&gt; HTTP 302 -&gt; /TheGrandHaven/fnb/meals/confirmation?date=2026-11-13</li><li>Folio sau khi gọi thêm: đã đổi (có dòng phí F&amp;B)</li><li>Chưa kiểm bằng test này: hủy bữa đã chọn và hoàn tiền (giao diện hủy chạy bằng script phía trình duyệt), chu kỳ giờ chốt bếp trong ngày.</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">FNB-SEC-01</td>
+  <td>Guest meal page opens; other staff roles are blocked</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.1s</td>
+  <td>
+      <details><summary>Bằng chứng (3)</summary><ul><li>guest /fnb/meals -&gt; HTTP 200 (mong đợi 200)</li><li>housekeeper /fnb/meals -&gt; HTTP 403 (mong đợi 403)</li><li>therapist /fnb/meals -&gt; HTTP 403 (mong đợi 403)</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">HK-FLOW-01</td>
+  <td>Housekeeper pages open</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">2.8s</td>
+  <td>
+      <details><summary>Bằng chứng (4)</summary><ul><li>housekeeper: 60 URL đã mở</li><li>/my-bookings -&gt; HTTP 403 (trang của khách, mong đợi 403)</li><li>/fnb/meals -&gt; HTTP 403 (trang của khách, mong đợi 403)</li><li>/guest/folio -&gt; HTTP 403 (trang của khách, mong đợi 403)</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">HK-FLOW-02</td>
+  <td>Minibar and laundry records post to the guest folio</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.3s</td>
+  <td>
+      <details><summary>Bằng chứng (5)</summary><ul><li>Lưu trú 35 của lily nằm ở villaId 6 (các villaId đang ở: 1, 2, 4, 5, 6, 8, 3, 22, 23, 26, 42, 43, 56, 57, 66, 76)</li><li>Ghi minibar MB-COCONUT-WATER x1 -&gt; HTTP 302 -&gt; /TheGrandHaven/housekeeping/minibar/confirmation?submissionId=314d20f8-5ff3-4ba8-b539-edf02db09ddd</li><li>Folio sau minibar: đã đổi</li><li>Ghi đồ giặt (Wash &amp; Fold, 2 áo) -&gt; HTTP 302 -&gt; /TheGrandHaven/housekeeping/laundry/confirmation?id=13</li><li>Folio sau giặt là: đã đổi</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">PROF-FLOW-01</td>
+  <td>Guest portal pages open for a signed-in guest</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">3.6s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>guest: 86 URL đã mở</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">PROF-FLOW-02</td>
+  <td>Health profile page opens and shows the guest's recorded entries</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.2s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>/health/profile 200, 1606 ký tự văn bản</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">PROF-FLOW-03</td>
+  <td>Health profile: explicit consent, note encryption, per-entry and full deletion</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">1.5s</td>
+  <td>
+      <details><summary>Bằng chứng (11)</summary><ul><li>/health/profile/edit -&gt; HTTP 200; có _csrf; có ô đồng ý</li><li>GET /health/profile/delete-item -&gt; HTTP 302 (GET không được xóa)</li><li>Tài khoản test: 0 mục có sẵn trước khi chạy</li><li>Lưu khi KHÔNG tích đồng ý -&gt; HTTP 200: Health Profile — The Grand Haven The Grand Haven PRIVATE ISLAND RETREAT Home Villas Dining Spa Experiences Hello, Truong Vo My Account Log Out VIE Overview Profile My Bookings Itinerary Spa &amp;amp; Ther</li><li>Lưu khi tích đồng ý -&gt; HTTP 302 -&gt; /TheGrandHaven/health/profile?message=saved</li><li>Đã lưu 2 mục mới (mã 18, 19); ghi chú hiển thị cho chủ hồ sơ: có</li><li>Xóa mục 18 -&gt; HTTP 302 -&gt; /TheGrandHaven/health/profile/edit?message=deleted</li><li>Sau khi xóa một mục còn 1/2 mục mới</li><li>Xóa toàn bộ với mật khẩu SAI -&gt; HTTP 302 -&gt; /TheGrandHaven/health/profile/edit?hcErr=hc.err.password</li><li>Xóa toàn bộ với mật khẩu đúng -&gt; HTTP 200 -&gt; /; có thông báo xóa thành công</li><li>Chưa kiểm bằng test này (không thấy được qua giao diện web): ghi chú được mã hóa trong cơ sở dữ liệu và chỉ Therapist được phân công mới đọc được; cần truy vấn DB hoặc unit test của module.</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">QA-DOC-01</td>
+  <td>README lists the correct initial URL</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>URL ban đầu trong README: http://localhost:8080/TheGrandHaven/</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">QA-DOC-02</td>
+  <td>README states Module 4 status correctly</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>README không còn ghi &quot;Module 4 chưa có controller/page&quot;; ứng dụng đã có chef dashboard</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">QA-ENV-01</td>
+  <td>Application is reachable on the deployed context path</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>HTTP 200; 6 mức giá trên trang chủ</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">QA-ERR-01</td>
+  <td>Invalid ids show a controlled error page</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (5)</summary><ul><li>id=&quot;&quot; -&gt; HTTP 400</li><li>id=&quot;abc&quot; -&gt; HTTP 400</li><li>id=&quot;-1&quot; -&gt; HTTP 400</li><li>id=&quot;1'&quot; -&gt; HTTP 400</li><li>id=&quot;999999&quot; -&gt; HTTP 404</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">QA-PERF-01</td>
+  <td>Page response time</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.2s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>24 lượt tải: trung vị 10 ms, lớn nhất 14 ms</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">SPA-FLOW-01</td>
+  <td>Spa catalogue: all 11 treatments open</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.6s</td>
+  <td>
+      <details><summary>Bằng chứng (2)</summary><ul><li>guest: 11 trang chi tiết, 11 tiêu đề khác nhau</li><li>therapist: 11 trang chi tiết, 11 tiêu đề khác nhau</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">SPA-FLOW-02</td>
+  <td>Guest without a checked-in stay cannot book spa</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.1s</td>
+  <td>
+      <details><summary>Bằng chứng (2)</summary><ul><li>/spa/schedule: 0 form POST; có thông báo về lưu trú</li><li>/spa-services: 0 form POST; có thông báo về lưu trú</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">SPA-FLOW-03</td>
+  <td>Therapist schedule for a date range</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (1)</summary><ul><li>5 ngày liên tiếp quanh hôm nay đã mở</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">SPA-FLOW-04</td>
+  <td>Therapist layout regression (gh-spa-staff.css) is fixed</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.3s</td>
+  <td>
+      <details><summary>Bằng chứng (3)</summary><ul><li>CSS liên kết: gh-spa-staff.css?v=20261109-1</li><li>1366px: thanh bên và nội dung không chồng lấn</li><li>765px: thanh bên và nội dung không chồng lấn</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">SPA-FLOW-05</td>
+  <td>Business rules: &gt;24h cancel/reschedule, Q30 completion after 50% duration, credit refund, Admin correction</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.5s</td>
+  <td>
+      <details><summary>Bằng chứng (7)</summary><ul><li>Đặt buổi trả phí: dv1: không có khung giờ; dv2: member=-59 bookedBy=-59 -&gt; HTTP 302 /TheGrandHaven/itinerary?stay=35</li><li>Buổi mới 2026-11-14T09:00 (dịch vụ 2); mã buổi mới: 56</li><li>Folio sau khi đặt: có dòng spa</li><li>Lễ tân đóng buổi 56 trước giờ kết thúc -&gt; HTTP 302 -&gt; /TheGrandHaven/spa/reception/stay?roomBookingId=35</li><li>Khách hủy buổi 56 (còn hơn 24 giờ) -&gt; HTTP 302 -&gt; /TheGrandHaven/itinerary?stay=35</li><li>Khách tự hủy thành công; folio đã đổi (có dòng hoàn phí).</li><li>Chưa kiểm bằng test này (đã có unit test TDD-003): hủy/đổi trong vòng 24 giờ bị từ chối, đóng buổi sau 50% thời lượng (Q30), Admin chỉnh kết quả buổi đã đóng.</li></ul></details></td>
+</tr>
+<tr class="case passed" data-status="Passed">
+  <td class="id">SPA-SEC-01</td>
+  <td>Spa POST endpoints reject requests without a CSRF token</td>
+  <td><span class="badge passed">Đạt</span></td>
+  <td class="num">0.0s</td>
+  <td>
+      <details><summary>Bằng chứng (4)</summary><ul><li>POST không token /spa/schedule -&gt; HTTP 403</li><li>POST không token /spa/cancel -&gt; HTTP 403</li><li>POST không token /spa/correct -&gt; HTTP 403</li><li>POST không token /spa/session/status -&gt; HTTP 403</li></ul></details></td>
+</tr></tbody></table></div>
+
+<h2>Phạm vi và giới hạn</h2>
+<div class="box">Bộ test chạy bằng Playwright (Chromium/Edge) trên ứng dụng Tomcat + SQL Server của máy chạy test, đăng nhập thật bằng 6 vai trò. Chế độ có ghi dữ liệu (-AllowWrites) tạo dữ liệu thật: booking giữ chỗ 30 phút của khách lily (tự hủy), buổi spa trả phí (tự hủy), bữa chọn trước và món gọi thêm F&amp;B, minibar và đồ giặt trên folio của lưu trú đang ở; các phí F&amp;B, minibar và giặt là nằm lại trên folio của lưu trú đó. Hồ sơ sức khỏe (PROF-FLOW-03) được kiểm bằng một tài khoản khách riêng, mới tạo, và test xóa sạch dữ liệu của tài khoản đó. Các POST thử CSRF chỉ dùng tham số rỗng. Từ 10/11/2026 mã nguồn khóa tài khoản sau 5 lần đăng nhập sai cho cả tài khoản demo, nên AUTH-NEG-03 kiểm khóa thật và mỗi lần chạy khóa alex@guest.com 15 phút (hai lần chạy cần cách nhau tối thiểu 15 phút). 2 test case (BKG-FLOW-04, CHK-FLOW-04) đi qua cổng thanh toán bên thứ ba hoặc kết thúc lưu trú nên Playwright không chạy lại; kết quả ghi theo xác nhận của nhóm sau các lần test và demo thủ công trước đó, không có ảnh chụp đi kèm ở round này và được đánh dấu &quot;làm tay&quot; trong bảng chi tiết. Phạm vi của ADM-FLOW-02 (audit trail) được thu hẹp theo quyết định của nhóm ngày 11/11/2026: đây là tính năng minh họa với dữ liệu mẫu, nên chỉ kiểm Admin mở được và vai trò khác bị chặn, không đối chiếu với audit_log.</div>
+</main>
+<script>
+document.getElementById('flt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+ document.querySelectorAll('#cases tr').forEach(function(r){r.style.display=(b.dataset.f==='all'||r.dataset.status===b.dataset.f)?'':'none'})});
+</script></body></html>

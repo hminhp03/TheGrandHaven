@@ -1,0 +1,118 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · hàng chọn ngày (lịch tuần Thứ Hai → Chủ Nhật theo lịch Dương) dùng chung cho màn Chọn món (Figma 24)
+     và màn Đã xác nhận (Figma 25), để khách luôn chuyển sang đặt cho hôm sau được.
+     Ô ngày có dấu ✓ = đã xác nhận món ngày đó. Cần: plan (DayPlanResponse), ctx, L. --%>
+<section class="fnb-card fnb-days" aria-label="<fmt:message key='days.select'/>" data-swap="days" data-date="${fn:escapeXml(plan.isoDate)}">
+<%-- Vùng hàng 7 ô ngày; data-swap="days" để fnb.js chỉ thay vùng này khi lật tuần --%>
+  <div class="fnb-days__head"><%-- Đầu khung --%>
+    <div><%-- Phần chữ --%>
+      <div class="fnb-eyebrow"><fmt:message key="days.select"/><%-- VI: Chọn ngày --%></div>
+      <h2 class="fnb-days__title" data-day-title><c:out value="${gh:longDate(plan.date, L)}"/></h2><%-- Ngày đang chọn (data-day-title để fnb.js đổi khi đổi ngày) --%>
+    </div>
+    <span class="fnb-days__stay"><fmt:message key="days.yourStay"/><%-- VI: Kỳ nghỉ --%> · <c:out value="${gh:stayRange(plan.stay, L)}"/></span>
+  </div>
+  <%-- Đủ 7 ngày của tuần theo lịch Dương (Thứ Hai → Chủ Nhật). Khách lật từng tuần một (?week=),
+       kể cả tuần ngoài kỳ nghỉ; ngày ngoài kỳ nghỉ chỉ để xem, không bấm được. Lật tuần không đổi ngày đang chọn. --%>
+  <c:set var="weekQs" value="${ctx}/fnb/meals?date=${fn:escapeXml(plan.isoDate)}&amp;week="/>
+  <%-- Không in gì: tạo biến weekQs = /fnb/meals?date=<ngày>&week=, phần đầu link 3 nút tuần --%>
+  <c:set var="weekFirst" value="${plan.days[0].isoDate}"/><%-- Ngày đầu tuần đang hiện --%>
+  <c:set var="weekLast" value="${plan.days[fn:length(plan.days) - 1].isoDate}"/><%-- Ngày cuối tuần đang hiện --%>
+  <div class="fnb-days__weekbar"><%-- Thanh tuần --%>
+    <span class="fnb-days__weeklabel"><fmt:message key="days.week"/><%-- VI: Tuần --%> <c:out value="${fn:substring(weekFirst, 8, 10)}/${fn:substring(weekFirst, 5, 7)} – ${fn:substring(weekLast, 8, 10)}/${fn:substring(weekLast, 5, 7)}/${plan.weekYear}"/></span>
+    <span class="fnb-days__weeknav"><%-- Nhóm nút tuần --%>
+      <c:if test="${not plan.currentWeek}"><%-- Đang không ở tuần này thì mới in nút "Tuần này" (DayPlanResponse.isCurrentWeek dòng 126) --%>
+        <%-- [ĐIỀU HƯỚNG] NÚT "Tuần này" (days.thisWeek)
+             → Đích            : GET /fnb/meals?date=<ngày>&week=<thứ Hai tuần này> (weekQs + plan.thisWeekStart)
+             → Servlet xử lý   : PreselectMealServlet.java doGet() dòng 108 (đọc tham số week) để mở trang chọn món
+                 hoặc trang xác nhận → in lại khung chọn
+                 ngày; JS fnb.js đổi tuần không tải lại trang (data-week-dir)
+             → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /fnb/meals?date=<ngày>&week=<thứ Hai tuần
+                 này> ; F12 > Network thấy GET Status 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo
+                 dòng "Servlet xử lý" ở trên. --%>
+<%-- TuanNay-1 → fnb.js dòng 306 --%>        <a class="fnb-weeknav fnb-weeknav--today" href="${weekQs}${plan.thisWeekStart}" data-week-dir="${plan.thisWeekStart gt plan.weekStart ? 1 : -1}"><fmt:message key="days.thisWeek"/><%-- VI: Tuần này --%></a>
+        <%-- Nút "Tuần này", chỉ hiện khi đang xem tuần khác
+             fnb.js dòng 306 bắt click, tải tuần mới ở nền, chỉ thay hàng ngày
+             → PreselectMealServlet.java dòng 67 để Tomcat chọn đúng servlet nhận /fnb/meals, doGet đọc tham số
+                 week ở dòng 298 --%>
+      </c:if>
+      <%-- [ĐIỀU HƯỚNG] NÚT "Tuần trước" (days.prevWeek)
+           → Đích            : GET /fnb/meals?date=<ngày>&week=<plan.prevWeekStart>
+           → Servlet xử lý   : PreselectMealServlet.java doGet() dòng 108 (đọc tham số week) để mở trang chọn món
+               hoặc trang xác nhận → in lại khung chọn
+               ngày; JS fnb.js đổi tuần không tải lại trang (data-week-dir)
+           → Chứng minh      : bấm nút → thanh địa chỉ đổi thành
+               /fnb/meals?date=<ngày>&week=<plan.prevWeekStart> ; F12 > Network thấy GET Status 200 (Ctrl+click để
+               mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TuanTruoc-1 → fnb.js dòng 306 --%>      <a class="fnb-weeknav" href="${weekQs}${plan.prevWeekStart}" data-week-dir="-1"><span aria-hidden="true">‹</span> <fmt:message key="days.prevWeek"/><%-- VI: Tuần trước --%></a>
+      <%-- Nút "Tuần trước"
+           fnb.js dòng 306 bắt click, tải tuần mới ở nền, chỉ thay hàng ngày
+           → PreselectMealServlet.java dòng 67 để Tomcat chọn đúng servlet nhận /fnb/meals, doGet đọc tham số
+               week ở dòng 298 --%>
+      <%-- [ĐIỀU HƯỚNG] NÚT "Tuần sau" (days.nextWeek)
+           → Đích            : GET /fnb/meals?date=<ngày>&week=<plan.nextWeekStart>
+           → Servlet xử lý   : PreselectMealServlet.java doGet() dòng 108 (đọc tham số week) để mở trang chọn món
+               hoặc trang xác nhận → in lại khung chọn
+               ngày; JS fnb.js đổi tuần không tải lại trang (data-week-dir)
+           → Chứng minh      : bấm nút → thanh địa chỉ đổi thành
+               /fnb/meals?date=<ngày>&week=<plan.nextWeekStart> ; F12 > Network thấy GET Status 200 (Ctrl+click để
+               mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TuanSau-1 → fnb.js dòng 306 --%>      <a class="fnb-weeknav" href="${weekQs}${plan.nextWeekStart}" data-week-dir="1"><fmt:message key="days.nextWeek"/><%-- VI: Tuần sau --%> <span aria-hidden="true">›</span></a>
+      <%-- Nút "Tuần sau"
+           fnb.js dòng 306 bắt click, tải tuần mới ở nền, chỉ thay hàng ngày
+           → PreselectMealServlet.java dòng 67 để Tomcat chọn đúng servlet nhận /fnb/meals, doGet đọc tham số
+               week ở dòng 298 --%>
+    </span>
+  </div>
+  <div class="fnb-days__list"><%-- Hàng 7 ô ngày --%>
+    <c:forEach var="day" items="${plan.days}"><%-- Lặp qua 7 ngày (plan.days) --%>
+      <c:choose><%-- Chọn: --%>
+        <c:when test="${day.inStay}"><%-- Ngày trong kỳ ở → ô bấm được --%>
+          <%-- [ĐIỀU HƯỚNG] NÚT NGÀY (bấm được) — mỗi ngày trong kỳ nghỉ 1 nút
+               → Đích            : GET /fnb/meals?date=<ngày>  |  nếu ngày đã đặt (day.ordered): GET
+                   /fnb/meals/confirmation?date=<ngày>
+               → Servlet xử lý   : PreselectMealServlet.java doGet() dòng 108 để mở trang chọn món hoặc trang xác nhận
+               → Trang hiển thị : meal-selection.jsp (chưa đặt) hoặc meal-order-confirmation.jsp (đã đặt)
+               → Ngày ngoài kỳ nghỉ / ngày trả phòng KHÔNG phải link: xem thẻ <span class="fnb-day is-off"> bên dưới
+               → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /fnb/meals?date=<ngày> ; F12 > Network
+                   thấy GET Status 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử
+                   lý" ở trên. --%>
+<%-- ONgay-1 → fnb.js dòng 295 --%>          <a class="fnb-day ${day.selected ? 'is-selected' : ''} ${day.today ? 'is-today' : ''} ${day.ordered ? 'is-ordered' : ''}" href="${ctx}/fnb/meals${day.ordered ? '/confirmation' : ''}?date=${fn:escapeXml(day.isoDate)}"<%-- Ô ngày là link; thêm is-selected / is-today / is-ordered (✓) --%>
+          <%-- Một ô ngày: đã đặt món thì mở trang xác nhận, chưa đặt thì mở trang chọn món
+               fnb.js dòng 295 bắt click, tải ngày mới ở nền bằng fetch
+               → PreselectMealServlet.java dòng 67 để Tomcat chọn đúng servlet nhận /fnb/meals, doGet dòng 108 --%>
+             data-day="${fn:escapeXml(day.isoDate)}" ${day.selected ? 'aria-current="date"' : ''}><%-- data-day để fnb.js đổi ngày tại chỗ (dòng 295) --%>
+            <span class="fnb-day__dow"><c:out value="${gh:dayOfWeek(day.isoDate, L)}"/></span><%-- Thứ viết tắt --%>
+            <span class="fnb-day__num"><c:out value="${day.dayOfMonth}"/></span><%-- Số ngày --%>
+            <c:if test="${day.ordered}"><span class="fnb-day__done" title="<fmt:message key='days.ordered'/>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fnb-sr"><fmt:message key="days.ordered"/><%-- VI: Đã xác nhận --%></span></span></c:if>
+            <c:if test="${day.today}"><span class="fnb-day__tag"><fmt:message key="days.today"/><%-- VI: Hôm nay --%></span></c:if>
+          </a>
+        </c:when>
+        <c:otherwise><%-- Ngày ngoài kỳ ở / ngày trả phòng → ô không bấm được --%>
+          <span class="fnb-day is-off ${day.today ? 'is-today' : ''}" aria-disabled="true" title="<fmt:message key='${day.checkOut ? "days.checkoutHint" : "days.offHint"}'/>"><%-- Thẻ span mờ có chú thích --%>
+            <span class="fnb-day__dow"><c:out value="${gh:dayOfWeek(day.isoDate, L)}"/></span><%-- Thứ --%>
+            <span class="fnb-day__num"><c:out value="${day.dayOfMonth}"/></span><%-- Số ngày --%>
+            <span class="fnb-day__tag"><fmt:message key="${day.checkOut ? 'days.checkout' : (day.today ? 'days.today' : 'days.off')}"/></span><%-- Nhãn: Trả phòng / Hôm nay / Ngoài kỳ ở --%>
+          </span>
+        </c:otherwise>
+      </c:choose>
+    </c:forEach>
+  </div>
+  <c:if test="${not plan.weekInStay}"><%-- Tuần đang xem không có ngày nào trong kỳ ở thì… --%>
+    <p class="fnb-days__outside" role="status"><%-- …dòng nhắc kèm link về tuần của kỳ nghỉ --%>
+      <span><fmt:message key="days.outside"/><%-- VI: Tuần này nằm ngoài kỳ nghỉ của bạn. Hãy chọn một ngày trong thời gian lưu trú. --%></span>
+      <%-- [ĐIỀU HƯỚNG] LINK "Về kỳ nghỉ của bạn" (days.backToStay)
+           → Đích            : GET /fnb/meals?date=<ngày>&week=<plan.selectedWeekStart>
+           → Servlet xử lý   : PreselectMealServlet.java doGet() dòng 108 (đọc tham số week) để mở trang chọn món
+               hoặc trang xác nhận → in lại khung chọn
+               ngày; JS fnb.js đổi tuần không tải lại trang (data-week-dir)
+           → Chứng minh      : bấm nút → thanh địa chỉ đổi thành
+               /fnb/meals?date=<ngày>&week=<plan.selectedWeekStart> ; F12 > Network thấy GET Status 200 (Ctrl+click
+               để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- VeTuanKyNghi-1 → fnb.js dòng 306 --%>      <a class="fnb-arrowlink" href="${weekQs}${plan.selectedWeekStart}" data-week-dir="${plan.selectedWeekStart gt plan.weekStart ? 1 : -1}"><fmt:message key="days.backToStay"/><%-- VI: Về tuần của kỳ nghỉ --%></a>
+    </p>
+  </c:if>
+  <p class="fnb-days__note"><%-- Dòng ghi chú cuối khung --%>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><%-- Biểu tượng --%>
+    <span><fmt:message key="days.note"><fmt:param value="${fn:escapeXml(plan.stay.villaNumber)}"/></fmt:message></span><%-- "Món được mang tới villa <số>" --%>
+  </p>
+</section>

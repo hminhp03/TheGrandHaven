@@ -1,0 +1,86 @@
+@startuml M2_Seq_CheckIn
+' Figure 2.4: Sequence diagram - Check-in Guest (UC16)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 220
+hide footbox
+autonumber "0 :"
+
+actor Receptionist
+participant "ArrivalsView\n(reception/arrivals.jsp)" as View
+participant CheckInServlet as Ctrl
+participant CheckInServiceImpl as Svc
+participant BookingDao as BDao
+participant ResidenceDeclarationDao as RdDao
+participant VillaDao as VDao
+participant RoomBookingDao as RbDao
+participant FolioDao as FDao
+participant PaymentDao as PDao
+participant AuditLogDao as ADao
+
+== Residence declaration (once per guest) ==
+Receptionist -> View : Enter declaration (name, ID type, ID number, ...)
+View -> Ctrl : POST /reception/arrivals/declaration
+activate Ctrl
+Ctrl -> Svc : addDeclaration(actorId, ResidenceDeclarationRequest)
+activate Svc
+Svc -> Svc : EncryptionUtil.encrypt(number), fingerprint(number)
+Svc -> RdDao : insert(conn, declaration)
+Svc --> Ctrl : saved
+deactivate Svc
+Ctrl --> Receptionist : redirect, "Residence declaration saved."
+deactivate Ctrl
+
+== Check-in ==
+Receptionist -> View : Select villa of the booked category, click Check in
+View -> Ctrl : POST /reception/arrivals/check-in (bookingId, villaId)
+activate Ctrl
+Ctrl -> Svc : checkIn(actorId, CheckInRequest)
+activate Svc
+Svc -> BDao : findArrival(bookingId)
+activate BDao
+BDao --> Svc : ArrivalRowResponse
+deactivate BDao
+Svc -> RdDao : findByRoomBooking(roomBookingId)
+activate RdDao
+RdDao --> Svc : declarations
+deactivate RdDao
+Svc -> VDao : findById(villaId)
+activate VDao
+VDao --> Svc : Villa
+deactivate VDao
+Svc -> Svc : validate: deposit received, status Confirmed,\narrival = today, all guests declared, an adult present,\nbalance due = 0, villa of booked category,\nVillaStatusPolicy.canCheckIn() (BR-11)
+
+alt validation fails
+  Svc --> Ctrl : BusinessException M2-013..M2-017
+  Ctrl --> Receptionist : redirect with error message
+else valid
+  Svc -> Svc : DbContext.getConnection(), setAutoCommit(false)
+  Svc -> VDao : hasOverlap(conn, villaId, ...)
+  activate VDao
+  VDao --> Svc : false (villa free)
+  deactivate VDao
+  Svc -> BDao : compareAndSetStatus(conn, id, Confirmed, Checked-In)
+  Svc -> VDao : occupy(conn, villaId)
+  Svc -> RbDao : markCheckedIn(conn, roomBookingId, villaId, villaNumber, now)
+  Svc -> Svc : waitlistDao.resolve(conn, roomBookingId, "Assigned")
+  Svc -> FDao : openIfAbsent(conn, roomBookingId, totalCost, paid, balance)
+  activate FDao
+  FDao --> Svc : folio created (BR-07)
+  deactivate FDao
+  loop each completed booking payment
+    Svc -> PDao : insert(conn, payment[Deposit] into folio ledger)
+  end
+  Svc -> ADao : insert(conn, "Opened folio ...")
+  Svc -> Svc : conn.commit()
+  Svc -> ADao : insert("Checked in to villa X")
+  Svc --> Ctrl : CheckInResultResponse(villaNumber, checkedInAt)
+  Ctrl --> Receptionist : redirect, "Checked in to villa X."
+end
+deactivate Svc
+deactivate Ctrl
+@enduml

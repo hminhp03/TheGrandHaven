@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Grand Haven – Health Profile">
+  <title>Health Profile — The Grand Haven</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:      #716C50;
+      --sand-light:#8C897F;
+      --sand-mid:  #77756D;
+      --dark-text: #42403F;
+      --dark-body: #1B211D;
+      --accent:    #B27A45;
+      --cream:     #F6F3EC;
+      --warm-bg:   #FAF8F4;
+      --border:    #E8E3D8;
+      --badge-bg:  #5C5744;
+      --fatal-red: #D32F2F;
+      --severe-or: #B27A45;
+      --moderate:  #5C5744;
+      --mild-gray: #9E9C97;
+      --white:     #FFFFFF;
+    }
+
+    body { font-family: 'Inter', sans-serif; background: #fff; color: var(--dark-text); }
+
+    /* ─── HEADER ─────────────────────────────── */
+    .header-container { border-bottom: 1px solid var(--border); }
+    .header-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 60px; max-width: 1280px; margin: 0 auto;
+    }
+    .brand-block .brand-name { font-size: 14px; font-weight: 500; color: var(--sand); letter-spacing: 0.02em; }
+    .brand-block .brand-sub  { font-size: 10px; color: var(--sand-light); text-transform: uppercase; letter-spacing: 0.08em; }
+    .primary-nav { display: flex; gap: 32px; }
+    .primary-nav a { font-size: 13px; color: var(--dark-body); text-decoration: none; }
+    .primary-nav a:hover { color: var(--sand); }
+    .guest-actions { display: flex; align-items: center; gap: 20px; }
+    .bell-btn { background: none; border: none; cursor: pointer; font-size: 16px; color: var(--sand-light); position: relative; }
+    .account-trigger { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .account-trigger span { font-size: 13px; color: var(--sand); }
+    .lang-toggle { font-size: 12px; color: var(--dark-body); cursor: pointer; }
+
+    /* ─── SUB NAV ─────────────────────────────── */
+    .sub-nav { border-bottom: 1px solid var(--border); background: #fff; }
+    .sub-nav-inner {
+      display: flex; gap: 0; padding: 0 60px;
+      max-width: 1280px; margin: 0 auto;
+    }
+    .nav-link {
+      padding: 14px 20px; font-size: 13px; color: #66634F;
+      text-decoration: none; cursor: pointer; border-bottom: 2px solid transparent;
+      transition: color .2s;
+    }
+    .nav-link.active { color: var(--sand); border-bottom-color: var(--sand); }
+    .nav-link:hover { color: var(--sand); }
+
+    /* ─── PAGE CONTENT ────────────────────────── */
+    .page-wrapper { max-width: 1280px; margin: 0 auto; padding: 48px 60px 80px; }
+    .page-eyebrow { font-family: 'Georgia', serif; font-style: italic; font-size: 18px; color: var(--accent); margin-bottom: 6px; }
+    .page-title { font-size: 36px; font-weight: 300; color: var(--dark-text); letter-spacing: -0.5px; margin-bottom: 40px; }
+
+    /* ─── SPLIT LAYOUT ────────────────────────── */
+    .split-content { display: flex; gap: 40px; align-items: flex-start; }
+    .left-col { flex: 1; display: flex; flex-direction: column; gap: 32px; }
+    .right-col { width: 280px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
+
+    /* ─── PRIVACY CALLOUT ─────────────────────── */
+    .privacy-callout {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--cream); border-radius: 8px; padding: 16px 20px;
+      border: 1px solid var(--border);
+    }
+    .privacy-callout .lock-icon { font-size: 16px; color: var(--sand); flex-shrink: 0; margin-top: 2px; }
+    .privacy-callout .callout-title { font-size: 13px; font-weight: 600; color: var(--dark-text); margin-bottom: 2px; }
+    .privacy-callout .callout-body  { font-size: 12px; color: var(--sand-light); line-height: 1.5; }
+
+    /* ─── SECTION ─────────────────────────────── */
+    .section-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .section-title { font-size: 16px; font-weight: 500; color: var(--dark-text); }
+    .badge {
+      font-size: 11px; font-weight: 600; color: var(--white); background: var(--badge-bg);
+      border-radius: 12px; padding: 3px 10px; letter-spacing: 0.02em;
+    }
+
+    /* ─── CARDS ───────────────────────────────── */
+    .card {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 20px 24px; background: var(--white);
+    }
+    .card-inner-title {
+      font-size: 13px; font-weight: 500; color: var(--dark-text);
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+
+    /* ─── RECORD ROWS ─────────────────────────── */
+    .record-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .record-row:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .record-info .record-name { font-size: 13px; font-weight: 500; color: var(--dark-text); margin-bottom: 2px; }
+    .record-info .record-desc { font-size: 12px; color: var(--sand-light); line-height: 1.5; }
+
+    /* ─── STATUS TAGS ─────────────────────────── */
+    .tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      border-radius: 4px; padding: 4px 10px; white-space: nowrap;
+    }
+    .tag-active   { background: var(--badge-bg); color: var(--white); }
+    .tag-dietary  { background: var(--badge-bg); color: var(--white); }
+    .tag-pref     { background: #8C8874; color: var(--white); }
+    .tag-fatal    { background: var(--fatal-red); color: var(--white); }
+    .tag-severe   { background: var(--severe-or); color: var(--white); }
+    .tag-moderate { background: var(--moderate); color: var(--white); }
+    .tag-mild     { background: var(--mild-gray); color: var(--white); }
+
+    /* ─── RIGHT COLUMN BUTTONS ────────────────── */
+    .actions-card {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 20px; background: var(--white);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .btn-outline {
+      display: block; width: 100%; padding: 11px 16px; text-align: center;
+      border: 1px solid var(--border); border-radius: 6px; background: var(--white);
+      font-size: 13px; font-weight: 500; color: var(--sand); cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-outline:hover { background: var(--cream); border-color: var(--sand); }
+    .btn-delete {
+      display: block; width: 100%; padding: 11px 16px; text-align: center;
+      border: none; border-radius: 6px; background: var(--fatal-red);
+      font-size: 13px; font-weight: 500; color: var(--white); cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-delete:hover { opacity: 0.85; }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer { background: #3A3828; color: var(--white); padding: 48px 60px 24px; margin-top: 80px; }
+    .footer-main { display: flex; gap: 60px; max-width: 1280px; margin: 0 auto; padding-bottom: 40px; }
+    .footer-brand .f-name { font-family: 'Georgia', serif; font-size: 18px; letter-spacing: 0.05em; }
+    .footer-brand .f-tag  { font-size: 10px; letter-spacing: 0.15em; color: #D6D0BC; text-transform: uppercase; margin-top: 4px; }
+    .footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+    .social-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; }
+    .footer-col { flex: 1; }
+    .footer-col h4 { font-size: 11px; letter-spacing: 0.12em; color: #D6D0BC; text-transform: uppercase; margin-bottom: 14px; }
+    .footer-col a  { display: block; font-size: 12px; color: #F6F3EC; text-decoration: none; margin-bottom: 8px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px; max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: 11px; color: #C8C2AD; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 11px; color: #C8C2AD; text-decoration: none; }
+
+    /* ═══════════════════════════════════════════════
+       MODAL BASE
+    ══════════════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,.45);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--white); border-radius: 16px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.22);
+      max-height: 90vh; display: flex; flex-direction: column;
+      animation: slideUp .25s ease;
+    }
+    @keyframes slideUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+
+    /* ─── MODAL HEADER ────────────────────────── */
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 24px 28px 16px;
+    }
+    .modal-title   { font-size: 20px; font-weight: 500; color: var(--dark-text); margin-bottom: 4px; }
+    .modal-subtitle{ font-size: 13px; color: var(--sand-light); }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
+      background: none; cursor: pointer; font-size: 16px; color: var(--sand-light);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: background .2s;
+    }
+    .modal-close:hover { background: var(--cream); }
+
+    /* ─── MODAL FOOTER ────────────────────────── */
+    .modal-footer {
+      padding: 16px 28px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-shrink: 0;
+    }
+    .modal-footer-info { font-size: 12px; color: var(--sand-light); }
+    .modal-footer-btns { display: flex; gap: 10px; }
+    .btn-cancel {
+      padding: 9px 20px; border: 1px solid var(--border); border-radius: 6px;
+      background: var(--white); font-size: 13px; color: var(--sand); cursor: pointer;
+    }
+    .btn-save {
+      padding: 9px 24px; border: none; border-radius: 6px;
+      background: var(--badge-bg); font-size: 13px; color: var(--white);
+      cursor: pointer; font-weight: 500; transition: opacity .2s;
+    }
+    .btn-save:hover { opacity: 0.85; }
+
+    /* ══════════════════════════════════════════════
+       DIETARY MODAL
+    ═══════════════════════════════════════════════ */
+    #modal-dietary { width: 680px; max-width: 95vw; }
+
+    .selected-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 12px 28px; background: var(--cream); border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .selected-label { font-size: 11px; font-weight: 600; color: var(--sand-light); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+    .selected-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--badge-bg); color: var(--white); border-radius: 20px;
+      padding: 4px 12px; font-size: 12px;
+    }
+    .chip-remove {
+      background: none; border: none; color: rgba(255,255,255,.7);
+      cursor: pointer; font-size: 13px; line-height: 1; padding: 0;
+    }
+    .chip-remove:hover { color: var(--white); }
+
+    .checklist-body {
+      overflow-y: auto; padding: 16px 28px; flex: 1;
+    }
+    .diet-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    }
+    .diet-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 0; border-bottom: 1px solid var(--border);
+      cursor: pointer; user-select: none;
+    }
+    .diet-item:hover { background: var(--cream); margin: 0 -8px; padding: 11px 8px; }
+    .diet-item input[type="checkbox"] { display: none; }
+    .custom-cb {
+      width: 18px; height: 18px; border: 1.5px solid var(--border);
+      border-radius: 4px; background: var(--white); display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+      transition: background .15s, border-color .15s;
+    }
+    .diet-item.checked .custom-cb { background: var(--badge-bg); border-color: var(--badge-bg); }
+    .custom-cb::after { content:''; display:none; width:5px; height:9px; border:2px solid var(--white); border-left:none; border-top:none; transform:rotate(45deg) translate(-1px,-1px); }
+    .diet-item.checked .custom-cb::after { display: block; }
+    .diet-item-label { font-size: 13px; color: var(--dark-text); line-height: 1.4; }
+    .diet-item.checked .diet-item-label { color: var(--sand); font-weight: 500; }
+
+    /* ══════════════════════════════════════════════
+       ALLERGIES MODAL
+    ═══════════════════════════════════════════════ */
+    #modal-allergies { width: 800px; max-width: 95vw; }
+
+    .allergy-selected-row {
+      padding: 12px 28px; background: var(--cream);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .allergy-selected-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
+    .allergy-chip-group { display: flex; align-items: center; gap: 4px; }
+    .allergy-chip-name {
+      background: var(--badge-bg); color: var(--white);
+      border-radius: 20px 0 0 20px; padding: 4px 10px; font-size: 12px;
+    }
+    .allergy-chip-severity {
+      border-radius: 0 20px 20px 0; padding: 4px 10px; font-size: 11px;
+      font-weight: 700; color: var(--white);
+    }
+    .chip-sev-fatal    { background: var(--fatal-red); }
+    .chip-sev-severe   { background: var(--severe-or); }
+    .chip-sev-moderate { background: var(--moderate); }
+    .chip-sev-mild     { background: var(--mild-gray); }
+
+    .severity-legend { display: flex; align-items: center; gap: 8px; }
+    .legend-label { font-size: 11px; color: var(--sand-mid); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .legend-badge {
+      border-radius: 4px; padding: 3px 10px; font-size: 11px;
+      font-weight: 700; color: var(--white); letter-spacing: 0.05em;
+    }
+
+    .allergy-column-headers {
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 10px 28px 6px; border-bottom: 1px solid var(--border);
+    }
+    .col-header-cell { display: flex; align-items: center; gap: 12px; }
+    .col-h-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sand-mid); }
+    .col-sev-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sand-mid); text-align: right; }
+
+    .allergy-checklist-body { overflow-y: auto; flex: 1; padding: 0 28px; }
+    .allergy-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .allergy-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .allergy-row.checked { background: #FFF9F0; margin: 0 -8px; padding: 10px 8px; }
+    .allergy-row input[type="checkbox"] { display: none; }
+    .allergy-label { font-size: 13px; color: var(--dark-text); flex: 1; line-height: 1.4; }
+    .allergy-row.checked .allergy-label { color: var(--accent); font-weight: 500; }
+    .allergy-row.checked.fatal-row .allergy-label { color: var(--fatal-red); font-weight: 500; }
+
+    .severity-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .sev-btn {
+      padding: 3px 8px; font-size: 11px; border-radius: 4px;
+      border: 1px solid var(--border); background: var(--white);
+      color: var(--sand-mid); cursor: pointer; transition: all .15s;
+      font-weight: 500;
+    }
+    .sev-btn:hover { background: var(--cream); }
+    .sev-btn.active-mild     { background: var(--mild-gray); border-color: var(--mild-gray); color: var(--white); }
+    .sev-btn.active-moderate { background: var(--moderate); border-color: var(--moderate); color: var(--white); }
+    .sev-btn.active-severe   { background: var(--severe-or); border-color: var(--severe-or); color: var(--white); }
+    .sev-btn.active-fatal    { background: var(--fatal-red); border-color: var(--fatal-red); color: var(--white); }
+
+    .fatal-warning {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #FFF5F5; border: 1px solid #FFCDD2; border-radius: 6px;
+      padding: 12px 16px; margin: 0 28px 0; flex-shrink: 0;
+    }
+    .fatal-warning .warn-icon {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--fatal-red);
+      color: var(--white); font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .fatal-warning p { font-size: 12px; color: var(--fatal-red); line-height: 1.5; }
+    .fatal-warning { display: none; }
+    .fatal-warning.visible { display: flex; }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════ -->
+<div class="header-container">
+  <div class="header-row">
+    <div class="brand-block">
+      <div class="brand-name">The Grand Haven</div>
+      <div class="brand-sub">Private Island Retreat</div>
+    </div>
+    <nav class="primary-nav">
+      <a href="#">Home</a>
+      <a href="#">Villas</a>
+      <a href="#">Dining</a>
+      <a href="#">Spa</a>
+      <a href="#">Experiences</a>
+    </nav>
+    <div class="guest-actions">
+      <button class="bell-btn" title="Notifications">🔔</button>
+      <div class="account-trigger">
+        <span>👤 Hello, Amelia ▾</span>
+      </div>
+      <span class="lang-toggle">EN/VIE</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUB NAV ══════════════════════════════════════ -->
+<div class="sub-nav">
+  <div class="sub-nav-inner">
+    <a class="nav-link active" href="#">Overview</a>
+    <a class="nav-link" href="#">Profile</a>
+    <a class="nav-link" href="#">My Bookings</a>
+    <a class="nav-link" href="#">Itinerary</a>
+    <a class="nav-link" href="#">Spa &amp; Therapy</a>
+    <a class="nav-link" href="#">Dining</a>
+    <a class="nav-link" href="#">Folio</a>
+  </div>
+</div>
+
+<!-- ══ PAGE ═════════════════════════════════════════ -->
+<div class="page-wrapper">
+  <p class="page-eyebrow">Treatment-relevant information only.</p>
+  <h1 class="page-title">Health profile</h1>
+
+  <div class="split-content">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-col">
+
+      <!-- Privacy callout -->
+      <div class="privacy-callout">
+        <div class="lock-icon">🔒</div>
+        <div>
+          <div class="callout-title">Secure Wellness Portal</div>
+          <div class="callout-body">Only your assigned Stillwater Spa therapists can view these notes. Your physical health details are protected.</div>
+        </div>
+      </div>
+
+      <!-- Physical Health Data -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-title">Physical Health Data</span>
+          <span class="badge" id="badge-health">1 Active</span>
+        </div>
+        <div class="card">
+          <div class="card-inner-title">Recorded treatment conditions</div>
+          <div id="treatment-list">
+            <div class="record-row">
+              <div class="record-info">
+                <div class="record-name">Lower-back sensitivity</div>
+                <div class="record-desc">Avoid deep pressure around the lumbar area.</div>
+              </div>
+              <span class="tag tag-active">ACTIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dietary Preferences -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-title">Dietary Preferences</span>
+          <span class="badge" id="badge-dietary">3 Recorded</span>
+        </div>
+        <div class="card">
+          <div class="card-inner-title">Recorded dietary preferences</div>
+          <div id="dietary-list">
+            <div class="record-row">
+              <div class="record-info">
+                <div class="record-name">Dietary preference</div>
+                <div class="record-desc">Vegetarian</div>
+              </div>
+              <span class="tag tag-dietary">DIETARY</span>
+            </div>
+            <div class="record-row">
+              <div class="record-info">
+                <div class="record-name">Milk preference</div>
+                <div class="record-desc">Prefer oat milk</div>
+              </div>
+              <span class="tag tag-pref">PREFERENCE</span>
+            </div>
+            <div class="record-row">
+              <div class="record-info">
+                <div class="record-name">Breakfast preference</div>
+                <div class="record-desc">Light breakfasts and fresh tropical fruit platters in the morning</div>
+              </div>
+              <span class="tag tag-pref">PREFERENCE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Allergies -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-title">Allergies</span>
+          <span class="badge" id="badge-allergy">3 Recorded</span>
+        </div>
+        <div class="card">
+          <div class="card-inner-title">Recorded allergy entries</div>
+          <div id="allergy-list">
+            <div class="record-row">
+              <div class="record-info">
+                <div class="record-name">Shellfish</div>
+                <div class="record-desc">Avoid all shellfish, including prawns, lobster, crab, mussels, oysters, and scallops.</div>
+              </div>
+              <span class="tag tag-fatal">FATAL</span>
+            </div>
+            <div class="record-row">
+              <div class="record-info">
+                <div class="record-name">Tree Nuts</div>
+                <div class="record-desc">Avoid walnuts, pecans, almonds, hazelnuts, and any dishes prepared with tree nut oils.</div>
+              </div>
+              <span class="tag tag-severe">SEVERE</span>
+            </div>
+            <div class="record-row">
+              <div class="record-info">
+                <div class="record-name">Heavy Nightshades</div>
+                <div class="record-desc">Limit heavy tomato-based sauces, eggplant, and peppers in plated meals and sauces.</div>
+              </div>
+              <span class="tag tag-moderate">MODERATE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /left-col -->
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-col">
+      <div class="actions-card">
+        <button class="btn-outline" id="btn-open-edit">ADD/EDIT  HEALTH PROFILE</button>
+        <button class="btn-delete" id="btn-delete-data">REQUEST PHYSICAL-HEALTH DATA DELETION</button>
+      </div>
+    </div>
+
+  </div><!-- /split-content -->
+</div><!-- /page-wrapper -->
+
+<!-- ══ FOOTER ═══════════════════════════════════════ -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="f-name">The Grand Haven</div>
+      <div class="f-tag">A Secluded Tropical Retreat</div>
+      <div class="footer-socials">
+        <div class="social-btn">𝕏</div>
+        <div class="social-btn">f</div>
+        <div class="social-btn">in</div>
+        <div class="social-btn">▶</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Stay</h4>
+      <a href="#">Villas &amp; Suites</a>
+      <a href="#">Retreat Packages</a>
+      <a href="#">Long Stay Offers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Experiences</h4>
+      <a href="#">Dining</a>
+      <a href="#">Spa &amp; Therapy</a>
+      <a href="#">Island Experiences</a>
+      <a href="#">Private Retreats</a>
+    </div>
+    <div class="footer-col">
+      <h4>Find Us</h4>
+      <a href="#">📍 A secluded tropical shore · Arrival details shared with confirmed guests</a>
+      <a href="#">✉ stay@thegrandhaven.com</a>
+      <a href="#">📞 +1 (888) 472-6836</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 The Grand Haven. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">FAQs</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Stay</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════════
+     EDIT / CREATE HEALTH PROFILE MODAL
+═══════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-edit" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+  <div class="modal-box" style="width:720px; max-width:95vw; max-height:90vh; display:flex; flex-direction:column;">
+
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="edit-modal-title">
+          <span style="font-family:'Georgia',serif; font-style:italic; color:var(--accent); font-size:15px; font-weight:400; display:block; margin-bottom:4px;">Create your health profile.</span>
+          New Health Profile
+        </div>
+      </div>
+      <button class="modal-close" id="btn-close-edit" aria-label="Close">✕</button>
+    </div>
+
+    <div style="overflow-y:auto; flex:1; padding: 0 28px 28px;">
+
+      <!-- Mode selection -->
+      <div style="margin-bottom:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span style="font-size:14px; font-weight:600; color:var(--dark-text);">Health Profile Mode</span>
+          <span style="font-size:12px; color:var(--sand-light);">Choose how you want to work</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <label class="mode-card" id="mode-edit-card" style="border:1.5px solid var(--border); border-radius:8px; padding:16px; cursor:pointer; transition:border-color .2s;">
+            <input type="radio" name="mode" value="edit" style="display:none;" id="mode-edit" checked>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <div style="width:16px; height:16px; border-radius:50%; border:2px solid var(--sand); background:var(--sand); display:flex; align-items:center; justify-content:center;">
+                <div style="width:6px; height:6px; border-radius:50%; background:white;"></div>
+              </div>
+              <span style="font-size:13px; font-weight:600; color:var(--dark-text);">Edit existing profile</span>
+            </div>
+            <p style="font-size:12px; color:var(--sand-light); line-height:1.5;">Review the current guest record, update existing entries, and add new health details without creating a duplicate profile.</p>
+          </label>
+          <label class="mode-card" id="mode-add-card" style="border:1.5px solid var(--border); border-radius:8px; padding:16px; cursor:pointer; transition:border-color .2s;">
+            <input type="radio" name="mode" value="add" style="display:none;" id="mode-add">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <div style="width:16px; height:16px; border-radius:50%; border:2px solid var(--border); background:white;"></div>
+              <span style="font-size:13px; font-weight:600; color:var(--dark-text);">Add new profile</span>
+            </div>
+            <p style="font-size:12px; color:var(--sand-light); line-height:1.5;">Start from a blank profile and capture the guest identity, physical health details, dietary preferences, and allergies in one flow.</p>
+          </label>
+        </div>
+      </div>
+
+      <!-- Privacy callout -->
+      <div class="privacy-callout" style="margin-bottom:24px;">
+        <div class="lock-icon">🔒</div>
+        <div>
+          <div class="callout-title">Secure Wellness Portal</div>
+          <div class="callout-body">Only your assigned Stillwater Spa therapists can view these notes. Your physical health details are protected.</div>
+        </div>
+      </div>
+
+      <!-- Profile Identity -->
+      <div style="margin-bottom:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span style="font-size:14px; font-weight:600; color:var(--dark-text);">Profile Identity</span>
+          <span style="font-size:12px; color:var(--sand-light);">Editable when adding a new profile</span>
+        </div>
+        <div class="card" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div>
+            <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em;">Guest Name</label>
+            <input type="text" value="Amelia Rose" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; margin-top:6px; font-family:inherit; color:var(--dark-text);">
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em;">Email Address</label>
+            <input type="email" value="amelia.rose@example.com" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; margin-top:6px; font-family:inherit; color:var(--dark-text);">
+          </div>
+          <div style="grid-column:1/-1;">
+            <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em;">Preferred Contact</label>
+            <input type="text" value="Email for wellness updates and dietary confirmations" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; margin-top:6px; font-family:inherit; color:var(--dark-text);">
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em;">Booking Reference</label>
+            <input type="text" value="GH-2048" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; margin-top:6px; font-family:inherit; color:var(--dark-text);">
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em;">Arrival Date</label>
+            <input type="text" value="12 Apr 2025" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; margin-top:6px; font-family:inherit; color:var(--dark-text);">
+          </div>
+        </div>
+      </div>
+
+      <!-- Physical Health Data section -->
+      <div style="margin-bottom:24px;">
+        <div class="section-header" style="margin-bottom:12px;">
+          <span class="section-title">Physical Health Data</span>
+          <span class="badge">1 Existing</span>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:13px; font-weight:500; color:var(--dark-text);">Existing records</span>
+            <span style="font-size:12px; color:var(--sand-light);">Review and edit before saving</span>
+          </div>
+          <div class="record-row">
+            <div class="record-info">
+              <div class="record-name">Lower-back sensitivity</div>
+              <div class="record-desc">Avoid deep pressure around the lumbar area.</div>
+            </div>
+            <span class="tag tag-active">ACTIVE</span>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid var(--border); margin-top:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:13px; font-weight:500; color:var(--dark-text);">Add another record</span>
+              <span style="font-size:12px; color:var(--sand-light);">Use this for new conditions</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:6px;">Condition / Medical Focus</label>
+                <input type="text" placeholder="e.g. Chronic joint stiffness, recent ankle sprain" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; font-family:inherit; color:var(--dark-text);">
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:6px;">Severity</label>
+                <select style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; font-family:inherit; color:var(--dark-text); background:white;">
+                  <option value="">Select severity</option>
+                  <option>Mild</option><option>Moderate</option><option>Severe</option><option>Fatal</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:6px;">Notes</label>
+                <textarea rows="3" placeholder="e.g. Please avoid heavy oil on legs, gentle manipulation only (Share only what your therapist needs.)" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; font-family:inherit; color:var(--dark-text); resize:vertical;"></textarea>
+              </div>
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="cb-health-confirm" style="width:16px; height:16px; margin-top:2px; accent-color:var(--badge-bg);">
+                <span style="font-size:12px; color:var(--sand-light); line-height:1.5;">Confirm this health detail is relevant to customized spa therapy treatments.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dietary Preferences section -->
+      <div style="margin-bottom:24px;">
+        <div class="section-header" style="margin-bottom:12px;">
+          <span class="section-title">Dietary Preferences</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge">3 Existing</span>
+            <button class="btn-outline" style="padding:6px 12px; font-size:11px;" onclick="openDietaryModal()">Edit →</button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:13px; font-weight:500; color:var(--dark-text);">Existing preferences</span>
+            <span style="font-size:12px; color:var(--sand-light);">Review and edit before saving</span>
+          </div>
+          <div class="record-row">
+            <div class="record-info"><div class="record-name">Dietary preference</div><div class="record-desc">Vegetarian</div></div>
+            <span class="tag tag-dietary">DIETARY</span>
+          </div>
+          <div class="record-row">
+            <div class="record-info"><div class="record-name">Milk preference</div><div class="record-desc">Prefer oat milk</div></div>
+            <span class="tag tag-pref">PREFERENCE</span>
+          </div>
+          <div class="record-row">
+            <div class="record-info"><div class="record-name">Breakfast preference</div><div class="record-desc">Light breakfasts and fresh tropical fruit platters in the morning</div></div>
+            <span class="tag tag-pref">PREFERENCE</span>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid var(--border); margin-top:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:13px; font-weight:500; color:var(--dark-text);">Add another preference</span>
+              <span style="font-size:12px; color:var(--sand-light);">Use this for new dietary notes</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:6px;">Preference Type</label>
+                <select style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; font-family:inherit; color:var(--dark-text); background:white;">
+                  <option value="">Select preference type</option>
+                  <option>Dietary</option><option>Preference</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:6px;">Notes</label>
+                <textarea rows="3" placeholder="e.g. Prefer lighter breakfasts, oat milk, no added MSG. Enjoy fresh tropical fruit platters in the morning." style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; font-family:inherit; color:var(--dark-text); resize:vertical;"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Allergies section -->
+      <div style="margin-bottom:24px;">
+        <div class="section-header" style="margin-bottom:12px;">
+          <span class="section-title">Allergies</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge">3 Existing</span>
+            <button class="btn-outline" style="padding:6px 12px; font-size:11px;" onclick="openAllergyModal()">Edit →</button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:13px; font-weight:500; color:var(--dark-text);">Existing allergies</span>
+            <span style="font-size:12px; color:var(--sand-light);">Review and edit before saving</span>
+          </div>
+          <div class="record-row">
+            <div class="record-info"><div class="record-name">Shellfish</div><div class="record-desc">Avoid all shellfish, including prawns, lobster, crab, mussels, oysters, and scallops.</div></div>
+            <span class="tag tag-fatal">FATAL</span>
+          </div>
+          <div class="record-row">
+            <div class="record-info"><div class="record-name">Tree Nuts</div><div class="record-desc">Avoid walnuts, pecans, almonds, hazelnuts, and any dishes prepared with tree nut oils.</div></div>
+            <span class="tag tag-severe">SEVERE</span>
+          </div>
+          <div class="record-row">
+            <div class="record-info"><div class="record-name">Heavy Nightshades</div><div class="record-desc">Limit heavy tomato-based sauces, eggplant, and peppers in plated meals and sauces.</div></div>
+            <span class="tag tag-moderate">MODERATE</span>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid var(--border); margin-top:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:13px; font-weight:500; color:var(--dark-text);">Add another allergy</span>
+              <span style="font-size:12px; color:var(--sand-light);">Use this for new allergy entries</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:6px;">Allergen</label>
+                <input type="text" placeholder="e.g. Gluten, dairy, shellfish" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; font-family:inherit; color:var(--dark-text);">
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:6px;">Severity</label>
+                <select style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; font-family:inherit; color:var(--dark-text); background:white;">
+                  <option value="">Select severity</option>
+                  <option>Mild</option><option>Moderate</option><option>Severe</option><option>Fatal</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--sand-mid); font-weight:600; text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:6px;">Notes</label>
+                <textarea rows="3" placeholder="e.g. Avoid all shellfish, including prawns, lobster, crab, mussels, oysters, and scallops." style="width:100%; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-size:13px; font-family:inherit; color:var(--dark-text); resize:vertical;"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /scroll area -->
+
+    <!-- Modal footer -->
+    <div class="modal-footer">
+      <span class="modal-footer-info">Save updates the selected profile. Discard returns to the overview without saving changes.</span>
+      <div class="modal-footer-btns">
+        <button class="btn-cancel" id="btn-discard-edit">Discard</button>
+        <button class="btn-save" id="btn-save-edit">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     DIETARY PREFERENCES MODAL
+═══════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-dietary" role="dialog" aria-modal="true" aria-labelledby="dietary-modal-title">
+  <div class="modal-box" id="modal-dietary-box">
+
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="dietary-modal-title">Dietary Preferences</div>
+        <div class="modal-subtitle">Please let us know your dietary preferences. Select all that apply.</div>
+      </div>
+      <button class="modal-close" id="btn-close-dietary" aria-label="Close">✕</button>
+    </div>
+
+    <!-- Selected chips bar -->
+    <div class="selected-bar">
+      <span class="selected-label">Selected:</span>
+      <div id="dietary-selected-chips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+    </div>
+
+    <!-- Checklist body -->
+    <div class="checklist-body">
+      <div class="diet-grid" id="diet-grid"></div>
+    </div>
+
+    <div class="modal-footer">
+      <span class="modal-footer-info" id="dietary-count-label">0 preferences selected</span>
+      <div class="modal-footer-btns">
+        <button class="btn-cancel" id="btn-cancel-dietary">Cancel</button>
+        <button class="btn-save" id="btn-save-dietary">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     FOOD ALLERGIES MODAL
+═══════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-allergies" role="dialog" aria-modal="true" aria-labelledby="allergy-modal-title">
+  <div class="modal-box" id="modal-allergy-box">
+
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="allergy-modal-title">Food Allergies</div>
+        <div class="modal-subtitle">Please let us know if you have any food allergies. Select all that apply and assign severity.</div>
+      </div>
+      <button class="modal-close" id="btn-close-allergy" aria-label="Close">✕</button>
+    </div>
+
+    <!-- Selected + Legend -->
+    <div class="allergy-selected-row">
+      <div class="allergy-selected-chips" id="allergy-selected-chips">
+        <span class="selected-label">Selected:</span>
+      </div>
+      <div class="severity-legend">
+        <span class="legend-label">Severity legend:</span>
+        <span class="legend-badge" style="background:var(--fatal-red);">FATAL</span>
+        <span class="legend-badge" style="background:var(--severe-or);">SEVERE</span>
+        <span class="legend-badge" style="background:var(--moderate);">MODERATE</span>
+        <span class="legend-badge" style="background:var(--mild-gray);">MILD</span>
+      </div>
+    </div>
+
+    <!-- Column headers -->
+    <div class="allergy-column-headers">
+      <div class="col-header-cell">
+        <div style="width:18px; height:18px; border:1.5px solid var(--border); border-radius:4px; flex-shrink:0;"></div>
+        <span class="col-h-label">Allergen</span>
+        <span style="flex:1;"></span>
+        <span class="col-sev-label">Assign Severity</span>
+      </div>
+      <div class="col-header-cell" style="padding-left:24px;">
+        <div style="width:18px; height:18px; border:1.5px solid var(--border); border-radius:4px; flex-shrink:0;"></div>
+        <span class="col-h-label">Allergen</span>
+        <span style="flex:1;"></span>
+        <span class="col-sev-label">Assign Severity</span>
+      </div>
+    </div>
+
+    <!-- Allergy list body -->
+    <div class="allergy-checklist-body" id="allergy-checklist-body">
+      <div class="allergy-grid" id="allergy-grid"></div>
+    </div>
+
+    <!-- Fatal warning -->
+    <div class="fatal-warning" id="fatal-warning" style="margin:12px 28px;">
+      <div class="warn-icon">!</div>
+      <p>Fatal allergies are flagged to all culinary and service teams. Please verify accuracy before saving.</p>
+    </div>
+
+    <div class="modal-footer">
+      <span class="modal-footer-info" id="allergy-count-label">0 allergies selected</span>
+      <div class="modal-footer-btns">
+        <button class="btn-cancel" id="btn-cancel-allergy">Cancel</button>
+        <button class="btn-save" id="btn-save-allergy">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ═══════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════
+const DIET_OPTIONS = [
+  'Alkaline Diet (No Acidic Food)', 'Atkins',
+  'Chicken-Free (no chicken stock)', 'Dairy-Free',
+  'Diabetic Diet (Low Sugar)', 'Egg-Free',
+  'Gluten Free Diet', 'Halal Diet',
+  'Jain Vegetarian (Indian)', 'Kosher Diet',
+  'Lacto-Ovo Vegetarian (Only Dairy Food & Plant Food)', 'Lacto-Vegetarian (Only Dairy Food & Plant Food, but no Eggs)',
+  'Low Calorie Diet', 'Low Carbohydrate Diet',
+  'Low Fat Diet', 'Low Protein Diet',
+  'Low Sodium Diet', 'Meat Free',
+  'No Beef', 'No Pigeon',
+  'No Pork/Lard', 'No Uncooked Product',
+  'Ovo-Vegetarian (Only Eggs & Plant Food)', 'Paleo',
+  'Pescetarian', 'Pollotarian Diet',
+  'Polyois (sugar-free)', 'Pure Organic / All Natural',
+  'Salt-Free', 'Soy-Free',
+  'Spicy-Free', 'The Ketogenic Diet',
+  'Vegan (Only Plant Food and Products)', 'Very Low Calorie Diet (800 calories per day)',
+  'Yeast-Free', ''
+];
+
+const ALLERGY_OPTIONS = [
+  'Alcohol', 'All Dairy Products',
+  'Asparagus', 'Beans',
+  'Berries', 'Celery',
+  'Cheese', 'Crustaceans',
+  'Eggs', 'Fish',
+  'Gluten', 'Garlic',
+  'Lupin', 'Milk (Lactose Intolerant)',
+  'Molluscs (Mussel, Oyster)', 'MSG',
+  'Mustard', 'Onion',
+  'Peanuts', 'Poultry',
+  'Seafood', 'Seeds',
+  'Sesame', 'Shellfish',
+  'Soy Products', 'Starch (Rice)',
+  'Strawberry', 'Sulphur Dioxide and Sulphites',
+  'Tomato', 'Tree Nuts (Walnuts, Pecans, Almonds)',
+  'Wheat', 'Yeast'
+];
+
+// State
+let selectedDiets = new Set(['Vegetarian', 'Dairy-Free', 'Gluten Free Diet']);
+let selectedAllergies = {}; // name → severity
+
+// Pre-populate default allergies
+selectedAllergies['Shellfish']                          = 'fatal';
+selectedAllergies['Tree Nuts (Walnuts, Pecans, Almonds)'] = 'severe';
+selectedAllergies['Gluten']                             = 'moderate';
+
+// ═══════════════════════════════════════════════
+//  UTILITY
+// ═══════════════════════════════════════════════
+function escapeHtml(str){ return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ═══════════════════════════════════════════════
+//  DIETARY MODAL
+// ═══════════════════════════════════════════════
+function buildDietGrid(){
+  const grid = document.getElementById('diet-grid');
+  grid.innerHTML = '';
+  DIET_OPTIONS.forEach(name => {
+    const item = document.createElement('div');
+    item.className = 'diet-item' + (selectedDiets.has(name) ? ' checked' : '');
+    item.dataset.name = name;
+    if(!name){ item.style.pointerEvents='none'; }
+    item.innerHTML = `
+      <div class="custom-cb"></div>
+      <span class="diet-item-label">${escapeHtml(name)}</span>
+    `;
+    item.addEventListener('click', () => {
+      if(!name) return;
+      if(selectedDiets.has(name)){ selectedDiets.delete(name); item.classList.remove('checked'); }
+      else { selectedDiets.add(name); item.classList.add('checked'); }
+      updateDietaryUI();
+    });
+    grid.appendChild(item);
+  });
+}
+
+function updateDietaryUI(){
+  const chips = document.getElementById('dietary-selected-chips');
+  chips.innerHTML = '';
+  selectedDiets.forEach(name => {
+    const chip = document.createElement('div');
+    chip.className = 'selected-chip';
+    chip.innerHTML = `<span>${escapeHtml(name)}</span><button class="chip-remove" data-name="${escapeHtml(name)}">✕</button>`;
+    chip.querySelector('.chip-remove').addEventListener('click', e => {
+      e.stopPropagation();
+      const n = e.currentTarget.dataset.name;
+      selectedDiets.delete(n);
+      // uncheck grid item
+      document.querySelectorAll('.diet-item').forEach(el => {
+        if(el.dataset.name === n) el.classList.remove('checked');
+      });
+      updateDietaryUI();
+    });
+    chips.appendChild(chip);
+  });
+  const cnt = selectedDiets.size;
+  document.getElementById('dietary-count-label').textContent = `${cnt} preference${cnt!==1?'s':''} selected`;
+}
+
+function openDietaryModal(){
+  document.getElementById('modal-dietary').classList.add('open');
+  buildDietGrid();
+  updateDietaryUI();
+}
+
+document.getElementById('btn-close-dietary').addEventListener('click', () => {
+  document.getElementById('modal-dietary').classList.remove('open');
+});
+document.getElementById('btn-cancel-dietary').addEventListener('click', () => {
+  document.getElementById('modal-dietary').classList.remove('open');
+});
+document.getElementById('btn-save-dietary').addEventListener('click', () => {
+  document.getElementById('modal-dietary').classList.remove('open');
+  // update main badge
+  document.getElementById('badge-dietary').textContent = selectedDiets.size + ' Recorded';
+});
+document.getElementById('modal-dietary').addEventListener('click', e => {
+  if(e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+});
+
+// ═══════════════════════════════════════════════
+//  ALLERGIES MODAL
+// ═══════════════════════════════════════════════
+function sevClass(sev){
+  const m = { mild:'mild-gray', moderate:'moderate', severe:'severe-or', fatal:'fatal-red' };
+  return `var(--${m[sev]||'mild-gray'})`;
+}
+function sevTagClass(sev){ return 'tag-'+sev; }
+function capitalise(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+function buildAllergyGrid(){
+  const grid = document.getElementById('allergy-grid');
+  grid.innerHTML = '';
+  ALLERGY_OPTIONS.forEach(name => {
+    const checked = name in selectedAllergies;
+    const sev = selectedAllergies[name] || '';
+    const isFatal = sev === 'fatal';
+
+    const cell = document.createElement('div');
+    cell.className = 'allergy-row' + (checked?' checked':'') + (isFatal?' fatal-row':'');
+    cell.dataset.name = name;
+
+    cell.innerHTML = `
+      <div class="custom-cb" style="${checked?'background:var(--badge-bg);border-color:var(--badge-bg);':''}" >
+        ${checked?'<span style="display:block;width:5px;height:9px;border:2px solid white;border-left:none;border-top:none;transform:rotate(45deg) translate(-1px,-1px);"></span>':''}
+      </div>
+      <span class="allergy-label">${escapeHtml(name)}</span>
+      <div class="severity-btns">
+        <button class="sev-btn ${sev==='mild'?'active-mild':''}" data-sev="mild">Mild</button>
+        <button class="sev-btn ${sev==='moderate'?'active-moderate':''}" data-sev="moderate">Mod</button>
+        <button class="sev-btn ${sev==='severe'?'active-severe':''}" data-sev="severe">Sev</button>
+        <button class="sev-btn ${sev==='fatal'?'active-fatal':''}" data-sev="fatal">Fatal</button>
+      </div>
+    `;
+
+    // Checkbox toggle
+    const cbEl = cell.querySelector('.custom-cb');
+    cbEl.addEventListener('click', e => {
+      e.stopPropagation();
+      if(name in selectedAllergies){ delete selectedAllergies[name]; }
+      else { selectedAllergies[name] = 'mild'; }
+      buildAllergyGrid();
+      updateAllergyUI();
+    });
+
+    // Severity buttons
+    cell.querySelectorAll('.sev-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const s = btn.dataset.sev;
+        selectedAllergies[name] = s;
+        if(!(name in selectedAllergies)) selectedAllergies[name] = s; // ensure checked
+        buildAllergyGrid();
+        updateAllergyUI();
+      });
+    });
+
+    grid.appendChild(cell);
+  });
+}
+
+function updateAllergyUI(){
+  const chipsEl = document.getElementById('allergy-selected-chips');
+  chipsEl.innerHTML = '<span class="selected-label">Selected:</span>';
+
+  let fatalCount = 0, severeCount = 0, modCount = 0, mildCount = 0;
+
+  Object.entries(selectedAllergies).forEach(([name, sev]) => {
+    const group = document.createElement('div');
+    group.className = 'allergy-chip-group';
+    const sevCls = 'chip-sev-'+sev;
+    group.innerHTML = `
+      <span class="allergy-chip-name">${escapeHtml(name)}</span>
+      <span class="allergy-chip-severity ${sevCls}">${escapeHtml(capitalise(sev))}</span>
+    `;
+    chipsEl.appendChild(group);
+    if(sev==='fatal') fatalCount++;
+    if(sev==='severe') severeCount++;
+    if(sev==='moderate') modCount++;
+    if(sev==='mild') mildCount++;
+  });
+
+  const total = Object.keys(selectedAllergies).length;
+  let parts = [];
+  if(fatalCount) parts.push(`${fatalCount} Fatal`);
+  if(severeCount) parts.push(`${severeCount} Severe`);
+  if(modCount) parts.push(`${modCount} Moderate`);
+  if(mildCount) parts.push(`${mildCount} Mild`);
+  const detail = parts.length ? ' · ' + parts.join(', ') : '';
+  document.getElementById('allergy-count-label').textContent = `${total} ${total===1?'allergy':'allergies'} selected${detail}`;
+
+  // fatal warning
+  document.getElementById('fatal-warning').classList.toggle('visible', fatalCount > 0);
+}
+
+function openAllergyModal(){
+  document.getElementById('modal-allergies').classList.add('open');
+  buildAllergyGrid();
+  updateAllergyUI();
+}
+
+document.getElementById('btn-close-allergy').addEventListener('click', () => {
+  document.getElementById('modal-allergies').classList.remove('open');
+});
+document.getElementById('btn-cancel-allergy').addEventListener('click', () => {
+  document.getElementById('modal-allergies').classList.remove('open');
+});
+document.getElementById('btn-save-allergy').addEventListener('click', () => {
+  document.getElementById('modal-allergies').classList.remove('open');
+  document.getElementById('badge-allergy').textContent = Object.keys(selectedAllergies).length + ' Recorded';
+});
+document.getElementById('modal-allergies').addEventListener('click', e => {
+  if(e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+});
+
+// ═══════════════════════════════════════════════
+//  EDIT PROFILE MODAL
+// ═══════════════════════════════════════════════
+document.getElementById('btn-open-edit').addEventListener('click', () => {
+  document.getElementById('modal-edit').classList.add('open');
+});
+document.getElementById('btn-close-edit').addEventListener('click', () => {
+  document.getElementById('modal-edit').classList.remove('open');
+});
+document.getElementById('btn-discard-edit').addEventListener('click', () => {
+  document.getElementById('modal-edit').classList.remove('open');
+});
+document.getElementById('btn-save-edit').addEventListener('click', () => {
+  document.getElementById('modal-edit').classList.remove('open');
+  alert('Health profile saved successfully!');
+});
+document.getElementById('modal-edit').addEventListener('click', e => {
+  if(e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+});
+
+// Mode card radio behaviour
+['mode-edit', 'mode-add'].forEach(id => {
+  document.getElementById(id).addEventListener('change', function(){
+    const editCard = document.getElementById('mode-edit-card');
+    const addCard  = document.getElementById('mode-add-card');
+    if(this.value === 'edit'){
+      editCard.style.borderColor = 'var(--sand)';
+      addCard.style.borderColor  = 'var(--border)';
+      editCard.querySelector('[style*="border-radius:50%"]').style.background = 'var(--sand)';
+      addCard.querySelector('[style*="border-radius:50%"]').style.background  = 'white';
+    } else {
+      addCard.style.borderColor  = 'var(--sand)';
+      editCard.style.borderColor = 'var(--border)';
+    }
+  });
+  document.getElementById(id+'_card');
+});
+
+// ═══════════════════════════════════════════════
+//  LINK EDIT MODAL → DIETARY / ALLERGY MODALS
+// ═══════════════════════════════════════════════
+// (Edit modal inline buttons already call openDietaryModal() / openAllergyModal())
+
+// Delete button confirmation
+document.getElementById('btn-delete-data').addEventListener('click', () => {
+  if(confirm('Are you sure you want to request deletion of all your Physical Health Data? This action cannot be undone.')){
+    alert('Your deletion request has been submitted and will be processed within 5 business days.');
+  }
+});
+</script>
+
+</body>
+</html>

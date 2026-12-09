@@ -1,0 +1,233 @@
+@startuml WF02_Retreat_Booking_CheckIn
+
+' ============================================================
+' WF02: Retreat Package Booking & Accommodation Check-In
+' Covers: UC04, UC06, UC07, UC08, UC09, UC10
+' Level: Requirements Analysis (System & Actors)
+' ============================================================
+
+skinparam backgroundColor #F0F8FF
+skinparam shadowing true
+skinparam roundCorner 12
+
+skinparam activity {
+    BackgroundColor #BBDEFB
+    BorderColor #1565C0
+    FontColor #0D47A1
+    FontSize 12
+    FontName Inter
+}
+
+skinparam arrow {
+    Color #1565C0
+    FontColor #0D47A1
+    FontSize 10
+}
+
+skinparam note {
+    BackgroundColor #E3F2FD
+    BorderColor #42A5F5
+    FontColor #0D47A1
+}
+
+skinparam partition {
+    BackgroundColor #E8EAF6
+    BorderColor #3F51B5
+    FontColor #1A237E
+}
+
+title <size:18><b><color:#0D47A1>WF02: Retreat Package Booking & Accommodation Check-In</color></b></size>\n<size:12><color:#1565C0>Covers: UC04 (Master Data) · UC06 (Browse) · UC07 (Book & Pay) · UC08 (Check-In) · UC09 (Villa Mgmt) · UC10 (Itinerary)</color></size>
+
+|#E3F2FD| **Guest** |
+|#BBDEFB| **System** |
+|#C8E6C9| **Receptionist** |
+|#D1C4E9| **Payment Gateway (SYS-01)** |
+
+' === PRE-SETUP (UC04) ===
+
+partition "**Thiết lập dữ liệu nền — Admin (UC04)**" #E8EAF6 {
+    |**System**|
+    :0. [Tiền điều kiện]\nAdmin đã thiết lập Master Data:\n• Villa Categories\n• Spa Services\n• Retreat Packages\n(theo chuẩn GWI Standards);
+}
+
+' === BROWSE & BOOK (UC06 + UC07) ===
+
+partition "**Duyệt & Đặt gói nghỉ dưỡng (UC06 + UC07)**" #E8EAF6 {
+
+    |**Guest**|
+    start
+    :1. Truy cập trang\n"Retreat Packages";
+
+    |**System**|
+    :2. Hiển thị danh mục gói\nvới hình ảnh, mô tả, giá\nvà trạng thái availability;
+
+    |**Guest**|
+    :3. Lọc theo mục tiêu sức khỏe\n(Weight Loss, Stress Relief,\nYoga, Detox...);
+
+    |**System**|
+    :4. Lọc và hiển thị\ncác gói phù hợp;
+
+    if (Có gói phù hợp?) then (Không)
+        :AF06-1. Gợi ý:\n"Không tìm thấy gói.\nHãy thử điều chỉnh bộ lọc";
+        stop
+    else (Có)
+    endif
+
+    |**Guest**|
+    :5. Chọn một gói và xem\nchi tiết (duration, spa sessions,\nmeals, villa types);
+
+    :6. Chọn ngày Check-In\nvà Check-Out;
+
+    |**System**|
+    :7. Kiểm tra tính khả dụng\ncho ngày đã chọn;
+
+    if (Có villa trống?) then (Không)
+        :AF07-1. Gợi ý ngày thay thế\nhoặc loại villa khác;
+        |**Guest**|
+        :Chọn lại ngày;
+        detach
+    else (Có)
+    endif
+
+    |**Guest**|
+    :8. Chọn loại Villa\n(Deluxe Pool, Garden...);
+
+    |**System**|
+    :9. Tính toán tổng chi phí\nvà số tiền đặt cọc\n(Total × Deposit_Percentage);
+
+    :10. Hiển thị Booking Summary:\n• Package + Villa + Dates\n• Tổng chi phí\n• Số tiền cọc;
+
+    |**Guest**|
+    :11. Xem lại tóm tắt\nvà nhấn "Thanh toán đặt cọc";
+
+    |**System**|
+    :12. Chuyển hướng đến\nPayment Gateway (SYS-01);
+
+    |**Payment Gateway (SYS-01)**|
+    :13. Xử lý thanh toán\nđặt cọc online;
+
+    |**System**|
+    if (Thanh toán thành công?) then (Thất bại)
+        :EF07-1. Hiển thị:\n"Thanh toán không được\nxử lý. Vui lòng thử lại"\n— Booking KHÔNG được tạo;
+
+        if (Timeout 15 phút?) then (Hết thời gian)
+            :EF07-2. Hủy reservation;\nGiải phóng villa inventory;
+            stop
+        else (Thử lại)
+            |**Guest**|
+            :Quay lại bước 11;
+            detach
+        endif
+    else (Thành công)
+    endif
+
+    :14. Tạo BOOKING record\n(Status = "Confirmed — Deposit Paid");
+
+    :15. Reserve villa inventory\ncho ngày đã chọn;
+
+    :16. Gửi email xác nhận\nvới chi tiết booking;
+
+    note right
+      **UC06 + UC07 hoàn thành**
+      Booking đã được tạo
+      Deposit đã thanh toán
+    end note
+}
+
+' === CHECK-IN (UC08 + UC09) ===
+
+partition "**Nhận phòng — Check-In (UC08 + UC09)**" #E8EAF6 {
+
+    |**Receptionist**|
+    :17. Mở Dashboard\n"Khách đến hôm nay"\n(Today's Arrivals);
+
+    |**System**|
+    :18. Hiển thị danh sách\nkhách expected check-in\nvới chi tiết booking;
+
+    |**Receptionist**|
+    :19. Chọn booking của khách\nđến nhận phòng;
+
+    |**System**|
+    :20. Hiển thị chi tiết booking,\nthông tin gói, health profile\nsummary;
+
+    |**Receptionist**|
+    :21. Xác minh danh tính khách\n(CMND / CCCD / Passport);
+
+    :22. Nhập thông tin khai báo\ntạm trú (Luật Cư trú 2020);
+
+    |**System**|
+    :23. Mã hóa dữ liệu giấy tờ\nvà lưu vào\nRESIDENCE_DECLARATION\n(BR-06);
+
+    |**Receptionist**|
+    :24. Gán số villa cụ thể\n(VD: V101, V205);
+
+    |**System**|
+    if (Villa sẵn sàng?) then (Đang Maintenance)
+        :EF08-1. Cảnh báo và\ngợi ý villa thay thế;
+        |**Receptionist**|
+        :Chọn villa khác;
+        detach
+    else (Available)
+    endif
+
+    if (Deposit đã nhận?) then (Chưa)
+        :EF08-2. Chặn check-in:\n"Đặt cọc chưa được\nthanh toán";
+        stop
+    else (Đã nhận)
+    endif
+
+    :25. Cập nhật Booking Status\n= "Checked-In";
+
+    :26. Cập nhật Villa Status\n= "Occupied" (UC09);
+
+    :27. Tạo lịch trình (Itinerary)\nvà gửi welcome email;
+
+    note right
+      **UC08 + UC09 hoàn thành**
+      Khách đã nhận phòng
+      Villa đã được gán
+    end note
+}
+
+' === VIEW ITINERARY (UC10) ===
+
+partition "**Xem chi tiết & Lịch trình (UC10)**" #E8EAF6 {
+
+    |**Guest**|
+    :28. Truy cập "Booking của tôi";
+
+    |**System**|
+    :29. Hiển thị danh sách\nbooking (quá khứ, hiện tại,\nsắp tới);
+
+    |**Guest**|
+    :30. Chọn booking hiện tại;
+
+    |**System**|
+    :31. Hiển thị chi tiết:\n• Gói, ngày, villa\n• Tóm tắt thanh toán;
+
+    |**Guest**|
+    :32. Nhấn "Xem Lịch trình";
+
+    |**System**|
+    :33. Hiển thị timeline hàng ngày:\n• Spa sessions\n• Bữa ăn\n• Yoga classes\n• Ngày trả phòng;
+
+    note right
+      **UC10 hoàn thành**
+      Khách xem được
+      toàn bộ lịch trình
+    end note
+}
+
+stop
+
+legend right
+  |= Màu |= Vai trò |
+  | <#E3F2FD> | Guest (Khách hàng) |
+  | <#BBDEFB> | System (Hệ thống) |
+  | <#C8E6C9> | Receptionist (Lễ tân) |
+  | <#D1C4E9> | Payment Gateway (SYS-01) |
+end legend
+
+footer <size:10><color:#1565C0>WF02 — FA26-ISP392-IS2005-G4 | The Grand Haven | Generated: 2026-09-21</color></size>
+
+@enduml

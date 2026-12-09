@@ -1,0 +1,76 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%-- Shared Module 6 layout for Figma screens 39-43. Set hkActive and hkCrumb before including. --%>
+<c:set var="hkLang" value="${empty sessionScope.lang ? 'en' : sessionScope.lang}"/>
+<div class="hk-shell">
+    <aside class="hk-sidebar">
+        <a class="hk-brand" href="${pageContext.request.contextPath}/">
+            <span class="hk-brand-name">The Grand Haven</span>
+            <span class="hk-brand-sub">${hkLang == 'vi' ? 'Vận hành nhân viên' : 'Staff operations'}</span>
+        </a>
+        <p class="hk-workspace">${hkLang == 'vi' ? 'Tổ buồng phòng' : 'Housekeeping'}</p>
+        <nav class="hk-nav" aria-label="${hkLang == 'vi' ? 'Điều hướng buồng phòng' : 'Housekeeping navigation'}">
+            <a href="${pageContext.request.contextPath}/housekeeping/dashboard"
+               class="${hkActive == 'dashboard' ? 'is-active' : ''}">
+               ${hkLang == 'vi' ? 'Bảng công việc' : 'Task board'}
+            </a>
+            <a href="${pageContext.request.contextPath}/housekeeping/tasks"
+               class="${hkActive == 'cleaning' ? 'is-active' : ''}">
+               ${hkLang == 'vi' ? 'Công việc vệ sinh' : 'Cleaning tasks'}
+            </a>
+            <c:if test="${housekeepingActor.canWrite}">
+                <a href="${pageContext.request.contextPath}/housekeeping/minibar"
+                   class="${hkActive == 'minibar' ? 'is-active' : ''}">
+                   ${hkLang == 'vi' ? 'Minibar / tiện nghi' : 'Minibar / amenities'}
+                </a>
+                <a href="${pageContext.request.contextPath}/housekeeping/laundry"
+                   class="${hkActive == 'laundry' ? 'is-active' : ''}">
+                   ${hkLang == 'vi' ? 'Dịch vụ giặt là' : 'Laundry service'}
+                </a>
+            </c:if>
+            <a href="${pageContext.request.contextPath}/housekeeping/maintenance"
+               class="${hkActive == 'maintenance' ? 'is-active' : ''}">
+               ${hkLang == 'vi' ? 'Báo cáo bảo trì' : 'Maintenance report'}
+            </a>
+        </nav>
+        <div class="hk-property">
+            <span>${hkLang == 'vi' ? 'Cơ sở' : 'Property'}</span>
+            <strong>The Grand Haven</strong>
+            <small data-today></small>
+        </div>
+        <div class="hk-user">
+            <strong><c:out value="${sessionScope.user.fullName}"/></strong>
+            <small>
+                <c:choose>
+                    <c:when test="${sessionScope.role eq 'HOUSEKEEPER' or sessionScope.role eq 'Housekeeper'}">
+                        ${hkLang == 'vi' ? 'Nhân viên buồng phòng' : 'Housekeeper'}
+                    </c:when>
+                    <c:when test="${sessionScope.role eq 'MAINTENANCE_STAFF'}">
+                        ${hkLang == 'vi' ? 'Nhân viên bảo trì' : 'Maintenance Staff'}
+                    </c:when>
+                    <c:when test="${sessionScope.role eq 'ADMIN' or sessionScope.role eq 'Admin'}">
+                        ${hkLang == 'vi' ? 'Quản trị viên' : 'Admin'}
+                    </c:when>
+                    <c:when test="${sessionScope.role eq 'RECEPTIONIST' or sessionScope.role eq 'Receptionist'}">
+                        ${hkLang == 'vi' ? 'Lễ tân' : 'Receptionist'}
+                    </c:when>
+                    <c:otherwise>${hkLang == 'vi' ? 'Nhân viên' : 'Staff'}</c:otherwise>
+                </c:choose>
+            </small>
+            <a href="${pageContext.request.contextPath}/auth/logout">
+                ${hkLang == 'vi' ? 'Đăng xuất' : 'Log out'}
+            </a>
+        </div>
+    </aside>
+    <div class="hk-main">
+        <header class="hk-topbar">
+            <span>
+                ${hkLang == 'vi' ? 'The Grand Haven / Buồng phòng' : 'The Grand Haven / Housekeeping'}
+                <c:if test="${not empty hkCrumb}"> / <c:out value="${hkCrumb}"/></c:if>
+            </span>
+            <span style="display:flex;align-items:center;gap:16px;">
+                <span class="topbar-date hk-topbar-date" data-today-short></span>
+                <%@ include file="/views/housekeeping/fragments/lang-dropdown.jspf" %>
+            </span>
+        </header>
+        <main class="hk-content">

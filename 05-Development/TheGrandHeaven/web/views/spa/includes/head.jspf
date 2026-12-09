@@ -1,0 +1,12 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 3: phần <head> dùng chung. Trang gọi phải đặt biến pageTitle trước khi include. --%>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/gh-spa.css">
+<%-- Nạp đồng bộ (không defer): phải chạy trước lần hiển thị đầu để chọn hướng hiệu ứng chuyển trang --%>
+<%@ include file="/views/fragments/site-motion.jspf" %>
+<script src="${pageContext.request.contextPath}/assets/js/gh-spa-transition.js"></script>

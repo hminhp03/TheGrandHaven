@@ -1,0 +1,36 @@
+<%-- Shared site header: single source for home, villas, dining, spa, experiences, and portal.
+     Needs the JSTL core taglib in the including page. --%>
+<c:set var="currentLang" value="${empty sessionScope.lang ? 'en' : sessionScope.lang}" scope="request"/>
+<c:choose>
+  <c:when test="${not empty sessionScope.user}">
+    <%@ include file="portal-header.jspf" %>
+  </c:when>
+  <c:otherwise>
+<%-- All guest pages use the same shared short transition. --%>
+<%@ include file="/views/fragments/site-motion.jspf" %>
+<header class="pt-top site-public-header navigation-7705 unified-public-navbar">
+  <a class="pt-logo wordmark-7706" href="${pageContext.request.contextPath}/">
+    <span class="pt-brand text-7707"><span class="text-rgb-113-108-80">The Grand Haven</span></span>
+    <span class="pt-brand-sub text-7708"><span class="text-rgb-140-137-127">PRIVATE ISLAND RETREAT</span></span>
+  </a>
+  <ul class="pt-menu primary-links-7709">
+    <li><a href="${pageContext.request.contextPath}/" data-i18n="nav.home">Home</a></li>
+    <li><a href="${pageContext.request.contextPath}/villas" data-i18n="nav.villas">Villas</a></li>
+    <li><a href="${pageContext.request.contextPath}/dining" data-i18n="nav.dining">Dining</a></li>
+    <li><a href="${pageContext.request.contextPath}/spa" data-i18n="nav.spa">Spa</a></li>
+    <li><a href="${pageContext.request.contextPath}/packages" data-i18n="nav.experiences">Experiences</a></li>
+  </ul>
+  <div class="pt-user guest-actions-7715 pt-guest-user">
+    <span class="pt-signin-text text-7716">
+      <a href="${pageContext.request.contextPath}/auth/login" class="pt-signin-link" data-i18n="nav.signin">Sign in</a>
+      <span class="pt-signin-separator" aria-hidden="true"> / </span>
+      <a href="${pageContext.request.contextPath}/auth/register" class="pt-signin-link" data-i18n="nav.join">Join us now</a>
+    </span>
+    <a href="${pageContext.request.contextPath}/booking/new" class="pt-book-btn action-7717" style="text-decoration:none;">
+      <span class="text-7718" data-i18n="nav.check_availability">BOOK NOW</span>
+    </a>
+    <span class="pt-lang text-7719" data-lang-toggle style="cursor:pointer; user-select:none;"><span data-i18n="nav.lang_toggle">${currentLang == 'vi' ? 'EN' : 'VIE'}</span></span>
+  </div>
+</header>
+  </c:otherwise>
+</c:choose>

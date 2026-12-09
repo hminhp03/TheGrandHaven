@@ -1,0 +1,95 @@
+<mxfile host="65bd71144e">
+    <diagram id="ad-5-4" name="AD - Module 5.4 View Revenue Dashboard">
+        <mxGraphModel dx="900" dy="600" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="700" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="title" value="&lt;b&gt;BF-31 · View Revenue Dashboard (UC24)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="20" width="900" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="pool" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B7A55B;strokeWidth=1.5;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="110" width="1480" height="530" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_a" value="&lt;b&gt;System Manager&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#FFF9E0;strokeColor=#B7A55B;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="110" width="32" height="220" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_s" value="&lt;b&gt;System&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#FFF9E0;strokeColor=#B7A55B;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="330" width="32" height="310" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_divider" value="" style="endArrow=none;html=1;strokeColor=#B7A55B;strokeWidth=1.5;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="20" y="330" as="sourcePoint" />
+                        <mxPoint x="1500" y="330" as="targetPoint" />
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="start" value="Start" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="90" y="206" width="44" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="a_open" value="Open Revenue Dashboard" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="254" y="200" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_agg" value="Aggregate Revenue Data by Category" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="254" y="381" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_charts" value="Render Pie Chart by Category and Bar Chart by Month" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="534" y="381" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="a_filter" value="Select a Date Range Filter" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="814" y="200" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_recalc" value="Recalculate and Refresh the Charts" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="814" y="381" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="a_drill" value="Drill Down into a Category" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1094" y="200" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_lines" value="Show Detailed Line Items" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="1094" y="381" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="end" value="End" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="1374" y="391" width="70" height="36" as="geometry" />
+                </mxCell>
+                <mxCell id="e1" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="start" target="a_open" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="a_open" target="s_agg" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="s_agg" target="s_charts" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="s_charts" target="a_filter" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"><mxPoint x="614" y="228" /></Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="a_filter" target="s_recalc" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e6" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="s_recalc" target="a_drill" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"><mxPoint x="1000" y="409" /><mxPoint x="1000" y="228" /></Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e7" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="a_drill" target="s_lines" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e8" value="details shown" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="s_lines" target="end" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

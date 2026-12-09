@@ -1,0 +1,51 @@
+/* fnb-filter.css — thanh tìm & lọc phiếu ở màn Hàng đợi chế biến (Module 4). Dùng biến màu của fnb.css. */
+/* .fnb-find → xếp các con theo hàng (flex), cho xuống hàng, căn dọc các con, khoảng cách giữa các con, lề ngoài, đệm
+   trong */
+.fnb-find { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 0 0 22px; padding: 14px 16px;
+  /* Tiếp: nền, viền, bo góc, đổ bóng */
+  background: var(--fnb-white); border: 1px solid var(--fnb-line-strong); border-radius: 12px; box-shadow: var(--fnb-shadow); }
+.fnb-find[hidden] { display: none; }   /* .fnb-find[hidden] khi bị ẩn → ẩn đi */
+/* .fnb-find__search → định vị tương đối, co giãn trong hàng, rộng tối thiểu, hiện dạng khối */
+.fnb-find__search { position: relative; flex: 1 1 320px; min-width: 240px; display: block; }
+/* .fnb-find__icon → định vị tuyệt đối, cách trái, cách trên, biến hình (dịch/xoay/phóng), cỡ chữ 20px, màu chữ … */
+.fnb-find__icon { position: absolute; left: 14px; top: 50%; transform: translateY(-52%); font-size: 20px; color: var(--fnb-muted); pointer-events: none; }
+/* .fnb-find__search input → rộng 100%, tính kích thước gồm viền, cao 46px, đệm trong, phông/cỡ chữ */
+.fnb-find__search input { width: 100%; box-sizing: border-box; height: 46px; padding: 0 14px 0 42px; font: 500 16px var(--fnb-font-body);
+  /* Tiếp: màu chữ, nền, viền, bo góc */
+  color: var(--fnb-ink); background: var(--fnb-bg); border: 1.5px solid var(--fnb-line-strong); border-radius: 10px; }
+/* .fnb-find__search input::placeholder (chữ gợi ý) → màu chữ, độ đậm 400 */
+.fnb-find__search input::placeholder { color: var(--fnb-muted); font-weight: 400; }
+/* .fnb-find__search input:focus khi được focus → viền focus, màu viền, đổ bóng, nền */
+.fnb-find__search input:focus { outline: none; border-color: var(--fnb-olive); box-shadow: 0 0 0 3px rgba(113, 108, 80, .18); background: #fff; }
+/* .fnb-find__chips → xếp các con theo hàng (flex), cho xuống hàng, khoảng cách giữa các con */
+.fnb-find__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* .fnb-find__chip → cao 40px, đệm trong, phông/cỡ chữ, màu chữ, nền */
+.fnb-find__chip { height: 40px; padding: 0 16px; font: 600 14px var(--fnb-font-body); color: var(--fnb-text); background: var(--fnb-soft);
+  /* Tiếp: viền, bo góc, kiểu con trỏ chuột, hiệu ứng chuyển mượt */
+  border: 1.5px solid var(--fnb-line-strong); border-radius: 999px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.fnb-find__chip:hover { border-color: var(--fnb-olive); }   /* .fnb-find__chip:hover khi rê chuột → màu viền */
+/* .fnb-find__chip:focus-visible, .fnb-find__clea… khi focus bằng bàn phím khi được focus → viền focus, khoảng cách
+   viền focus */
+.fnb-find__chip:focus-visible, .fnb-find__clear:focus-visible { outline: 3px solid var(--fnb-copper); outline-offset: 2px; }
+/* .fnb-find__chip.is-on khi có trạng thái on → nền, màu viền, màu chữ */
+.fnb-find__chip.is-on { background: var(--fnb-olive); border-color: var(--fnb-olive); color: #fff; }
+/* .fnb-find__chip--alert → màu chữ, nền, màu viền */
+.fnb-find__chip--alert { color: var(--fnb-alert); background: var(--fnb-alert-bg); border-color: #E3C3BB; }
+/* .fnb-find__chip--alert.is-on khi có trạng thái on → nền, màu viền, màu chữ */
+.fnb-find__chip--alert.is-on { background: var(--fnb-alert); border-color: var(--fnb-alert); color: #fff; }
+/* .fnb-find__clear → cao 40px, đệm trong, phông/cỡ chữ, màu chữ, nền */
+.fnb-find__clear { height: 40px; padding: 0 14px; font: 600 14px var(--fnb-font-body); color: var(--fnb-olive-dark); background: transparent;
+  border: 0; text-decoration: underline; cursor: pointer; }   /* Tiếp: viền, gạch chân, kiểu con trỏ chuột */
+.fnb-find__clear[hidden] { display: none; }   /* .fnb-find__clear[hidden] khi bị ẩn → ẩn đi */
+/* .fnb-find__count → lề ngoài, cỡ chữ 14px, độ đậm 600, màu chữ */
+.fnb-find__count { margin: 0 0 0 auto; font-size: 14px; font-weight: 600; color: var(--fnb-muted); }
+/* .fnb-find__count.is-empty khi có trạng thái empty → màu chữ */
+.fnb-find__count.is-empty { color: var(--fnb-alert); }
+.fnb-ticket.fnb-filtered-out { display: none !important; }   /* .fnb-ticket.fnb-filtered-out → ẩn đi */
+/* .fnb-col__nomatch → lề ngoài, đệm trong, căn chữ center, cỡ chữ 14px, màu chữ, viền … */
+.fnb-col__nomatch { margin: 0; padding: 22px 12px; text-align: center; font-size: 14px; color: #9A968A; border: 2px dashed #CFC8B2; border-radius: 12px; }
+.fnb-col__nomatch[hidden] { display: none; }   /* .fnb-col__nomatch[hidden] khi bị ẩn → ẩn đi */
+/* body.fnb-admin-frame .fnb-find (khi mở trong khung Admin) → đổ bóng */
+body.fnb-admin-frame .fnb-find { box-shadow: none; }
+/* Chỉ áp dụng khi màn rộng ≤ 720px: .fnb-find__count → lề trái, rộng 100% */
+@media (max-width: 720px) { .fnb-find__count { margin-left: 0; width: 100%; } .fnb-find__chip { height: 44px; } }

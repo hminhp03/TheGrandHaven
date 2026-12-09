@@ -1,0 +1,19 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 3: biểu tượng buổi trong ngày cho tiêu đề nhóm khung giờ (Sáng / Chiều / Tối).
+     Cần biến ${period} = MORNING | AFTERNOON | EVENING.
+     Nét vẽ dùng currentColor nên theo màu chữ, không thêm màu mới. --%>
+<svg class="gh-slotgroup__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"
+     fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <c:choose>
+    <c:when test="${period == 'MORNING'}">
+      <path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 10V4M9.5 6.5 12 4l2.5 2.5M5.6 11.6l1.6 1.2M18.4 11.6l-1.6 1.2"/>
+    </c:when>
+    <c:when test="${period == 'AFTERNOON'}">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>
+    </c:when>
+    <c:otherwise>
+      <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+    </c:otherwise>
+  </c:choose>
+</svg>

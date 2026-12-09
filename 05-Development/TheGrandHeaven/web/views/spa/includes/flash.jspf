@@ -1,0 +1,10 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 3: thông báo một lần (sau redirect) và lỗi của form. --%>
+<c:if test="${not empty spaFlashSuccess}">
+  <div class="gh-alert gh-alert--ok" role="status"><span class="gh-alert__icon" aria-hidden="true">&#10003;</span>
+    <p><c:out value="${spaFlashSuccess}"/></p></div>
+</c:if>
+<c:if test="${not empty spaFlashError}">
+  <div class="gh-alert gh-alert--error" role="alert"><span class="gh-alert__icon" aria-hidden="true">!</span>
+    <p><c:out value="${spaFlashError}"/></p></div>
+</c:if>

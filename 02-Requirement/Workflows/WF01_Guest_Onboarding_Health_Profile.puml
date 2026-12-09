@@ -1,0 +1,188 @@
+@startuml WF01_Guest_Onboarding_Health_Profile
+
+' ============================================================
+' WF01: Guest Onboarding & Health Profile Management
+' Covers: UC01, UC02, UC03, UC05
+' Level: Requirements Analysis (System & Actors)
+' ============================================================
+
+skinparam backgroundColor #F0F8FF
+skinparam shadowing true
+skinparam roundCorner 12
+
+skinparam activity {
+    BackgroundColor #BBDEFB
+    BorderColor #1565C0
+    FontColor #0D47A1
+    FontSize 12
+    FontName Inter
+}
+
+skinparam swimlane {
+    BorderColor #1565C0
+    TitleFontColor #0D47A1
+    TitleFontSize 14
+    TitleFontStyle bold
+}
+
+skinparam arrow {
+    Color #1565C0
+    FontColor #0D47A1
+    FontSize 10
+}
+
+skinparam note {
+    BackgroundColor #E3F2FD
+    BorderColor #42A5F5
+    FontColor #0D47A1
+}
+
+skinparam partition {
+    BackgroundColor #E8EAF6
+    BorderColor #3F51B5
+    FontColor #1A237E
+}
+
+title <size:18><b><color:#0D47A1>WF01: Guest Onboarding & Health Profile Management</color></b></size>\n<size:12><color:#1565C0>Covers: UC01 (Register/Login) · UC02 (Health Profile) · UC03 (Staff Mgmt) · UC05 (Right to Deletion)</color></size>
+
+|#E3F2FD| **Guest** |
+|#BBDEFB| **System** |
+|#D1C4E9| **Email service (SYS-02)** |
+
+|**Guest**|
+start
+
+:1. Truy cập trang đăng ký / đăng nhập;
+
+
+
+    |**Guest**|
+    :2b. Nhập thông tin đăng ký\n(Họ tên, Email, Mật khẩu);
+
+    |**System**|
+    :3b. Kiểm tra định dạng dữ liệu\nvà tính duy nhất của Email;
+
+    if (Email đã tồn tại?) then (Có)
+        :EF01-1. Hiển thị lỗi:\n"Email đã tồn tại.\nVui lòng đăng nhập";
+        |**Guest**|
+        :Quay lại bước 1;
+        detach
+    else (Không)
+    endif
+
+    :4b. Gửi email xác thực\n(verification link, 16 phút);
+
+    |**Guest**|
+    :5b. Mở email → Nhấn\nliên kết xác thực;
+
+    |**System**|
+    :6b. Xác minh token →\nĐánh dấu email đã xác minh;
+
+|**System**|
+:7. Chuyển đến Login; khách nhập email/mật khẩu;\ntạo Session khi đăng nhập thành công;
+
+note right
+  **UC01 hoàn thành**
+  Tài khoản được tạo
+  và xác thực thành công
+end note
+
+' === HEALTH PROFILE SECTION ===
+
+partition "**Thiết lập Hồ sơ Sức khỏe & Dinh dưỡng (UC02)**" #E8EAF6 {
+
+    |**Guest**|
+    :8. Truy cập mục\n"Hồ sơ Sức khỏe của tôi";
+
+    |**System**|
+    :9. Hiển thị form hồ sơ\nvới các checkbox đồng ý\n**KHÔNG được tick sẵn**\n(Nghị định 356/2025 — Điều 6);
+
+    |**Guest**|
+    if (Khách tick đồng ý\nthu thập dữ liệu nhạy cảm?) then (Không đồng ý)
+        |**System**|
+        :EF02-1. Khóa form:\n"Bạn phải đồng ý rõ ràng\nđể lưu dữ liệu sức khỏe";
+        stop
+    else (Đồng ý)
+    endif
+
+    |**System**|
+    :10. Ghi nhận đồng ý\nvới timestamp và IP Address\n→ consent_record;
+
+    |**Guest**|
+    :11. Nhập sở thích dinh dưỡng\n(vegan, dị ứng đậu phộng...);
+
+    :12. Nhập tình trạng sức khỏe\n(đau lưng, chấn thương...);
+
+    :13. Xác nhận và gửi form;
+
+    |**System**|
+    :14. Mã hóa AES các trường\nnhạy cảm (Health_Conditions,\nFood_Allergies);
+
+    :15. Lưu hồ sơ mã hóa\nvào health_profile (các nhóm dữ liệu);
+
+    :16. Hiển thị xác nhận:\n"Hồ sơ đã được lưu\nthành công";
+
+    note right
+      **UC02 hoàn thành**
+      Chỉ ghi chú được mã hóa;
+      tên và mức độ hiện đọc được;
+      xem báo cáo đối chiếu M1
+    end note
+}
+
+' === RIGHT TO DELETION SECTION ===
+
+partition "**Quyền Xóa Dữ liệu (UC05)**" #FDE8E8 {
+
+    |**Guest**|
+    :17. Truy cập "Cài đặt Quyền riêng tư"\nvà chọn "Xóa dữ liệu sức khỏe";
+
+    |**System**|
+    :18. Kiểm tra booking\nđang hoạt động;
+
+    if (Còn booking active?) then (Có)
+        :EF05-1. Chặn:\n"Vui lòng hoàn thành hoặc\nhủy tất cả booking trước";
+        stop
+    else (Không)
+    endif
+
+    :19. Hiển thị cảnh báo:\n"Hành động này không thể\nhoàn tác. Dữ liệu sẽ bị\nxóa vĩnh viễn";
+
+    |**Guest**|
+    :20. Xác nhận danh tính\nbằng mật khẩu;
+
+    |**System**|
+    :21. Xác minh mật khẩu;
+
+    |**Guest**|
+    :22. Nhấn xác nhận cuối cùng;
+
+    |**System**|
+    :23. Xóa vĩnh viễn tất cả\ndữ liệu health_profile (các nhóm dữ liệu)\n(irreversible);
+
+    :24. Ghi audit trail vào\naudit_log\n(chỉ timestamp + user_id,\nKHÔNG lưu nội dung đã xóa);
+
+    :25. Hiển thị xác nhận:\n"Dữ liệu sức khỏe đã\nđược xóa vĩnh viễn";
+
+    note right
+      **UC05 hoàn thành**
+      BR-05: Right to Deletion
+      Xóa không thể phục hồi
+    end note
+}
+
+stop
+
+legend right
+  |= Màu |= Vai trò |
+  | <#E3F2FD> | Guest (Khách hàng) |
+  | <#BBDEFB> | System (Hệ thống) |
+  | <#D1C4E9> | Configured Email Service (SYS-02) |
+  |= Ký hiệu |= Ý nghĩa |
+  | EF | Exception Flow |
+  | BR | Business Rule |
+end legend
+
+footer <size:10><color:#1565C0>WF01 — FA26-ISP392-IS2005-G4 | The Grand Haven | Generated: 2026-09-21</color></size>
+
+@enduml

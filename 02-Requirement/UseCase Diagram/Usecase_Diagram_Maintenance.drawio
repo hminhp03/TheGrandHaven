@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="uc-maintenance-v1" name="UC - Maintenance Operations">
+    <mxGraphModel dx="1261" dy="527" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="600" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#333333;strokeWidth=2;fillColor=none;verticalAlign=top;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#000000;" value="The Grand Haven System (Maintenance Operations)" vertex="1">
+          <mxGeometry height="480" width="620" x="230" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_login" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" value="Log In System" vertex="1">
+          <mxGeometry height="50" width="220" x="265" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_logout" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" value="Secure Logout" vertex="1">
+          <mxGeometry height="50" width="220" x="265" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_view_maintenance_queue" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" value="View Maintenance Queue" vertex="1">
+          <mxGeometry height="52" width="230" x="260" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_start_maintenance_work" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" value="Accept Maintenance Work" vertex="1">
+          <mxGeometry height="52" width="230" x="260" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_resolve_maintenance_issue" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" value="Resolve Maintenance Issue &amp; Unlock Room" vertex="1">
+          <mxGeometry height="54" width="240" x="260" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_manage_villa_status" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1E88E5;strokeWidth=1.5;fontSize=12;fontColor=#000000;" value="Manage Villa Status" vertex="1">
+          <mxGeometry height="52" width="190" x="600" y="391" as="geometry" />
+        </mxCell>
+        <mxCell id="maintenance_staff" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" value="Maintenance Staff" vertex="1">
+          <mxGeometry height="60" width="30" x="75" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="as_m1" edge="1" parent="1" source="maintenance_staff" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as_m2" edge="1" parent="1" source="maintenance_staff" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" target="uc_logout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as_m3" edge="1" parent="1" source="maintenance_staff" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" target="uc_view_maintenance_queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as_m4" edge="1" parent="1" source="maintenance_staff" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" target="uc_start_maintenance_work">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as_m5" edge="1" parent="1" source="maintenance_staff" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" target="uc_resolve_maintenance_issue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="in_m1" edge="1" parent="1" source="uc_resolve_maintenance_issue" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#1565C0;strokeWidth=1.3;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;fontColor=#1565C0;" target="uc_manage_villa_status" value="«include»">
+          <mxGeometry relative="1" x="0.24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

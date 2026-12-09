@@ -1,0 +1,113 @@
+<mxfile host="65bd71144e">
+    <diagram id="ad-3-4" name="AD - Module 3.4 Auto-Find Therapist and Room">
+        <mxGraphModel dx="810" dy="425" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2060" pageHeight="700" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="title" value="&lt;b&gt;BF-19 · Auto-Find Available Therapist and Room (UC12)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="20" width="900" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="pool" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B7A55B;strokeWidth=1.5;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="105" y="101" width="2270" height="570" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_a" value="&lt;b&gt;Calling Use Case&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#FFF9E0;strokeColor=#B7A55B;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="110" width="32" height="220" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_s" value="&lt;b&gt;System&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#FFF9E0;strokeColor=#B7A55B;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="330" width="32" height="341" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_divider" value="" style="endArrow=none;html=1;strokeColor=#B7A55B;strokeWidth=1.5;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="105" y="330" as="sourcePoint" />
+                        <mxPoint x="2375" y="330" as="targetPoint" />
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="start" value="Start" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="89" y="208" width="44" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="c_query" value="Send Query: Treatment Type, Date, Guest (Preferred Therapist Optional)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="253" y="202" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_therapist" value="Query Qualified Therapists; Keep Those Whose Shift Covers the Whole Session, Not Busy (15-Min Break) and Guest Not Double-Booked; Skip the Session Being Rescheduled" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="253" y="359.0" width="160" height="100" as="geometry" />
+                </mxCell>
+                <mxCell id="d_ther" value="Any Therapist Free?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="533" y="370" width="160" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="s_rooms" value="Query Suitable Rooms (Couples Room for Couples Treatment) and Filter by Availability" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="823" y="374.0" width="160" height="70" as="geometry" />
+                </mxCell>
+                <mxCell id="d_room" value="Any Room Free?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1110" y="370" width="160" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="s_match" value="Cross-Match Therapist and Room Pairs" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="1405" y="381" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="d_pair" value="Valid Pair Found?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1685" y="370" width="160" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="s_empty" value="Return Empty Result With Reason (No Therapist / No Room / No Pair) and Next Dates" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="1105" y="529.0" width="170" height="70" as="geometry" />
+                </mxCell>
+                <mxCell id="s_return" value="Return Available Therapist and Room Pairs" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="1981" y="381" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="end" value="End" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="2265" y="391" width="70" height="36" as="geometry" />
+                </mxCell>
+                <mxCell id="e1" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="start" target="c_query" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e2" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="c_query" target="s_therapist" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e3" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="s_therapist" target="d_ther" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e4" value="No – all busy" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_ther" target="s_empty" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="613" y="564" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" value="Yes – some free" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_ther" target="s_rooms" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e6" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="s_rooms" target="d_room" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e7" value="No – all occupied" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_room" target="s_empty" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e8" value="Yes – some free" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_room" target="s_match" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e9" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="s_match" target="d_pair" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e10" value="No – no valid pair" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_pair" target="s_empty" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1765" y="564" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e11" value="Yes – pair found" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_pair" target="s_return" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e12" value="pairs returned" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="s_return" target="end" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e13" value="empty result" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="s_empty" target="end" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1190" y="637" />
+                            <mxPoint x="2300" y="637" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

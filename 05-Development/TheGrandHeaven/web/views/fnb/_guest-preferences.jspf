@@ -1,0 +1,16 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · thẻ "Your preferences belong at the table" (Figma 24/25/26). Trang đặt fnbPrefNoteKey. --%>
+<div class="fnb-card fnb-card--soft fnb-prefs"><%-- Thẻ hồ sơ ăn uống & sức khoẻ --%>
+  <p class="fnb-prefs__script"><fmt:message key="prefs.title"/><%-- VI: Khẩu vị của bạn luôn được trân trọng. --%></p>
+  <p class="fnb-muted fnb-small"><fmt:message key="prefs.body"/><%-- VI: Hãy báo bếp về dị ứng trước khi gọi món. Nhãn món chỉ mô tả nguyên liệu, không đảm bảo tuyệt đối — vẫn có thể nhiễm chéo. --%></p>
+  <%-- [ĐIỀU HƯỚNG] LINK "Xem hồ sơ ăn uống & sức khỏe" (prefs.link)
+       → Đích            : GET /health/profile
+       → Servlet xử lý   : auth/HealthProfileServlet.java doGet() dòng 41
+       → Trang hiển thị : health/health-profile.jsp
+       → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /health/profile ; F12 > Network thấy GET Status
+           200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- XemHoSoAnUong-1 → HealthProfileServlet.java dòng 33 --%>  <a class="fnb-arrowlink" href="${ctx}/health/profile"><fmt:message key="prefs.link"/><%-- VI: Xem hồ sơ ăn uống &amp; sức khoẻ --%></a>
+  <%-- Link "Xem hồ sơ ăn uống & sức khoẻ", trang thường (fnb.js không chặn)
+       → HealthProfileServlet.java dòng 33 (module hồ sơ), forward sang health-profile.jsp --%>
+  <p class="fnb-prefs__note"><fmt:message key="${fnbPrefNoteKey}"/></p><%-- Câu nhắc (khoá do trang đặt: prefs.noteSelect / noteConfirm / noteAlacarte) --%>
+</div>

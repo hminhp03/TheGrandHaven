@@ -1,0 +1,12 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- UC08: form để lễ tân chủ động xác nhận khách của booking Confirmed không đến; hệ thống không tự đánh dấu.
+     Cần noShowId; noShowFrom tùy chọn để quay về đúng danh sách; noShowSmall/noShowDark định dạng nút. --%>
+<form action="${pageContext.request.contextPath}/reception/arrivals/no-show" method="post" class="rc-inline"
+      data-confirm="Mark this booking as a no-show?&#10;&#10;The guest did not arrive. The villa is released and the deposit is kept (non-refundable). This cannot be undone."
+      onsubmit="return confirm(this.getAttribute('data-confirm'));">
+    <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+    <input type="hidden" name="bookingId" value="${noShowId}">
+    <c:if test="${not empty noShowFrom}"><input type="hidden" name="from" value="${noShowFrom}"></c:if>
+    <c:if test="${param.embed == 'admin'}"><input type="hidden" name="embed" value="admin"></c:if>
+    <button type="submit" class="rc-btn ${noShowSmall ? 'rc-btn-small' : ''} ${noShowDark ? 'rc-btn-dark' : ''}">Confirm no-show</button>
+</form>

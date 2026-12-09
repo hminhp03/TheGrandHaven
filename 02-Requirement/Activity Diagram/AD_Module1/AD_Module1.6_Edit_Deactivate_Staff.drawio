@@ -1,0 +1,95 @@
+<mxfile host="65bd71144e">
+    <diagram id="ad-module1-6-edit-staff" name="AD - Module 1.6 Edit and Deactivate Staff">
+        <mxGraphModel dx="1176" dy="701" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="700" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="title" value="&lt;b&gt;BF-06 · Edit and Deactivate Staff Account (UC03)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="20" width="900" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="pool" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B7A55B;strokeWidth=1.5;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="110" width="1802" height="495" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_admin" value="&lt;b&gt;System Manager&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#FFF9E0;strokeColor=#B7A55B;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="110" width="32" height="200" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_system" value="&lt;b&gt;System&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#FFF9E0;strokeColor=#B7A55B;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="310" width="32" height="295" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_divider" value="" style="endArrow=none;html=1;strokeColor=#B7A55B;strokeWidth=1.5;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="20" y="310" as="sourcePoint" />
+                        <mxPoint x="1822" y="310" as="targetPoint" />
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="start" value="Start" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="90" y="188" width="44" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="a_open_list" value="Open Staff Management and Select a Staff Account" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="254" y="182" width="180" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="3" value="Deactivate" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_action" target="s_check_admin" edge="1">
+                    <mxGeometry relative="1" as="geometry" x="-0.24" />
+                </mxCell>
+                <mxCell id="d_action" value="Edit or Deactivate?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="556" y="171" width="160" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="a_modify" value="Modify Staff Details or Role" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1429" y="182" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_update" value="Update Account and Apply New Permissions" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="1429" y="362" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_check_admin" value="Check Remaining System Manager Accounts" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="556" y="362" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="d_last_admin" value="Last System Manager?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="836" y="351" width="160" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="s_block" value="Show Cannot Remove Last System Manager" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="846" y="515" width="140" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_deactivate" value="Disable Login and Revoke All Sessions" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="1145" y="362" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="end" value="End" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="1712" y="372" width="70" height="36" as="geometry" />
+                </mxCell>
+                <mxCell id="e1" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="start" target="a_open_list" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e2" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="a_open_list" target="d_action" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e3" value="Edit" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_action" target="a_modify" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e4" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="a_modify" target="s_update" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e5" value="staff updated" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="s_update" target="end" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e7" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="s_check_admin" target="d_last_admin" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e8" value="Yes – only one left" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_last_admin" target="s_block" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e9" value="select another" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="s_block" target="a_open_list" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"><mxPoint x="344" y="543" /></Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e10" value="No – others remain" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_last_admin" target="s_deactivate" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e11" value="staff disabled" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="s_deactivate" target="end" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"><mxPoint x="1225" y="472" /><mxPoint x="1747" y="472" /></Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

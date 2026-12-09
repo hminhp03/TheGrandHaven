@@ -1,0 +1,120 @@
+<mxfile host="65bd71144e">
+  <diagram id="ad-module1-3-logout" name="1.3 Secure Logout">
+    <mxGraphModel grid="0" guides="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="2350" pageHeight="710" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="1.3 · Secure Logout · UC01A" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;text;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="13" width="2320" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="User" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;swimlane;horizontal=0;startSize=48;fillColor=#f2eedb;swimlaneFillColor=#ffffff;strokeColor=#a69c80;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="74" width="2320" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="system" value="The Grand Haven System" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;swimlane;horizontal=0;startSize=48;fillColor=#f2eedb;swimlaneFillColor=#ffffff;strokeColor=#a69c80;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="204" width="2320" height="481" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;ellipse;aspect=fixed;fillColor=#b9dfa9;strokeColor=#548345;" vertex="1" parent="user">
+          <mxGeometry x="70" y="51" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="select" value="1. Select Log Out." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;rounded=1;arcSize=12;fillColor=#fff7e2;strokeColor=#c59747;spacing=7;" vertex="1" parent="user">
+          <mxGeometry x="113" y="24" width="185" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="receive" value="Receive GET or POST /auth/logout." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;rounded=1;arcSize=12;fillColor=#fff7e2;strokeColor=#c59747;spacing=7;" vertex="1" parent="system">
+          <mxGeometry x="347" y="93" width="205" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="origin" value="2. Is the request from another site?" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;rhombus;fillColor=#fff3d3;strokeColor=#c59747;" vertex="1" parent="system">
+          <mxGeometry x="602" y="76" width="215" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="session" value="Does a current session exist?" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;rhombus;fillColor=#fff3d3;strokeColor=#c59747;" vertex="1" parent="system">
+          <mxGeometry x="867" y="76" width="215" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="invalidate" value="3. Read the language preference and invalidate the current session." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;rounded=1;arcSize=12;fillColor=#fff7e2;strokeColor=#c59747;spacing=7;" vertex="1" parent="system">
+          <mxGeometry x="1132" y="93" width="220" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="language" value="Language preference found?" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;rhombus;fillColor=#fff3d3;strokeColor=#c59747;" vertex="1" parent="system">
+          <mxGeometry x="1402" y="76" width="215" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="preserve" value="Create a new unauthenticated session with only the language preference." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;rounded=1;arcSize=12;fillColor=#fff7e2;strokeColor=#c59747;spacing=7;" vertex="1" parent="system">
+          <mxGeometry x="1667" y="93" width="223" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="login" value="4. Redirect to Login.&#xA;5. Require sign-in if the user reopens a protected page." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;rounded=1;arcSize=12;fillColor=#fff7e2;strokeColor=#c59747;spacing=7;" vertex="1" parent="system">
+          <mxGeometry x="1950" y="80" width="245" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="reject" value="Keep the current session. Redirect to Dashboard." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;rounded=1;arcSize=12;fillColor=#fff0ea;strokeColor=#ce8978;spacing=7;" vertex="1" parent="system">
+          <mxGeometry x="602" y="304" width="215" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#26231c;shape=doubleEllipse;aspect=fixed;fillColor=#b9dfa9;strokeColor=#548345;" vertex="1" parent="system">
+          <mxGeometry x="2252" y="128" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e-start-select" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="start" target="select">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-select-receive" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="select" target="receive">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="322" y="137" />
+              <mxPoint x="322" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-receive-origin" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="receive" target="origin">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-origin-session" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="origin" target="session">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-origin-reject" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="origin" target="reject">
+          <mxGeometry relative="1" x="0" y="-24" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-session-invalidate" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="session" target="invalidate">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-session-login" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="session" target="login">
+          <mxGeometry relative="1" x="-0.96" y="12" as="geometry">
+            <Array as="points">
+              <mxPoint x="974.5" y="463" />
+              <mxPoint x="2072.5" y="463" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-invalidate-language" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="invalidate" target="language">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-language-preserve" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="language" target="preserve">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-language-login" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="language" target="login">
+          <mxGeometry relative="1" x="-0.96" y="12" as="geometry">
+            <Array as="points">
+              <mxPoint x="1509.5" y="239" />
+              <mxPoint x="2072.5" y="239" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-preserve-login" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="preserve" target="login">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-login-end" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="login" target="end">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-reject-end" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#555049;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="reject" target="end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="709.5" y="640" />
+              <mxPoint x="2265" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

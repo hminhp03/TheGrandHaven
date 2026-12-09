@@ -1,0 +1,8 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Shared Admin navigation: Module 5, UC24 and UC25. Keep these links on every Admin workspace page. --%>
+<li>
+    <a href="${pageContext.request.contextPath}/admin/revenue-dashboard" id="nav-revenue" class="${adminAnalyticsActive eq 'revenue' ? 'active' : ''}">Revenue dashboard</a>
+</li>
+<li>
+    <a href="${pageContext.request.contextPath}/admin/report" id="nav-monthly-report" class="${adminAnalyticsActive eq 'report' ? 'active' : ''}">Monthly reports &amp; Excel</a>
+</li>

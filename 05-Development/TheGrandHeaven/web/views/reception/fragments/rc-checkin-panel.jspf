@@ -1,0 +1,512 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Workspace UC08 cho toàn bộ check-in: thu tiền, khai báo từng khách, chọn villa và xác nhận nhận phòng.
+     Cần detail, idTypes, today và closeUrl trong page-scope; detail là DTO ghép booking, room_booking, villa_category,
+     payment và residence_declaration do CheckInService dựng, JSP không tự truy vấn DB. --%>
+<%-- Các cờ dưới đây điều khiển nút theo trạng thái booking, số declaration và ngày đến; chúng chỉ khóa/mở UI,
+     Service vẫn lặp lại các kiểm tra nghiệp vụ trước khi cập nhật room_booking/villa. --%>
+<c:set var="row" value="${detail.row}"/>
+<c:set var="canEdit" value="${row.status == 'Confirmed'}"/>
+<c:set var="declared" value="${fn:length(detail.declarations)}"/>
+<c:set var="paymentOk" value="${row.status != 'Pending' and row.depositReceived}"/>
+<c:set var="balanceOk" value="${row.balanceDue.signum() == 0}"/>
+<c:set var="isToday" value="${row.checkIn == today}"/>
+<%-- Chỉ tiếp nhận khai báo trong ngày đến và phải đối chiếu giấy tờ gốc tại quầy. --%>
+<c:set var="canDeclare" value="${canEdit and isToday}"/>
+<c:set var="guestsOk" value="${declared >= row.guestCount}"/>
+<c:set var="proposed" value="${empty detail.eligibleVillas ? null : detail.eligibleVillas[0]}"/>
+<%-- proposed là gợi ý villa đủ điều kiện từ DAO; lễ tân vẫn xác nhận lựa chọn, Service kiểm tra lại tính sẵn sàng. --%>
+<a class="rc-backdrop" href="${closeUrl}" aria-label="Close the check-in panel"></a>
+<aside class="rc-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" id="checkin">
+    <header class="rc-drawer-head">
+        <div>
+            <p class="rc-eyebrow">Check-in &middot; <c:out value="${row.bookingCode}"/></p>
+            <h2 id="drawerTitle"><c:out value="${row.bookerName}"/></h2>
+            <p class="rc-muted"><c:out value="${row.categoryName}"/> &middot; <c:out value="${row.packageName}"/> &middot;
+                <span><c:out value="${row.checkInLabel}"/> &rarr; <c:out value="${row.checkOutLabel}"/> (<c:out value="${row.nights}"/> night<c:if test="${row.nights != 1}">s</c:if>)</span> &middot;
+                <span><c:out value="${row.guestCount}"/> guest<c:if test="${row.guestCount != 1}">s</c:if></span></p>
+        </div>
+        <div class="rc-drawer-side">
+            <span class="rc-chip is-${row.readiness.tone}"><c:out value="${row.readiness.label}"/></span>
+            <a class="rc-btn rc-btn-small" href="${closeUrl}">Close &times;</a>
+        </div>
+    </header>
+
+    <div class="rc-drawer-body">
+        <c:if test="${row.status == 'Checked-In'}">
+            <p class="rc-flash">This guest is checked in to villa <strong><c:out value="${row.villaNumber}"/></strong>.</p>
+        </c:if>
+        <c:if test="${not canEdit and row.status != 'Checked-In' and row.status != 'Pending'}">
+            <p class="rc-flash is-warn">This booking is <c:out value="${row.status}"/>: it cannot be checked in.</p>
+        </c:if>
+        <c:if test="${row.overdue}">
+            <p class="rc-flash is-warn">The arrival day (<c:out value="${row.checkInFull}"/>) has passed and the guest never checked in. Confirm a no-show to release the villa; the deposit is kept.</p>
+        </c:if>
+
+        <ol class="rc-progress" aria-label="Check-in steps">
+            <li class="${paymentOk and balanceOk ? 'is-done' : 'is-todo'}"><a href="#step-payment"><b>1</b> Payment</a></li>
+            <li class="${guestsOk ? 'is-done' : 'is-todo'}"><a href="#step-guests"><b>2</b> Guests <small><c:out value="${declared}"/>/<c:out value="${row.guestCount}"/></small></a></li>
+            <li class="${row.status == 'Checked-In' ? 'is-done' : (row.villaAvailable ? 'is-todo' : 'is-block')}"><a href="#step-villa"><b>3</b> Villa</a></li>
+            <li class="${row.status == 'Checked-In' ? 'is-done' : (detail.readyToCheckIn ? 'is-todo' : 'is-wait')}"><span><b>4</b> Check in</span></li>
+        </ol>
+
+        <%-- Bước 1: kiểm tra cọc/số dư và ghi nhận khoản thu tại quầy nếu cần. --%>
+        <section class="rc-step" id="step-payment">
+            <div class="rc-step-head">
+                <span class="rc-step-no ${paymentOk and balanceOk ? 'is-done' : ''}">1</span>
+                <h3>Payment</h3>
+                <span class="rc-chip ${paymentOk and balanceOk ? 'is-ok' : 'is-warn'}"><c:choose>
+                    <c:when test="${not paymentOk}">Deposit due</c:when>
+                    <c:when test="${balanceOk}">Paid in full</c:when>
+                    <c:otherwise>Balance due</c:otherwise></c:choose></span>
+            </div>
+            <dl class="rc-facts">
+                <div><dt>Total</dt><dd><fmt:formatNumber value="${row.totalCost}" pattern="#,##0"/> VNĐ</dd></div>
+                <div><dt>Paid</dt><dd><fmt:formatNumber value="${row.paidAmount}" pattern="#,##0"/> VNĐ</dd></div>
+                <div><dt>Still to collect</dt><dd><fmt:formatNumber value="${row.balanceDue}" pattern="#,##0"/> VNĐ</dd></div>
+            </dl>
+            <c:if test="${not empty detail.payments}">
+                <ul class="rc-paylist">
+                    <c:forEach var="p" items="${detail.payments}">
+                        <li><strong><c:out value="${p.option}"/> &middot; <fmt:formatNumber value="${p.amount}" pattern="#,##0"/> VNĐ</strong>
+                            <small><c:out value="${p.method}"/> &middot; <c:out value="${p.reference}"/></small></li>
+                    </c:forEach>
+                </ul>
+            </c:if>
+            <c:choose>
+                <c:when test="${row.status == 'Pending'}">
+                    <p class="rc-muted">The deposit has not been received. Take it here, or the guest can pay online before the hold expires.</p>
+                    <form class="rc-form rc-form-inline" action="${pageContext.request.contextPath}/reception/arrivals/payment" method="post">
+                        <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                        <input type="hidden" name="bookingId" value="${row.bookingId}">
+                        <label>Guest pays
+                            <select name="option">
+                                <option value="DEPOSIT">50% deposit &middot; <fmt:formatNumber value="${row.depositAmount}" pattern="#,##0"/> VNĐ</option>
+                                <option value="FULL">Full amount &middot; <fmt:formatNumber value="${row.totalCost}" pattern="#,##0"/> VNĐ</option>
+                            </select>
+                        </label>
+                        <label>Paid by
+                            <select name="method"><option value="Credit Card">Credit card</option><option value="Cash">Cash</option></select>
+                        </label>
+                        <button class="rc-btn rc-btn-dark" type="submit">Confirm payment received</button>
+                    </form>
+                </c:when>
+                <c:when test="${row.status != 'Checked-In' and not balanceOk}">
+                    <p class="rc-muted">The rest of the stay is paid when the guest checks in.</p>
+                    <form class="rc-form rc-form-inline" action="${pageContext.request.contextPath}/reception/arrivals/payment" method="post">
+                        <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                        <input type="hidden" name="bookingId" value="${row.bookingId}">
+                        <input type="hidden" name="option" value="BALANCE">
+                        <label>Balance to collect
+                            <input type="text" value="<fmt:formatNumber value='${row.balanceDue}' pattern='#,##0'/> VNĐ" readonly>
+                        </label>
+                        <label>Paid by
+                            <select name="method"><option value="Credit Card">Credit card</option><option value="Cash">Cash</option></select>
+                        </label>
+                        <button class="rc-btn rc-btn-dark" type="submit">Collect balance</button>
+                    </form>
+                </c:when>
+            </c:choose>
+        </section>
+
+        <%-- Bước 2: đối chiếu danh sách khách đặt với các tờ khai lưu trú đã nhận. --%>
+        <%-- Các danh mục từ dữ liệu (quốc gia, lý do...) được dịch qua từ điển Reception hai chiều. --%>
+        <script>(window.GH_I18N_EXTRA = window.GH_I18N_EXTRA || []).push(${declarationI18nPack});</script>
+        <section class="rc-step" id="step-guests">
+            <div class="rc-step-head">
+                <span class="rc-step-no ${guestsOk ? 'is-done' : ''}">2</span>
+                <h3>Guest identity &amp; residence declaration</h3>
+                <span class="rc-chip ${guestsOk ? 'is-ok' : 'is-warn'}"><c:out value="${declared}"/> / <c:out value="${row.guestCount}"/></span>
+            </div>
+            <p class="rc-muted">Check each guest's original ID, then record it. Vietnamese guests: CCCD or passport (a guest under 14 may use a birth certificate). Foreign guests: passport only, plus the end of their temporary residence (form NA17). Vietnamese guests also give their home address and reason for staying. Numbers are stored encrypted; only the last 4 characters are shown. The system records what you enter; it does not verify that a document is genuine.</p>
+            <c:if test="${canEdit and not isToday}">
+                <p class="rc-flash is-warn">Declarations can be entered only on the arrival day (<span><c:out value="${row.checkInFull}"/></span>), when the guests show their original ID at the desk. You can still take the payment now.</p>
+            </c:if>
+            <c:if test="${priorSearched}">
+                <div class="rc-guest" id="document-lookup">
+                    <div class="rc-guest-head">
+                        <strong>Document lookup</strong>
+                        <span class="rc-chip ${empty priorMatches ? '' : 'is-info'}"><c:out value="${fn:length(priorMatches)}"/> found</span>
+                    </div>
+                    <c:choose>
+                        <c:when test="${empty priorMatches}">
+                            <p class="rc-muted">No earlier declaration carries this document number. Declarations saved before the document fingerprint existed cannot be matched by number.</p>
+                        </c:when>
+                        <c:otherwise>
+                            <ul class="rc-paylist">
+                                <c:forEach var="m" items="${priorMatches}">
+                                    <li>
+                                        <strong><c:out value="${m.guestName}"/> &middot; <c:out value="${empty m.idType ? '—' : m.idType}"/> <c:out value="${m.idNumberMasked}"/> &middot; <c:out value="${m.nationality}"/></strong>
+                                        <small><c:out value="${m.bookingCode}"/> &middot; <c:out value="${m.checkInLabel}"/> &rarr; <c:out value="${m.checkOutLabel}"/> &middot; <c:out value="${m.statusLabel}"/></small>
+                                        <button type="button" class="rc-btn rc-btn-small" data-use-details
+                                                data-name="<c:out value='${m.guestName}'/>" data-nationality="<c:out value='${m.nationality}'/>"
+                                                data-type="<c:out value='${m.idType}'/>"
+                                                data-dob="<c:out value='${m.dateOfBirthIso}'/>" data-gender="<c:out value='${m.gender}'/>"
+                                                data-nat="<c:out value='${m.nationalityCode}'/>" data-issuer="<c:out value='${m.issuingCountryCode}'/>">Use these details</button>
+                                    </li>
+                                </c:forEach>
+                            </ul>
+                            <p class="rc-note">The same number does not prove the same person. Compare the name on the original ID with the guest before reusing the details.</p>
+                        </c:otherwise>
+                    </c:choose>
+                </div>
+            </c:if>
+            <c:forEach var="slot" items="${detail.guestSlots}">
+                <div class="rc-guest ${slot.declared ? 'is-done' : ''}">
+                    <div class="rc-guest-head">
+                        <strong>Guest <c:out value="${slot.number}"/> &middot; <c:out value="${slot.child ? 'Child' : (slot.number == 1 ? 'Lead guest' : 'Companion')}"/>
+                            <c:if test="${not empty slot.expectedName}"> &middot; <c:out value="${slot.expectedName}"/></c:if></strong>
+                        <span class="rc-chip ${slot.declared ? 'is-ok' : 'is-warn'}"><c:out value="${slot.declared ? 'Identity recorded' : 'Details pending'}"/></span>
+                    </div>
+                    <c:choose>
+                        <c:when test="${slot.declared}">
+                            <p class="rc-muted"><span><c:out value="${slot.declaration.guestName}"/></span> &middot; <span><c:out value="${slot.declaration.idType}"/></span>
+                                <span><c:out value="${slot.declaration.idNumberMasked}"/></span> &middot; <span><c:out value="${slot.declaration.nationality}"/></span></p>
+                            <c:if test="${not empty slot.declaration.dateOfBirth}">
+                                <p class="rc-muted"><span>Born</span> <span><c:out value="${slot.declaration.dateOfBirthLabel}"/></span> &middot; <span><c:out value="${slot.declaration.gender}"/></span>
+                                    <c:if test="${slot.declaration.child}"> &middot; <strong>under 14</strong></c:if>
+                                    &middot; <span>issued by</span> <span><c:out value="${empty slot.declaration.issuingCountry ? '—' : slot.declaration.issuingCountry}"/></span>
+                                    <c:if test="${not empty slot.declaration.documentExpiryDate}"> &middot; <span>expires</span> <span><c:out value="${slot.declaration.documentExpiryLabel}"/></span></c:if>
+                                    <c:if test="${not empty slot.declaration.visaStatus}"> &middot;
+                                        <c:choose>
+                                            <c:when test="${slot.declaration.visaStatus == 'Visa'}">visa <c:out value="${slot.declaration.visaNumberMasked}"/> until <span><c:out value="${slot.declaration.visaExpiryLabel}"/></span></c:when>
+                                            <c:otherwise>visa-exempt or resident</c:otherwise>
+                                        </c:choose>
+                                    </c:if></p>
+                            </c:if>
+                            <c:if test="${not empty slot.declaration.temporaryResidenceUntil}">
+                                <p class="rc-muted"><span>Temporary residence valid until</span> <strong><c:out value="${slot.declaration.temporaryResidenceLabel}"/></strong>
+                                    &middot; <span>Stay at this facility</span>: <span><c:out value="${row.checkInLabel}"/></span> &rarr; <span><c:out value="${row.checkOutLabel}"/></span> &middot; <span><c:out value="${lodgingAddress}"/></span></p>
+                            </c:if>
+                            <c:if test="${not empty slot.declaration.homeAddress}">
+                                <p class="rc-muted"><span><c:choose><c:when test="${slot.declaration.residenceType == 'Permanent'}">Permanent residence</c:when><c:when test="${slot.declaration.residenceType == 'Temporary'}">Temporary residence</c:when><c:otherwise>Other address</c:otherwise></c:choose></span>: <span><c:out value="${slot.declaration.homeAddress}"/></span>
+                                    <c:if test="${not empty slot.declaration.stayReason}"> &middot; <span>Reason for staying</span>: <span><c:out value="${slot.declaration.stayReason}"/></span></c:if>
+                                    <c:if test="${not empty slot.declaration.ethnicity}"> &middot; <span><c:out value="${slot.declaration.ethnicity}"/></span></c:if>
+                                    <c:if test="${not empty slot.declaration.occupation}"> &middot; <span><c:out value="${slot.declaration.occupation}"/></span><c:if test="${not empty slot.declaration.workplace}"> &middot; <span>Workplace</span>: <span><c:out value="${slot.declaration.workplace}"/></span></c:if></c:if>
+                                    <c:if test="${not empty slot.declaration.phone}"> &middot; <span><c:out value="${slot.declaration.phone}"/></span></c:if></p>
+                            </c:if>
+                            <c:choose>
+                                <c:when test="${revealedDeclarationId == slot.declaration.declarationId}">
+                                    <p class="rc-note">Full number: <strong><c:out value="${revealedNumber}"/></strong> &middot; shown once for this request and logged.</p>
+                                </c:when>
+                                <c:otherwise>
+                                    <form action="${pageContext.request.contextPath}/reception/arrivals/declaration/reveal" method="post" class="rc-inline">
+                                        <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                                        <input type="hidden" name="bookingId" value="${row.bookingId}">
+                                        <input type="hidden" name="declarationId" value="${slot.declaration.declarationId}">
+                                        <button class="rc-link" type="submit" title="Only to check the original ID. The access is logged.">Show full number</button>
+                                    </form>
+                                </c:otherwise>
+                            </c:choose>
+                            <c:if test="${not empty slot.declaration.otherStays}">
+                                <p class="rc-flash is-warn">This document number is also declared for
+                                    <c:forEach var="o" items="${slot.declaration.otherStays}" varStatus="st"><c:if test="${not st.first}">; </c:if><strong><c:out value="${o.bookingCode}"/></strong>
+                                        (<c:out value="${o.guestName}"/>, <c:out value="${o.checkInLabel}"/> &rarr; <c:out value="${o.checkOutLabel}"/>, <c:out value="${o.statusLabel}"/><c:if test="${o.overlapsCurrentStay}">, <em>same dates</em></c:if>)</c:forEach>.
+                                    One person may hold several villas and be the primary guest of each, but every villa also needs its other occupants declared. A matching number does not prove the same person: compare the original ID with the guest.</p>
+                            </c:if>
+                            <c:if test="${canDeclare}">
+                                <form action="${pageContext.request.contextPath}/reception/arrivals/declaration/remove" method="post" class="rc-inline">
+                                    <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                                    <input type="hidden" name="bookingId" value="${row.bookingId}">
+                                    <input type="hidden" name="declarationId" value="${slot.declaration.declarationId}">
+                                    <button class="rc-link" type="submit">Remove and re-enter</button>
+                                </form>
+                            </c:if>
+                        </c:when>
+                        <c:when test="${canDeclare}">
+                            <%-- Sau khi tra cứu, trang tải lại và giữ nội dung form để lễ tân tiếp tục khai báo khách kế tiếp. --%>
+                            <c:set var="isDraft" value="${slot.number == detail.nextUndeclared.number}"/>
+                            <c:set var="natPick" value="${isDraft and not empty draft_nationalityCode ? draft_nationalityCode : ''}"/>
+                            <form class="rc-form rc-decl-form" action="${pageContext.request.contextPath}/reception/arrivals/declaration" method="post"
+                                  autocomplete="off" data-arrival="${row.checkIn}" data-departure="${row.checkOut}">
+                                <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                                <input type="hidden" name="bookingId" value="${row.bookingId}">
+                                <label>Full legal name (as on the ID)
+                                    <input type="text" name="guestName" maxlength="150" required value="<c:out value='${isDraft and not empty draft_guestName ? draft_guestName : slot.expectedName}'/>">
+                                </label>
+                                <label>Date of birth
+                                    <input type="date" name="dateOfBirth" required max="${today}" value="<c:out value='${isDraft ? draft_dateOfBirth : ""}'/>">
+                                </label>
+                                <label>Gender
+                                    <select name="gender" required>
+                                        <option value="">Select gender</option>
+                                        <c:forEach var="g" items="${genders}"><option value="${g.name()}" ${isDraft and draft_gender == g.name() ? 'selected' : ''}><c:out value="${g.toDbValue()}"/></option></c:forEach>
+                                    </select>
+                                </label>
+                                <label>Nationality
+                                    <select name="nationalityCode" required>
+                                        <option value="">Select nationality</option>
+                                        <c:forEach var="c" items="${countries}"><option value="${c.code}" ${(not empty natPick and natPick == c.code) or (empty natPick and detail.bookerCountry == c.name) ? 'selected' : ''}><c:out value="${c.name}"/></option></c:forEach>
+                                    </select>
+                                </label>
+                                <label>Identity document type
+                                    <select name="idType" required>
+                                        <option value="">Select document type</option>
+                                        <c:forEach var="t" items="${idTypes}"><option value="${t.name()}" ${isDraft and draft_idType == t.name() ? 'selected' : ''}><c:out value="${t.toDbValue()}"/></option></c:forEach>
+                                    </select>
+                                    <small class="rc-hint" data-rule-hint></small>
+                                </label>
+                                <label>Document number
+                                    <input type="text" name="idNumber" maxlength="20" autocomplete="off" required placeholder="As printed on the document" value="<c:out value='${isDraft ? draft_idNumber : ""}'/>">
+                                </label>
+                                <label data-expiry-field>Document expiry date <small data-expiry-hint></small>
+                                    <input type="date" name="documentExpiryDate" value="<c:out value='${isDraft ? draft_documentExpiryDate : ""}'/>">
+                                </label>
+                                <p class="rc-stay-info rc-wide"><span>Stay at this facility</span>: <strong><span><c:out value="${row.checkInFull}"/></span> &rarr; <span><c:out value="${row.checkOutFull}"/></span></strong>
+                                    (<span><c:out value="${row.nights}"/> night<c:if test="${row.nights != 1}">s</c:if></span>, <span>from the booking</span>) &middot;
+                                    <span>Villa</span>: <c:choose><c:when test="${not empty row.villaNumber}"><span><c:out value="${row.villaNumber}"/></span></c:when><c:otherwise><span>assigned at check-in</span></c:otherwise></c:choose></p>
+
+                                <%-- Khách nước ngoài: mẫu NA17 yêu cầu giấy tờ cá nhân và ngày kết thúc thời hạn tạm trú. --%>
+                                <fieldset class="rc-decl-group rc-wide" data-foreign-fields hidden>
+                                    <legend>Foreign guest &mdash; temporary residence declaration (form NA17)</legend>
+                                    <label>Temporary residence valid until (visa / entry stamp)
+                                        <input type="date" name="temporaryResidenceUntil" value="<c:out value='${isDraft ? draft_temporaryResidenceUntil : ""}'/>">
+                                        <small class="rc-hint"><span>Must cover the whole stay (until</span> <span><c:out value="${row.checkOutFull}"/></span> <span>or later).</span></small>
+                                    </label>
+                                    <p class="rc-muted rc-wide"><span>Lodging address in Viet Nam</span>: <strong><c:out value="${lodgingAddress}"/></strong></p>
+                                </fieldset>
+
+                                <%-- Khách Việt Nam: bổ sung dữ liệu theo biểu mẫu cổng khai báo lưu trú trong nước. --%>
+                                <fieldset class="rc-decl-group rc-wide" data-vn-fields hidden>
+                                    <legend>Vietnamese guest &mdash; residence declaration</legend>
+                                    <label>Phone number
+                                        <input type="tel" name="phone" maxlength="20" autocomplete="off" value="<c:out value='${isDraft ? draft_phone : ""}'/>">
+                                    </label>
+                                    <label>Occupation
+                                        <input type="text" name="occupation" maxlength="100" value="<c:out value='${isDraft ? draft_occupation : ""}'/>">
+                                    </label>
+                                    <label>Workplace
+                                        <input type="text" name="workplace" maxlength="200" value="<c:out value='${isDraft ? draft_workplace : ""}'/>">
+                                    </label>
+                                    <label>Ethnic group
+                                        <select name="ethnicity">
+                                            <option value="">Select ethnic group</option>
+                                            <c:forEach var="e" items="${ethnicGroups}"><option value="<c:out value='${e}'/>" ${isDraft and draft_ethnicity == e ? 'selected' : ''}><c:out value="${e}"/></option></c:forEach>
+                                        </select>
+                                    </label>
+                                    <div class="rc-wide rc-radio-row" role="radiogroup" aria-label="Kind of home address">
+                                        <span>Home address</span>
+                                        <c:forEach var="t" items="${residenceTypes}">
+                                            <label class="rc-radio"><input type="radio" name="residenceType" value="${t.name()}"
+                                                ${(isDraft and not empty draft_residenceType ? draft_residenceType == t.name() : t.name() == 'PERMANENT') ? 'checked' : ''}> <c:out value="${t.label}"/></label>
+                                        </c:forEach>
+                                    </div>
+                                    <label>Country
+                                        <select name="addressCountryCode">
+                                            <c:forEach var="c" items="${countries}"><option value="${c.code}" ${(isDraft and not empty draft_addressCountryCode ? draft_addressCountryCode == c.code : c.code == 'VN') ? 'selected' : ''}><c:out value="${c.name}"/></option></c:forEach>
+                                        </select>
+                                    </label>
+                                    <label>Province / city *
+                                        <input type="text" name="addressProvince" maxlength="100" list="provinces-${slot.number}" autocomplete="off" placeholder="Start typing to choose" value="<c:out value='${isDraft ? draft_addressProvince : ""}'/>">
+                                        <datalist id="provinces-${slot.number}"><c:forEach var="p" items="${provinces}"><option value="<c:out value='${p}'/>"></option></c:forEach></datalist>
+                                    </label>
+                                    <label>Ward / commune / special zone *
+                                        <input type="text" name="addressWard" maxlength="100" autocomplete="off" value="<c:out value='${isDraft ? draft_addressWard : ""}'/>">
+                                    </label>
+                                    <label class="rc-wide">House number, street, hamlet...
+                                        <input type="text" name="addressDetail" maxlength="300" autocomplete="off" value="<c:out value='${isDraft ? draft_addressDetail : ""}'/>">
+                                    </label>
+                                    <label class="rc-wide">Reason for staying *
+                                        <select name="stayReason">
+                                            <option value="">Select reason</option>
+                                            <c:forEach var="r" items="${stayReasons}"><option value="<c:out value='${r}'/>" ${(isDraft and not empty draft_stayReason ? draft_stayReason == r : r == 'Tourism / holiday') ? 'selected' : ''}><c:out value="${r}"/></option></c:forEach>
+                                        </select>
+                                    </label>
+                                </fieldset>
+                                <div class="rc-form-actions">
+                                    <button class="rc-btn" type="submit" formnovalidate
+                                            formaction="${pageContext.request.contextPath}/reception/arrivals/declaration/lookup"
+                                            title="Check whether this document was declared before. The lookup is logged.">Look up document</button>
+                                    <button class="rc-btn rc-btn-dark" type="submit">Save guest <c:out value="${slot.number}"/></button>
+                                </div>
+                            </form>
+                        </c:when>
+                        <c:when test="${canEdit}"><p class="rc-muted">To be recorded on the arrival day (<c:out value="${row.checkInFull}"/>).</p></c:when>
+                        <c:otherwise><p class="rc-muted">No declaration was recorded.</p></c:otherwise>
+                    </c:choose>
+                </div>
+            </c:forEach>
+            <p class="rc-note">Booker contact: <c:out value="${row.bookerEmail}"/><c:if test="${not empty detail.bookerPhone}"> &middot; <c:out value="${detail.bookerPhone}"/></c:if><c:if test="${not empty detail.bookerCountry}"> &middot; <span><c:out value="${detail.bookerCountry}"/></span></c:if><span> &middot; confirm it with the guest at the desk.</span></p>
+        </section>
+
+        <%-- Bước 3-4: chọn villa vật lý đủ điều kiện rồi xác nhận trạng thái check-in. --%>
+        <section class="rc-step" id="step-villa">
+            <div class="rc-step-head">
+                <span class="rc-step-no ${row.status == 'Checked-In' ? 'is-done' : ''}">3</span>
+                <h3>Villa</h3>
+                <span class="rc-chip ${row.status == 'Checked-In' or row.villaAvailable ? 'is-ok' : 'is-urgent'}"><c:choose>
+                    <c:when test="${row.status == 'Checked-In'}">Villa <c:out value="${row.villaNumber}"/></c:when>
+                    <c:when test="${row.villaAvailable}"><c:out value="${fn:length(detail.eligibleVillas)}"/> ready</c:when>
+                    <c:otherwise>None ready</c:otherwise></c:choose></span>
+            </div>
+            <c:choose>
+                <c:when test="${not canEdit}"><p class="rc-muted">Villas can only be assigned to a confirmed booking.</p></c:when>
+                <c:when test="${empty detail.villaChoices}"><p class="rc-flash is-warn">The resort has no operating villa of this category.</p></c:when>
+                <c:otherwise>
+                    <p class="rc-muted">The system never picks a villa on its own: choose the one to give this guest. Green villas are clean and vacant; the others show why they cannot be used.</p>
+                    <form action="${pageContext.request.contextPath}/reception/arrivals/check-in" method="post" id="assignForm">
+                        <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                        <input type="hidden" name="bookingId" value="${row.bookingId}">
+                        <ul class="rc-choices">
+                            <c:set var="firstPicked" value="${false}"/>
+                            <c:forEach var="v" items="${detail.villaChoices}">
+                                <c:set var="pick" value="${v.eligible and not firstPicked}"/>
+                                <c:if test="${pick}"><c:set var="firstPicked" value="${true}"/></c:if>
+                                <li class="rc-choice ${v.eligible ? 'is-eligible' : 'is-blocked'}${pick ? ' is-selected' : ''}">
+                                    <label class="rc-choice-body" for="villa-${v.villaId}">
+                                        <strong><c:out value="${v.villaNumber}"/></strong>
+                                        <span class="rc-choice-tags">
+                                            <span class="rc-chip ${v.frontDeskStatus == 'Vacant' ? 'is-ok' : ''}"><c:out value="${v.frontDeskStatus}"/></span>
+                                            <span class="rc-chip ${v.housekeepingStatus == 'Clean' ? 'is-ok' : 'is-warn'}"><c:out value="${v.housekeepingStatus}"/></span>
+                                        </span>
+                                        <small class="${v.eligible ? '' : 'rc-reason'}"><c:choose>
+                                            <c:when test="${v.eligible}">Vacant and clean: ready for assignment.</c:when>
+                                            <c:otherwise><c:out value="${v.blockedReason}"/></c:otherwise></c:choose></small>
+                                    </label>
+                                    <span class="rc-choice-pick">
+                                        <input type="radio" name="villaId" id="villa-${v.villaId}" value="${v.villaId}" data-number="<c:out value='${v.villaNumber}'/>"
+                                               ${v.eligible ? '' : 'disabled'} ${pick ? 'checked' : ''}>
+                                        <span class="rc-pick-label"><c:choose><c:when test="${v.eligible}"><span class="rc-pick-off">Select</span><span class="rc-pick-on">Selected</span></c:when><c:otherwise>Unavailable</c:otherwise></c:choose></span>
+                                    </span>
+                                </li>
+                            </c:forEach>
+                        </ul>
+                    </form>
+                </c:otherwise>
+            </c:choose>
+
+            <c:if test="${canEdit and ((isToday and not row.villaAvailable) or row.waitlisted)}">
+                <div class="rc-guest">
+                    <div class="rc-guest-head"><strong>Villa waiting list</strong>
+                        <c:if test="${row.waitlisted}"><span class="rc-chip is-hold">Position #<c:out value="${row.waitlistPosition}"/></span></c:if></div>
+                    <c:choose>
+                        <c:when test="${row.waitlisted}">
+                            <p class="rc-muted">Waiting for a clean <c:out value="${row.categoryName}"/>.<c:if test="${row.villaAvailable}"> <span>A villa is ready now: pick it above.</span></c:if></p>
+                            <form action="${pageContext.request.contextPath}/reception/arrivals/waitlist" method="post" class="rc-inline">
+                                <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                                <input type="hidden" name="bookingId" value="${row.bookingId}"><input type="hidden" name="action" value="remove">
+                                <button class="rc-btn rc-btn-small" type="submit">Take off waiting list</button>
+                            </form>
+                        </c:when>
+                        <c:otherwise>
+                            <p class="rc-muted">No clean <c:out value="${row.categoryName}"/> is ready. Put the guest on the waiting list and assign a villa as soon as one is cleaned.</p>
+                            <form action="${pageContext.request.contextPath}/reception/arrivals/waitlist" method="post" class="rc-inline">
+                                <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                                <input type="hidden" name="bookingId" value="${row.bookingId}"><input type="hidden" name="action" value="add">
+                                <button class="rc-btn rc-btn-dark rc-btn-small" type="submit">Add to waiting list</button>
+                            </form>
+                        </c:otherwise>
+                    </c:choose>
+                </div>
+            </c:if>
+        </section>
+    </div>
+
+    <footer class="rc-drawer-foot">
+        <div class="rc-actionbar-text">
+            <c:choose>
+                <c:when test="${row.status == 'Checked-In'}"><strong>Checked in</strong><small>Villa <c:out value="${row.villaNumber}"/></small></c:when>
+                <c:when test="${not canEdit}"><strong>Check-in not available</strong><small>This booking is <c:out value="${row.status}"/>.</small></c:when>
+                <c:when test="${detail.readyToCheckIn}"><strong>Everything is in place</strong><small>Confirm the selected villa to check the guest in.</small></c:when>
+                <c:otherwise><strong>Still to do (<c:out value="${fn:length(detail.blockers)}"/>)</strong><small><c:out value="${detail.blockers[0]}"/></small></c:otherwise>
+            </c:choose>
+        </div>
+        <a class="rc-btn" href="${closeUrl}">Close</a>
+        <c:if test="${row.noShowConfirmable}">
+            <c:set var="noShowId" value="${row.bookingId}"/><c:set var="noShowFrom" value=""/><c:set var="noShowSmall" value="${false}"/><c:set var="noShowDark" value="${false}"/>
+            <%@ include file="rc-noshow-form.jspf" %>
+        </c:if>
+        <c:if test="${canEdit}">
+            <button type="submit" form="assignForm" class="rc-btn rc-btn-dark" id="assignButton" ${detail.readyToCheckIn and not empty proposed ? '' : 'disabled'}>
+                <span>Check in &middot; <b id="assignNumber"><c:out value="${empty proposed ? 'no villa' : proposed.villaNumber}"/></b></span>
+            </button>
+        </c:if>
+    </footer>
+    <script>
+        (function () {
+            var radios = document.querySelectorAll('#assignForm input[name="villaId"]');
+            var label = document.getElementById('assignNumber');
+            function refresh() {
+                radios.forEach(function (radio) {
+                    radio.closest('.rc-choice').classList.toggle('is-selected', radio.checked);
+                    if (radio.checked && label) { label.textContent = radio.dataset.number; }
+                });
+            }
+            radios.forEach(function (radio) { radio.addEventListener('change', refresh); });
+            document.querySelectorAll('#assignForm .rc-choice.is-eligible').forEach(function (item) {
+                item.addEventListener('click', function () {
+                    var radio = item.querySelector('input[type="radio"]');
+                    if (radio && !radio.checked) { radio.checked = true; refresh(); }
+                });
+            });
+            refresh();
+            // Sao chép thông tin khách đã tra cứu vào form trống tiếp theo, nhưng không sao chép số/ngày hết hạn giấy tờ;
+            // các trường này phải được đọc lại từ bản gốc đang có tại quầy.
+            document.querySelectorAll('[data-use-details]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var form = document.querySelector('.rc-guest:not(.is-done) form.rc-form');
+                    if (!form) { return; }
+                    function put(name, value) {
+                        if (value && form.elements[name]) { form.elements[name].value = value; form.elements[name].dispatchEvent(new Event('change', {bubbles: true})); }
+                    }
+                    put('guestName', button.dataset.name);
+                    put('dateOfBirth', button.dataset.dob);
+                    put('gender', (button.dataset.gender || '').toUpperCase());
+                    put('nationalityCode', button.dataset.nat);
+                                        var type = (button.dataset.type || '').toUpperCase().replace(' ', '_');
+                    Array.prototype.forEach.call(form.elements.idType.options, function (option) {
+                        if (option.value === type && !option.disabled) { form.elements.idType.value = option.value; }
+                    });
+                    form.elements.idNumber.focus();
+                });
+            });
+
+            // Kiểm tra sơ bộ định dạng giấy tờ để hỗ trợ lễ tân; máy chủ vẫn kiểm tra lại toàn bộ trước khi lưu.
+            // Khách Việt Nam dùng CCCD/hộ chiếu (giấy khai sinh nếu dưới 14 tuổi); khách nước ngoài dùng hộ chiếu và visa.
+            document.querySelectorAll('.rc-decl-form').forEach(function (form) {
+                var el = form.elements;
+                var arrival = new Date(form.dataset.arrival + 'T00:00:00');
+                function isChild() {
+                    if (!el.dateOfBirth.value) { return false; }
+                    var limit = new Date(el.dateOfBirth.value + 'T00:00:00');
+                    limit.setFullYear(limit.getFullYear() + 14);
+                    return limit > arrival;
+                }
+                function refresh() {
+                    var nat = el.nationalityCode.value;
+                    var vietnamese = nat === 'VN';
+                    var child = isChild();
+                    var hint = form.querySelector('[data-rule-hint]');
+                    Array.prototype.forEach.call(el.idType.options, function (option) {
+                        if (!option.value) { return; }
+                        var ok = !nat ? true : (vietnamese ? (option.value !== 'BIRTH_CERTIFICATE' || child) : option.value === 'PASSPORT');
+                        option.disabled = !ok;
+                        option.hidden = !ok;
+                    });
+                    if (el.idType.selectedOptions.length && el.idType.selectedOptions[0].disabled) { el.idType.value = ''; }
+                    hint.textContent = !nat ? '' : (vietnamese
+                        ? (child ? 'Under 14: CCCD, passport or birth certificate.' : 'CCCD or passport.')
+                        : 'Foreign guests: passport only.');
+                    var type = el.idType.value;
+                    var expiry = form.querySelector('[data-expiry-field]');
+                    expiry.hidden = type === 'BIRTH_CERTIFICATE';
+                    el.documentExpiryDate.required = type === 'PASSPORT';
+                    form.querySelector('[data-expiry-hint]').textContent = type === 'PASSPORT' ? '(required)' : (type === 'CCCD' ? '(leave empty if no expiry)' : '');
+                    // Khách nước ngoài điền theo mẫu NA17; khách Việt Nam khai địa chỉ và lý do lưu trú.
+                    var foreign = !!nat && !vietnamese;
+                    form.querySelector('[data-foreign-fields]').hidden = !foreign;
+                    form.querySelector('[data-vn-fields]').hidden = !vietnamese;
+                    el.temporaryResidenceUntil.required = foreign;
+                    if (foreign) { el.temporaryResidenceUntil.min = form.dataset.departure; }
+                    el.addressProvince.required = vietnamese;
+                    el.addressWard.required = vietnamese;
+                    el.stayReason.required = vietnamese;
+                }
+                ['nationalityCode', 'dateOfBirth', 'idType'].forEach(function (name) { el[name].addEventListener('change', refresh); });
+                refresh();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { window.location.href = '${closeUrl}'; }
+            });
+        })();
+    </script>
+</aside>

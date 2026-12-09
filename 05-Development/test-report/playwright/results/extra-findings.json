@@ -1,0 +1,9 @@
+[
+  {
+    "id": "ST-M1-13",
+    "title": "Form đăng ký không kiểm tra định dạng email ở phía server",
+    "detail": "POST /auth/register với email 'not-an-email' (các trường khác hợp lệ) được trả về trang \"Đăng ký thành công — Kiểm tra email của bạn\" thay vì báo lỗi. Mật khẩu yếu, mật khẩu không khớp và email trùng thì bị từ chối đúng. Đề xuất: kiểm tra email bằng regex/Jakarta Mail InternetAddress ở AuthController trước khi tạo tài khoản. Gợi ý chủ: M1.",
+    "impact": "Lúc thăm dò ngày 10/11/2026 đã gửi 1 request như vậy, có thể đã tạo 1 tài khoản chưa xác thực (email 'not-an-email', tên Sys Test) trong database dev; cần xóa tay.",
+    "resolved": "Đã sửa: AuthServiceImpl.register kiểm tra email bằng EmailPolicy (có unit test EmailPolicyTest); AUTH-NEG-04 chạy lại ngày 11/11/2026 đã Đạt (email không hợp lệ bị từ chối)."
+  }
+]

@@ -1,0 +1,735 @@
+/* ==========================================================================
+   THE GRAND HAVEN — MODULE 6: HOUSEKEEPING & MAINTENANCE UNIFIED STYLESHEET
+   Standardizes layout, eliminates layout shifts, ensures smooth transitions,
+   and harmonizes typography, colors, and components across all Module 6 screens.
+   ========================================================================== */
+
+/* ── 1. Global Reset & Scrollbar Stability ── */
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #F5F2EA !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  color: #27291F;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── 2. Unified Outer Shell / Container ── */
+/* Standardizes all page containers to full width with zero shift */
+.node-4107,
+.\34 1-cleaning-task-3760,
+[class*="41-cleaning-task-3760"],
+.node-1,
+.node-3269,
+[class*="node-3269"],
+.node-3516,
+[class*="node-3516"],
+.hk-shell {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  background-color: #F5F2EA !important;
+}
+
+/* ── 3. Unified Sidebar (Standard 260px width, sticky & fixed in viewport) ── */
+.staff-navigation-4108,
+.staff-navigation-3761,
+.staff-navigation-2,
+.staff-navigation-3270,
+.staff-navigation-3517,
+.hk-sidebar {
+  width: 260px !important;
+  min-width: 260px !important;
+  max-width: 260px !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  position: sticky !important;
+  top: 0 !important;
+  align-self: flex-start !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  background-color: #374236 !important;
+  padding: 28px 20px 24px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 16px !important;
+  z-index: 100 !important;
+}
+
+/* Sidebar Brand Header */
+.wordmark-4109,
+.wordmark-3762,
+.wordmark-3,
+.wordmark-3271,
+.wordmark-3518,
+.hk-brand {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  text-decoration: none !important;
+}
+
+.text-4110, .text-3763, .text-4, .text-3272, .text-3519, .hk-brand-name {
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: #F8F6EF !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.2px !important;
+}
+
+.text-4111, .text-3764, .text-5, .text-3273, .text-3520, .hk-brand-sub {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  color: rgba(248, 246, 239, 0.72) !important;
+  margin: 0 !important;
+}
+
+/* Sidebar Workspace Info & Shift Status */
+.workspace-4112,
+.workspace-3765,
+.workspace-6,
+.workspace-3274,
+.workspace-3521,
+.hk-workspace-box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 0 4px !important;
+}
+
+.text-4113, .text-3766, .text-7, .text-3275, .text-3522 {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: rgba(248, 246, 239, 0.8) !important;
+  margin: 0 !important;
+}
+
+/* Sidebar Shift Status Badge - Hidden per request */
+.status-badge-4114,
+.status-badge-3767,
+.status-badge-8,
+.status-badge-3276,
+.status-badge-3523,
+.hk-status-badge {
+  display: none !important;
+}
+
+/* Sidebar Navigation Items - Fully Left Aligned */
+.navigation-links-4116,
+.navigation-links-3769,
+.navigation-links-10,
+.navigation-links-3278,
+.navigation-links-3525,
+.hk-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 5px !important;
+  width: 100% !important;
+  margin: 4px 0 !important;
+  padding: 0 !important;
+}
+
+.navigation-links-4116 a,
+.navigation-links-3769 a,
+.navigation-links-10 a,
+.navigation-links-3278 a,
+.navigation-links-3525 a,
+.hk-nav a {
+  text-decoration: none !important;
+  display: block !important;
+  width: 100% !important;
+  outline: none !important;
+  text-align: left !important;
+}
+
+.navigation-item-4117, .navigation-item-4119, .navigation-item-4121, .navigation-item-4123,
+.navigation-item-3770, .navigation-item-3772, .navigation-item-3774, .navigation-item-3776, .navigation-item-3778,
+.navigation-item-11, .navigation-item-13, .navigation-item-15, .navigation-item-17, .navigation-item-19,
+.navigation-item-3279, .navigation-item-3281, .navigation-item-3283, .navigation-item-3285, .navigation-item-3287,
+.navigation-item-3526, .navigation-item-3528, .navigation-item-3530, .navigation-item-3532, .navigation-item-3534,
+.hk-nav-item,
+[class*="navigation-item"] {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  background: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.1s ease !important;
+  box-sizing: border-box !important;
+  min-height: 42px !important;
+  width: 100% !important;
+}
+
+.navigation-links-4116 a:hover > div,
+.navigation-links-3769 a:hover > div,
+.navigation-links-10 a:hover > div,
+.navigation-links-3278 a:hover > div,
+.navigation-links-3525 a:hover > div,
+.hk-nav a:hover > div,
+[class*="navigation-links"] a:hover > div {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.navigation-item-4117 p, .navigation-item-4119 p, .navigation-item-4121 p, .navigation-item-4123 p,
+.navigation-item-3770 p, .navigation-item-3772 p, .navigation-item-3774 p, .navigation-item-3776 p, .navigation-item-3778 p,
+.navigation-item-11 p, .navigation-item-13 p, .navigation-item-15 p, .navigation-item-17 p, .navigation-item-19 p,
+.navigation-item-3279 p, .navigation-item-3281 p, .navigation-item-3283 p, .navigation-item-3285 p, .navigation-item-3287 p,
+.navigation-item-3526 p, .navigation-item-3528 p, .navigation-item-3530 p, .navigation-item-3532 p, .navigation-item-3534 p,
+[class*="navigation-item"] p {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: #F8F6EF !important;
+  line-height: 1.25 !important;
+  text-align: left !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+[class*="navigation-item"] p span,
+[class*="navigation-item"] span {
+  text-align: left !important;
+  display: inline-block !important;
+}
+
+/* Active Nav Item - Left aligned with accent bar */
+.hk-nav-active,
+.navigation-item-active,
+[class*="navigation-item"].hk-nav-active {
+  background: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: inset 4px 0 0 #A3D4B6 !important;
+  border-radius: 8px !important;
+  justify-content: flex-start !important;
+}
+
+.hk-nav-active p,
+.hk-nav-active p span,
+.navigation-item-active p,
+.navigation-item-active p span,
+[class*="navigation-item"].hk-nav-active p,
+[class*="navigation-item"].hk-nav-active p span {
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  text-align: left !important;
+}
+
+/* Sidebar Shift Context box */
+.shift-context-4125,
+.shift-context-3780,
+.shift-context-21,
+.shift-context-3289,
+.shift-context-3536 {
+  margin-top: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  padding: 14px 16px !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-sizing: border-box !important;
+}
+
+.text-4126, .text-3781, .text-22, .text-3290, .text-3537 {
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  margin: 0 !important;
+}
+
+.text-4127, .text-3782, .text-23, .text-3291, .text-3538 {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #F8F6EF !important;
+  margin: 0 !important;
+}
+
+.text-4128, .text-3783, .text-24, .text-3292, .text-3539 {
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  margin: 0 !important;
+}
+
+.staff-profile-4129,
+.staff-profile-3784,
+.staff-profile-25,
+.staff-profile-3293,
+.staff-profile-3540 {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  padding: 0 4px !important;
+}
+
+/* ── 4. Unified Main Area / Workspace ── */
+.page-4132,
+.page-3787,
+.workspace-28,
+.page-3296,
+.page-3543,
+.hk-main {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: calc(100% - 260px) !important;
+  max-width: calc(100% - 260px) !important;
+  overflow-x: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  background-color: #F5F2EA !important;
+  animation: hkPageEntrance 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes hkPageEntrance {
+  from {
+    opacity: 0.94;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── 5. Unified Top Bar (Header) ── */
+.top-bar-4133,
+.top-bar-3788,
+.top-bar-29,
+.top-bar-3297,
+.top-bar-3544,
+.hk-topbar {
+  width: 100% !important;
+  min-height: 64px !important;
+  height: 64px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 0 40px !important;
+  box-sizing: border-box !important;
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #ECE7DC !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 99 !important;
+}
+
+/* Breadcrumb in Top Bar */
+.text-4134, .text-3789, .text-30, .text-3298, .text-3545 {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #74756D !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  letter-spacing: 0.2px !important;
+}
+
+/* Header Controls Right */
+.header-controls-4135,
+.header-controls-3790,
+.header-controls-31,
+.header-controls-3299,
+.header-controls-3546,
+.hk-header-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  min-height: 32px !important;
+  box-sizing: border-box !important;
+}
+
+/* Date in Top Bar - Matching Reception style (Image 2) */
+.hk-topbar-date,
+.topbar-date,
+.status-badge-4136,
+.status-badge-3791,
+.status-badge-32,
+.status-badge-3300,
+.status-badge-3547 {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #6b7265 !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+
+.hk-topbar-date p,
+.status-badge-4136 p,
+.status-badge-3791 p,
+.status-badge-32 p,
+.status-badge-3300 p,
+.status-badge-3547 p,
+.text-4137,
+.text-3792,
+.text-33,
+.text-3301,
+.text-3548 {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #6b7265 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+  display: inline !important;
+}
+
+.text-4137 span,
+.text-3792 span,
+.text-33 span,
+.text-3301 span,
+.text-3548 span {
+  color: #6b7265 !important;
+}
+
+/* Logout Button */
+.hk-logout-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 32px !important;
+  padding: 0 16px !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #C8C4B7 !important;
+  border-radius: 8px !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #394134 !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 1px 2px rgba(39, 41, 31, 0.04) !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  user-select: none !important;
+}
+
+.hk-logout-btn:hover {
+  background-color: #F8F6EF !important;
+  border-color: #716C50 !important;
+  color: #1E2018 !important;
+  box-shadow: 0 2px 5px rgba(39, 41, 31, 0.08) !important;
+}
+
+.hk-logout-btn:active {
+  transform: translateY(1px) !important;
+  background-color: #EFECE1 !important;
+}
+
+/* ── 6. Unified Content Area ── */
+.content-4140,
+.content-3795,
+.content-36,
+.content-3304,
+.content-3551,
+.hk-content {
+  width: 100% !important;
+  padding: 32px 40px 48px 40px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 24px !important;
+}
+
+/* ── 7. Unified Page Heading Block ── */
+.page-heading-4141,
+.page-heading-37,
+.page-heading-3305,
+.page-heading-3552,
+.hk-page-header {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  width: 100% !important;
+  margin-bottom: 0 !important;
+}
+
+/* Eyebrow */
+.text-4142, .text-46, .text-3307, .text-3553, .hk-eyebrow {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: #74756D !important;
+  margin: 0 !important;
+}
+
+/* Main Heading Title */
+.text-4143, .text-47, .text-3308, .text-3554, .hk-title {
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #27291F !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+
+/* Subtitle / Description */
+.text-4144, .text-48, .text-3309, .text-3555, .hk-subtitle {
+  font-size: 13.5px !important;
+  color: #74756D !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+/* ── 8. Unified Metric Cards Grid (3 Columns & 4 Columns) ── */
+.metrics-4145,
+.metrics-3800,
+.metrics-grid-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 16px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+.metrics-grid-4,
+.metrics-3312,
+.metrics-3556,
+.hk-metrics-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 16px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+
+.metric-card-4146, .metric-card-4149, .metric-card-4152, .metric-card-4155,
+.metric-card-box,
+.metric-card-3313, .metric-card-3316, .metric-card-3319, .metric-card-3322,
+.metric-card-3557, .metric-card-3560, .metric-card-3563, .metric-card-3566,
+.hk-metric-card {
+  background: #FFFFFF !important;
+  border: 1px solid #DDD8CC !important;
+  border-radius: 12px !important;
+  padding: 18px 22px !important;
+  box-shadow: 0 1px 3px rgba(39, 41, 31, 0.03) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  box-sizing: border-box !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+  min-height: 84px !important;
+}
+
+.metric-card-4146:hover, .metric-card-box:hover, .metric-card-3313:hover, .metric-card-3557:hover, .hk-metric-card:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(39, 41, 31, 0.07) !important;
+}
+
+.text-4147, .text-4150, .text-4153, .text-4156,
+.metric-card-box .text-val,
+.hk-metric-val {
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: #27291F !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.text-4148, .text-4151, .text-4154, .text-4157,
+.metric-card-box .text-lbl,
+.hk-metric-lbl {
+  font-size: 12px !important;
+  color: #35644E !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+}
+
+/* ── 9. Unified White Cards & Panels ── */
+.priority-task-queue-4159,
+.operational-panel-4030,
+.priority-task-queue-3814,
+.selected-task-detail-3923,
+.ticket-card,
+.confirm-card,
+.error-card,
+.select-card,
+.hk-card {
+  background: #FFFFFF !important;
+  border: 1px solid #DDD8CC !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(39, 41, 31, 0.04) !important;
+  box-sizing: border-box !important;
+}
+
+/* ── 10. Buttons & Micro-interactions ── */
+.hk-btn-primary,
+button[type="submit"],
+.action-4167,
+.hk-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
+.hk-btn-primary:active,
+button[type="submit"]:active,
+.hk-btn:active {
+  transform: translateY(1px) !important;
+}
+
+/* ── 11. Responsive Breakpoints ── */
+@media (max-width: 1200px) {
+  .metrics-4145, .metrics-grid-4, .metrics-3312, .metrics-3556, .hk-metrics-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .staff-navigation-4108, .staff-navigation-3761, .staff-navigation-2, .staff-navigation-3270, .staff-navigation-3517, .hk-sidebar {
+    width: 210px !important;
+    min-width: 210px !important;
+    max-width: 210px !important;
+    padding: 20px 14px !important;
+  }
+  .page-4132, .page-3787, .workspace-28, .page-3296, .page-3543, .hk-main {
+    width: calc(100% - 210px) !important;
+  }
+  .top-bar-4133, .top-bar-3788, .top-bar-29, .top-bar-3297, .top-bar-3544, .hk-topbar {
+    padding: 0 20px !important;
+  }
+  .content-4140, .content-3795, .content-36, .content-3304, .content-3551, .hk-content {
+    padding: 24px 20px 36px 20px !important;
+  }
+}
+
+/* Admin embeds the Housekeeping workspace in its own shell. The outer Admin
+   sidebar remains the only navigation, while data uses the remaining width. */
+
+body.hk-admin-frame {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 100%;
+}
+
+body.hk-admin-frame {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body.hk-admin-frame .staff-navigation-4108,
+body.hk-admin-frame .staff-navigation-3761,
+body.hk-admin-frame .staff-navigation-2,
+body.hk-admin-frame .staff-navigation-3270,
+body.hk-admin-frame .staff-navigation-3517,
+body.hk-admin-frame .hk-sidebar {
+  display: none !important;
+}
+
+/* Keep only operational controls in the embedded header. The redundant
+   Housekeeping breadcrumb is intentionally removed; date and role selection
+   remain together at the upper-left edge of the content. */
+body.hk-admin-frame .top-bar-4133,
+body.hk-admin-frame .top-bar-3788,
+body.hk-admin-frame .top-bar-29,
+body.hk-admin-frame .top-bar-3297,
+body.hk-admin-frame .top-bar-3544,
+body.hk-admin-frame .hk-topbar {
+  /* Admin already supplies the page header and account controls. */
+  display: none !important;
+}
+
+body.hk-admin-frame .text-4134,
+body.hk-admin-frame .text-3789,
+body.hk-admin-frame .text-30,
+body.hk-admin-frame .text-3298,
+body.hk-admin-frame .text-3545 {
+  display: none !important;
+}
+
+body.hk-admin-frame .header-controls-4135,
+body.hk-admin-frame .header-controls-3790,
+body.hk-admin-frame .header-controls-31,
+body.hk-admin-frame .header-controls-3299,
+body.hk-admin-frame .header-controls-3546,
+body.hk-admin-frame .hk-header-controls {
+  margin: 0 !important;
+  gap: clamp(8px, 1vw, 14px) !important;
+}
+
+body.hk-admin-frame .node-4107,
+body.hk-admin-frame .\34 1-cleaning-task-3760,
+body.hk-admin-frame [class*="41-cleaning-task-3760"],
+body.hk-admin-frame .node-1,
+body.hk-admin-frame .node-3269,
+body.hk-admin-frame [class*="node-3269"],
+body.hk-admin-frame .node-3516,
+body.hk-admin-frame [class*="node-3516"],
+body.hk-admin-frame .hk-shell,
+body.hk-admin-frame .page-4132,
+body.hk-admin-frame .page-3787,
+body.hk-admin-frame .workspace-28,
+body.hk-admin-frame .page-3296,
+body.hk-admin-frame .page-3543,
+body.hk-admin-frame .hk-main {
+  inline-size: 100% !important;
+  max-inline-size: none !important;
+  min-block-size: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+body.hk-admin-frame .content-4140,
+body.hk-admin-frame .content-3795,
+body.hk-admin-frame .content-36,
+body.hk-admin-frame .content-3304,
+body.hk-admin-frame .content-3551,
+body.hk-admin-frame .hk-content {
+  inline-size: 100% !important;
+  max-inline-size: none !important;
+  padding: clamp(16px, 2vw, 40px) !important;
+}

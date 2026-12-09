@@ -1,0 +1,24 @@
+@view-transition { navigation: auto; }
+html.gh-site-motion { scrollbar-gutter: stable; background: #faf9f6; }
+html.gh-site-motion :is(.pt-top,.unified-guest-navbar,.unified-public-navbar) { view-transition-name: gh-header; }
+html.gh-site-motion::view-transition-group(root),
+html.gh-site-motion::view-transition-group(gh-header) { animation-duration: 180ms; animation-timing-function: ease-out; }
+html.gh-site-motion::view-transition-old(root) { animation: gh-site-out 160ms ease-out both; }
+html.gh-site-motion::view-transition-new(root) { animation: gh-site-in 180ms ease-out both; }
+@keyframes gh-site-out { to { opacity: 0; } }
+@keyframes gh-site-in { from { opacity: 0; } }
+/* Never hide the current page while a request is pending. */
+html.gh-site-motion.gh-scroll-restore body { visibility: visible !important; opacity: 1 !important; }
+html.gh-site-motion[data-gh-nav] .gh-hero,
+html.gh-site-motion[data-gh-nav] .gh-main { animation: none !important; }
+html.gh-site-loading::after {
+  content: ''; position: fixed; z-index: 2147483000; top: 0; left: 0;
+  width: 35%; height: 3px; background: #8b7950; pointer-events: none;
+  animation: gh-site-loading 1s ease-in-out infinite;
+}
+@keyframes gh-site-loading { from { transform: translateX(-100%); } to { transform: translateX(390%); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html.gh-site-motion::view-transition-group(*) { animation: none !important; }
+  html.gh-site-loading::after { animation: none; width: 100%; }
+}

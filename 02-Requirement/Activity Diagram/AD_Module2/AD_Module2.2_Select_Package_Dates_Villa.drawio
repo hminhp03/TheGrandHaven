@@ -1,0 +1,173 @@
+<mxfile host="Electron">
+  <diagram id="ad-2-2" name="AD - Module 2.2 Select Package Dates Villa and Guest Count">
+    <mxGraphModel dx="3654" dy="534" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2765" pageHeight="700" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#000000;" value="&lt;b&gt;BF-10 · Select Dates, Villa and Package and Create Pending Booking (UC07)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="26" width="1100" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pool" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B7A55B;strokeWidth=1.5;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="530" width="2891" x="-118" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_a" parent="1" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#FFF9E0;strokeColor=#B7A55B;fontSize=12;fontColor=#000000;" value="&lt;b&gt;Guest&lt;/b&gt;" vertex="1">
+          <mxGeometry height="220" width="32" x="20" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_s" parent="1" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#FFF9E0;strokeColor=#B7A55B;fontSize=12;fontColor=#000000;" value="&lt;b&gt;System&lt;/b&gt;" vertex="1">
+          <mxGeometry height="310" width="32" x="20" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_divider" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#B7A55B;strokeWidth=1.5;entryX=1;entryY=0.43;entryDx=0;entryDy=0;entryPerimeter=0;" target="pool" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="330" as="sourcePoint" />
+            <mxPoint x="2665" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontStyle=1;" value="Start" vertex="1">
+          <mxGeometry height="44" width="44" x="90" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="g_select_pkg" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" value="Open Booking Form (Optionally from a Chosen Package)" vertex="1">
+          <mxGeometry height="56" width="160" x="254" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="s_calendar" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" value="Display Stay Form: Check-In, Check-Out and Guests per Villa" vertex="1">
+          <mxGeometry height="56" width="160" x="254" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dates" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" value="Enter Check-In and Check-Out Dates and Guests per Villa" vertex="1">
+          <mxGeometry height="56" width="160" x="534" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="s_check" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" value="Validate Dates and Search Villas Free for the Dates and Guests" vertex="1">
+          <mxGeometry height="56" width="160" x="534" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="d_avail" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;" value="Dates Valid and Villa Available?" vertex="1">
+          <mxGeometry height="78" width="160" x="814" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="s_suggest" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" value="Show No Villa Available Message and Ask for Different Dates" vertex="1">
+          <mxGeometry height="56" width="160" x="814" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="g_villa" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" value="Choose a Villa and a Package (Villa Stay or Retreat)" vertex="1">
+          <mxGeometry height="56" width="160" x="1272" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="g_guests" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" value="Enter Guest Contact and Occupant Details, then Confirm Booking" vertex="1">
+          <mxGeometry height="56" width="160" x="2020" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="_ULr8GnZoG-R88c_fmco-8" edge="1" parent="1" source="d_fit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="g_guests">
+          <mxGeometry relative="1" x="0.5889" as="geometry">
+            <Array as="points">
+              <mxPoint x="2100" y="468" />
+              <mxPoint x="2226.1" y="468" />
+              <mxPoint x="2226.1" y="268" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_fit" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;" value="&lt;span style=&quot;font-style: italic;&quot;&gt;Guest have agree with sales condition of rate?&lt;/span&gt;" vertex="1">
+          <mxGeometry height="78" width="160" x="2020" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="s_total" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" value="Create Booking as Pending (Villa Held 30 Minutes) and Go to Payment (AD 2.3)" vertex="1">
+          <mxGeometry height="56" width="160" x="2337" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontStyle=1;" value="End" vertex="1">
+          <mxGeometry height="36" width="70" x="2662" y="391" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" target="g_select_pkg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="g_select_pkg" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" target="s_calendar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="s_calendar" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" target="g_dates">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="474" y="409" />
+              <mxPoint x="474" y="228" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="g_dates" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" target="s_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="s_check" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" target="d_avail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="d_avail" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" target="s_suggest" value="No – no villa free">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="s_suggest" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" target="g_dates" value="choose different dates">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="563" />
+              <mxPoint x="740" y="242" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="d_avail" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" target="_ULr8GnZoG-R88c_fmco-1" value="Yes – villa free">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="g_guests" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" target="d_fit">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2100" y="376" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="d_fit" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s_total" value="Yes">
+          <mxGeometry relative="1" x="0.0007" as="geometry">
+            <mxPoint x="2103.69" y="331.29" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="s_total" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" target="end" value="booking Pending">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s_summary" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" value="Show Summary: Total with Tax and Service Charge, Deposit (50%) and Full Amount" vertex="1">
+          <mxGeometry height="56" width="160" x="1598" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="e9a" edge="1" parent="1" source="g_villa" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" target="rQEZmU1gSWYMPtMRv9ON-2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9b" edge="1" parent="1" source="s_summary" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" target="g_guests" value="">
+          <mxGeometry relative="1" x="0.0256" as="geometry">
+            <Array as="points">
+              <mxPoint x="1678" y="268" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#333333;" value="Steps from guest details onward need a signed-in Guest account (the selection survives the login redirect). The booking holds its villa for 30 minutes until it is paid." vertex="1">
+          <mxGeometry height="30" width="1700" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="rQEZmU1gSWYMPtMRv9ON-5" edge="1" parent="1" source="rQEZmU1gSWYMPtMRv9ON-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="s_summary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rQEZmU1gSWYMPtMRv9ON-6" connectable="0" parent="rQEZmU1gSWYMPtMRv9ON-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.1655" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rQEZmU1gSWYMPtMRv9ON-8" edge="1" parent="1" source="rQEZmU1gSWYMPtMRv9ON-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="rQEZmU1gSWYMPtMRv9ON-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rQEZmU1gSWYMPtMRv9ON-9" connectable="0" parent="rQEZmU1gSWYMPtMRv9ON-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="No" vertex="1">
+          <mxGeometry relative="1" x="0.128" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rQEZmU1gSWYMPtMRv9ON-2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;Booking is created by guest under an account?" vertex="1">
+          <mxGeometry height="78" width="160" x="1272" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="rQEZmU1gSWYMPtMRv9ON-10" edge="1" parent="1" source="rQEZmU1gSWYMPtMRv9ON-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="_ULr8GnZoG-R88c_fmco-5">
+          <mxGeometry relative="1" x="0.2587" as="geometry" />
+        </mxCell>
+        <mxCell id="rQEZmU1gSWYMPtMRv9ON-7" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" value="Redirect guest to Log in/Sign up&amp;nbsp;" vertex="1">
+          <mxGeometry height="56" width="160" x="1598" y="489" as="geometry" />
+        </mxCell>
+        <mxCell id="_ULr8GnZoG-R88c_fmco-4" edge="1" parent="1" source="_ULr8GnZoG-R88c_fmco-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="g_villa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_ULr8GnZoG-R88c_fmco-1" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" value="Display list of available villa &amp;amp; package" vertex="1">
+          <mxGeometry height="56" width="160" x="1050" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="_ULr8GnZoG-R88c_fmco-6" edge="1" parent="1" source="_ULr8GnZoG-R88c_fmco-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="s_summary">
+          <mxGeometry relative="1" x="0.0187" as="geometry" />
+        </mxCell>
+        <mxCell id="_ULr8GnZoG-R88c_fmco-5" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" value="Perform log in or sign up" vertex="1">
+          <mxGeometry height="56" width="160" x="1838" y="139" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Grand Haven – Food Allergies Popup">
+  <title>Food Allergies — The Grand Haven</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sand: #716C50; --sand-light: #8C897F; --sand-mid: #77756D;
+      --dark-text: #42403F; --accent: #B27A45;
+      --cream: #F6F3EC; --border: #E8E3D8;
+      --badge-bg: #5C5744;
+      --fatal-red: #D32F2F; --severe-or: #B27A45;
+      --moderate: #5C5744; --mild-gray: #9E9C97;
+      --white: #FFFFFF;
+    }
+    body {
+      font-family: 'Inter', sans-serif; background: rgba(0,0,0,.35);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-box {
+      background: var(--white); border-radius: 16px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.22);
+      width: 800px; max-width: 96vw;
+      max-height: 90vh; display: flex; flex-direction: column;
+    }
+
+    /* HEADER */
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 24px 28px 16px; flex-shrink: 0;
+    }
+    .modal-title   { font-size: 20px; font-weight: 500; color: var(--dark-text); margin-bottom: 4px; }
+    .modal-subtitle{ font-size: 13px; color: var(--sand-light); }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
+      background: none; cursor: pointer; font-size: 16px; color: var(--sand-light);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--cream); }
+
+    /* SELECTED + LEGEND */
+    .allergy-selected-row {
+      padding: 12px 28px; background: var(--cream);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .selected-row-top {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; min-height: 30px;
+    }
+    .selected-label { font-size: 11px; font-weight: 600; color: var(--sand-light); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+    .allergy-chip-group { display: flex; align-items: center; gap: 0; }
+    .allergy-chip-name {
+      background: var(--badge-bg); color: var(--white);
+      border-radius: 20px 0 0 20px; padding: 4px 10px; font-size: 12px;
+    }
+    .allergy-chip-sev {
+      border-radius: 0 20px 20px 0; padding: 4px 10px; font-size: 11px;
+      font-weight: 700; color: var(--white);
+    }
+    .sev-c-fatal    { background: var(--fatal-red); }
+    .sev-c-severe   { background: var(--severe-or); }
+    .sev-c-moderate { background: var(--moderate); }
+    .sev-c-mild     { background: var(--mild-gray); }
+
+    .legend-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .legend-lbl { font-size: 11px; font-weight: 600; color: var(--sand-mid); text-transform: uppercase; letter-spacing: .06em; }
+    .legend-badge { border-radius: 4px; padding: 3px 10px; font-size: 11px; font-weight: 700; color: var(--white); }
+
+    /* COLUMN HEADERS */
+    .col-headers {
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 8px 28px 6px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+      background: var(--white);
+    }
+    .col-hdr { display: flex; align-items: center; gap: 10px; }
+    .col-h-cb { width: 16px; height: 16px; border: 1.5px solid var(--border); border-radius: 3px; flex-shrink: 0; }
+    .col-h-txt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--sand-mid); }
+    .col-h-sev { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--sand-mid); margin-left: auto; }
+
+    /* ALLERGY GRID */
+    .allergy-body { overflow-y: auto; flex: 1; padding: 0; }
+    .allergy-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .allergy-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 28px; border-bottom: 1px solid var(--border);
+      cursor: pointer; user-select: none; transition: background .1s;
+    }
+    .allergy-row:hover { background: #FFF9F0; }
+    .allergy-row.checked { background: #FFF9F0; }
+    .allergy-row.checked.is-fatal { background: #FFF5F5; }
+
+    .custom-cb {
+      width: 18px; height: 18px; border: 1.5px solid var(--border);
+      border-radius: 4px; background: var(--white); display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all .15s;
+    }
+    .allergy-row.checked .custom-cb { background: var(--badge-bg); border-color: var(--badge-bg); }
+    .allergy-row.checked.is-fatal .custom-cb { background: var(--fatal-red); border-color: var(--fatal-red); }
+    .check-mark { display: none; width: 5px; height: 9px; border: 2px solid white; border-left: none; border-top: none; transform: rotate(45deg) translate(-1px,-1px); }
+    .allergy-row.checked .check-mark { display: block; }
+
+    .allergy-name { font-size: 13px; color: var(--dark-text); flex: 1; line-height: 1.3; }
+    .allergy-row.checked .allergy-name { color: var(--accent); font-weight: 500; }
+    .allergy-row.checked.is-fatal .allergy-name { color: var(--fatal-red); font-weight: 500; }
+
+    .sev-btns { display: flex; gap: 3px; flex-shrink: 0; }
+    .sev-btn {
+      padding: 3px 7px; font-size: 11px; border-radius: 4px; font-weight: 500;
+      border: 1px solid var(--border); background: var(--white);
+      color: var(--sand-mid); cursor: pointer; transition: all .12s; font-family: inherit;
+    }
+    .sev-btn:hover { background: var(--cream); }
+    .sev-btn.act-mild     { background: var(--mild-gray); border-color: var(--mild-gray); color: white; }
+    .sev-btn.act-moderate { background: var(--moderate); border-color: var(--moderate); color: white; }
+    .sev-btn.act-severe   { background: var(--severe-or); border-color: var(--severe-or); color: white; }
+    .sev-btn.act-fatal    { background: var(--fatal-red); border-color: var(--fatal-red); color: white; }
+
+    /* FATAL WARNING */
+    .fatal-warning {
+      display: none; align-items: flex-start; gap: 10px;
+      background: #FFF5F5; border: 1px solid #FFCDD2; border-radius: 6px;
+      padding: 12px 16px; margin: 10px 28px; flex-shrink: 0;
+    }
+    .fatal-warning.show { display: flex; }
+    .warn-icon {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--fatal-red);
+      color: white; font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .fatal-warning p { font-size: 12px; color: var(--fatal-red); line-height: 1.5; }
+
+    /* FOOTER */
+    .modal-footer {
+      padding: 14px 28px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+    }
+    .footer-info { font-size: 12px; color: var(--sand-light); }
+    .footer-btns { display: flex; gap: 10px; }
+    .btn-cancel {
+      padding: 9px 20px; border: 1px solid var(--border); border-radius: 6px;
+      background: white; font-size: 13px; color: var(--sand); cursor: pointer; font-family: inherit;
+    }
+    .btn-cancel:hover { background: var(--cream); }
+    .btn-save {
+      padding: 9px 24px; border: none; border-radius: 6px;
+      background: var(--badge-bg); font-size: 13px; color: white;
+      cursor: pointer; font-weight: 500; font-family: inherit;
+    }
+    .btn-save:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+<div class="modal-box">
+
+  <!-- HEADER -->
+  <div class="modal-header">
+    <div>
+      <div class="modal-title">Food Allergies</div>
+      <div class="modal-subtitle">Please let us know if you have any food allergies. Select all that apply and assign severity.</div>
+    </div>
+    <button class="modal-close" title="Close" onclick="window.close()">✕</button>
+  </div>
+
+  <!-- SELECTED + LEGEND -->
+  <div class="allergy-selected-row">
+    <div class="selected-row-top" id="selected-chips">
+      <span class="selected-label">Selected:</span>
+    </div>
+    <div class="legend-row">
+      <span class="legend-lbl">Severity legend:</span>
+      <span class="legend-badge" style="background:var(--fatal-red);">FATAL</span>
+      <span class="legend-badge" style="background:var(--severe-or);">SEVERE</span>
+      <span class="legend-badge" style="background:var(--moderate);">MODERATE</span>
+      <span class="legend-badge" style="background:var(--mild-gray);">MILD</span>
+    </div>
+  </div>
+
+  <!-- COLUMN HEADERS -->
+  <div class="col-headers">
+    <div class="col-hdr">
+      <div class="col-h-cb"></div>
+      <span class="col-h-txt">Allergen</span>
+      <span class="col-h-sev">Assign Severity</span>
+    </div>
+    <div class="col-hdr" style="padding-left:8px;">
+      <div class="col-h-cb"></div>
+      <span class="col-h-txt">Allergen</span>
+      <span class="col-h-sev">Assign Severity</span>
+    </div>
+  </div>
+
+  <!-- ALLERGY GRID -->
+  <div class="allergy-body">
+    <div class="allergy-grid" id="allergy-grid"></div>
+  </div>
+
+  <!-- FATAL WARNING -->
+  <div class="fatal-warning" id="fatal-warning">
+    <div class="warn-icon">!</div>
+    <p>Fatal allergies are flagged to all culinary and service teams. Please verify accuracy before saving.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="modal-footer">
+    <span class="footer-info" id="footer-info">0 allergies selected</span>
+    <div class="footer-btns">
+      <button class="btn-cancel" onclick="history.back()">Cancel</button>
+      <button class="btn-save" id="btn-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ALLERGENS = [
+  'Alcohol','All Dairy Products',
+  'Asparagus','Beans',
+  'Berries','Celery',
+  'Cheese','Crustaceans',
+  'Eggs','Fish',
+  'Gluten','Garlic',
+  'Lupin','Milk (Lactose Intolerant)',
+  'Molluscs (Mussel, Oyster)','MSG',
+  'Mustard','Onion',
+  'Peanuts','Poultry',
+  'Seafood','Seeds',
+  'Sesame','Shellfish',
+  'Soy Products','Starch (Rice)',
+  'Strawberry','Sulphur Dioxide and Sulphites',
+  'Tomato','Tree Nuts (Walnuts, Pecans, Almonds)',
+  'Wheat','Yeast'
+];
+
+// Default selections matching Figma design
+let selections = {
+  'Shellfish': 'fatal',
+  'Tree Nuts (Walnuts, Pecans, Almonds)': 'severe',
+  'Gluten': 'moderate',
+  'Cheese': 'fatal'
+};
+
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function render(){
+  const grid = document.getElementById('allergy-grid');
+  grid.innerHTML = '';
+
+  ALLERGENS.forEach(name => {
+    const checked = name in selections;
+    const sev = selections[name] || '';
+    const isFatal = sev === 'fatal';
+
+    const cell = document.createElement('div');
+    cell.className = 'allergy-row' + (checked?' checked':'') + (isFatal?' is-fatal':'');
+    cell.dataset.name = name;
+
+    cell.innerHTML = `
+      <div class="custom-cb"><div class="check-mark"></div></div>
+      <span class="allergy-name">${esc(name)}</span>
+      <div class="sev-btns">
+        <button class="sev-btn ${sev==='mild'?'act-mild':''}" data-sev="mild">Mild</button>
+        <button class="sev-btn ${sev==='moderate'?'act-moderate':''}" data-sev="moderate">Mod</button>
+        <button class="sev-btn ${sev==='severe'?'act-severe':''}" data-sev="severe">Sev</button>
+        <button class="sev-btn ${sev==='fatal'?'act-fatal':''}" data-sev="fatal">Fatal</button>
+      </div>
+    `;
+
+    // Toggle checkbox
+    cell.querySelector('.custom-cb').addEventListener('click', e => {
+      e.stopPropagation();
+      if(name in selections){ delete selections[name]; }
+      else { selections[name] = 'mild'; }
+      render(); updateUI();
+    });
+
+    // Severity buttons
+    cell.querySelectorAll('.sev-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        selections[name] = btn.dataset.sev;
+        render(); updateUI();
+      });
+    });
+
+    grid.appendChild(cell);
+  });
+}
+
+function updateUI(){
+  const chipsEl = document.getElementById('selected-chips');
+  chipsEl.innerHTML = '<span class="selected-label">Selected:</span>';
+
+  let fatal=0, severe=0, mod=0, mild=0;
+  Object.entries(selections).forEach(([name, sev]) => {
+    const grp = document.createElement('div');
+    grp.className = 'allergy-chip-group';
+    grp.innerHTML = `
+      <span class="allergy-chip-name">${esc(name)}</span>
+      <span class="allergy-chip-sev sev-c-${sev}">${esc(cap(sev))}</span>
+    `;
+    chipsEl.appendChild(grp);
+    if(sev==='fatal') fatal++;
+    if(sev==='severe') severe++;
+    if(sev==='moderate') mod++;
+    if(sev==='mild') mild++;
+  });
+
+  const total = Object.keys(selections).length;
+  let parts=[];
+  if(fatal) parts.push(`${fatal} Fatal`);
+  if(severe) parts.push(`${severe} Severe`);
+  if(mod) parts.push(`${mod} Moderate`);
+  if(mild) parts.push(`${mild} Mild`);
+  const detail = parts.length ? ' · '+parts.join(', ') : '';
+  document.getElementById('footer-info').textContent = `${total} ${total===1?'allergy':'allergies'} selected${detail}`;
+  document.getElementById('fatal-warning').classList.toggle('show', fatal > 0);
+}
+
+render();
+updateUI();
+
+document.getElementById('btn-save').addEventListener('click', () => {
+  const list = Object.entries(selections).map(([n,s])=>`${n} (${cap(s)})`).join(', ');
+  alert(`Saved allergies:\n${list || 'None'}`);
+});
+</script>
+</body>
+</html>

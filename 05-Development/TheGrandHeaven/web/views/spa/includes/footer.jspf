@@ -1,0 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 3: Footer dùng chung theo chuẩn hệ thống The Grand Haven --%>
+<%@ include file="/views/fragments/site-footer.jspf" %>
+<script src="${pageContext.request.contextPath}/assets/js/gh-spa.js?v=20261104-lang-1" defer></script>

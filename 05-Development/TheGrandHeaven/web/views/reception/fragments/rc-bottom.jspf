@@ -1,0 +1,186 @@
+<%@ page pageEncoding="UTF-8" %>
+            <p class="rc-privacy">Reception view excludes dietary and physical-treatment information.</p>
+        </main>
+    </div>
+</div>
+<%-- Đăng ký từ điển Reception trước bộ máy i18n để các nhãn lễ tân được dịch đúng. --%>
+<script src="${pageContext.request.contextPath}/assets/js/i18n-reception.js?v=20261104-i18n-5"></script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n-workspaces.js?v=20261102-admin-health-1"></script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n-admin.js?v=20261102-admin-health-1"></script>
+<%-- Bổ sung bản dịch ưu tiên cho các nhãn khai báo lưu trú để nghĩa phù hợp với ngữ cảnh check-in. --%>
+<script>(window.GH_I18N_EXTRA = window.GH_I18N_EXTRA || []).push({ phrases: { 'Other': 'Kh\u00E1c', 'Paid': '\u0110\u00E3 thanh to\u00E1n', 'Born': 'Sinh', 'issued by': 'c\u1EA5p b\u1EDFi', 'expires': 'h\u1EBFt h\u1EA1n', 'Selected': '\u0110\u00E3 ch\u1ECDn' } });</script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n.js?v=20261104-i18n-1"></script>
+<script>
+    (function () {
+        // Định dạng ngày dài/ngắn theo ngôn ngữ hiện tại của giao diện lễ tân.
+        function renderToday() {
+            var vi = (document.documentElement.getAttribute('lang') || 'en') === 'vi';
+            var locale = vi ? 'vi-VN' : 'en-GB';
+            var now = new Date();
+            var long = now.toLocaleDateString(locale, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+            var short = now.toLocaleDateString(locale, {day: 'numeric', month: vi ? 'numeric' : 'short', year: 'numeric'});
+            document.querySelectorAll('[data-today]').forEach(function (el) { el.textContent = long; });
+            document.querySelectorAll('[data-today-short]').forEach(function (el) { el.textContent = short; });
+        }
+        renderToday();
+        document.addEventListener('gh:langchange', renderToday);
+
+        if (new URLSearchParams(window.location.search).get('embed') === 'admin') {
+            document.querySelectorAll('a[href]').forEach(function (link) {
+                var url = new URL(link.href, window.location.origin);
+                if (url.origin === window.location.origin
+                        && (url.pathname.indexOf('/reception/') === 0 || url.pathname.indexOf('/spa/reception') === 0)) {
+                    url.searchParams.set('embed', 'admin');
+                    link.href = url.toString();
+                }
+            });
+            document.querySelectorAll('form[action]').forEach(function (form) {
+                var action = new URL(form.action, window.location.origin);
+                if (action.origin === window.location.origin
+                        && (action.pathname.indexOf('/reception/') === 0 || action.pathname.indexOf('/spa/reception') === 0)) {
+                    if (!form.querySelector('input[name="embed"]')) {
+                        var input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = 'embed';
+                        input.value = 'admin';
+                        form.appendChild(input);
+                    }
+                }
+            });
+
+            function preserveAdminEmbed(scope) {
+                scope.querySelectorAll('a[href]').forEach(function (link) {
+                    var url = new URL(link.href, window.location.origin);
+                    if (url.origin === window.location.origin
+                            && (url.pathname.indexOf('/reception/') === 0
+                            || url.pathname.indexOf('/spa/reception') === 0)) {
+                        url.searchParams.set('embed', 'admin');
+                        link.href = url.toString();
+                    }
+                });
+                scope.querySelectorAll('form[action]').forEach(function (form) {
+                    var action = new URL(form.action, window.location.origin);
+                    if (action.origin === window.location.origin
+                            && (action.pathname.indexOf('/reception/') === 0
+                            || action.pathname.indexOf('/spa/reception') === 0)
+                            && !form.querySelector('input[name="embed"]')) {
+                        var input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = 'embed';
+                        input.value = 'admin';
+                        form.appendChild(input);
+                    }
+                });
+            }
+
+            // Night Audit là thao tác chủ động phía server; nạp phần nội dung trả về tại chỗ để giữ shell/viewport Admin.
+            document.addEventListener('submit', function (event) {
+                var form = event.target.closest('form.rc-night-audit');
+                if (!form) {
+                    return;
+                }
+                event.preventDefault();
+                document.body.setAttribute('aria-busy', 'true');
+                fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    credentials: 'same-origin'
+                }).then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Night Audit request failed.');
+                    }
+                    return response.text().then(function (html) {
+                        return {html: html, url: response.url};
+                    });
+                }).then(function (payload) {
+                    var nextDocument = new DOMParser().parseFromString(payload.html, 'text/html');
+                    var nextContent = nextDocument.querySelector('.rc-content');
+                    var currentContent = document.querySelector('.rc-content');
+                    if (!nextContent || !currentContent) {
+                        throw new Error('Night Audit response was incomplete.');
+                    }
+                    preserveAdminEmbed(nextContent);
+                    currentContent.replaceWith(nextContent);
+                    window.history.replaceState(null, '', new URL(payload.url).pathname
+                            + new URL(payload.url).search + new URL(payload.url).hash);
+                }).catch(function () {
+                    // Nếu nạp nền không khả dụng, quay về gửi form theo cách thông thường.
+                    HTMLFormElement.prototype.submit.call(form);
+                }).finally(function () {
+                    document.body.removeAttribute('aria-busy');
+                });
+            });
+
+            // Bộ lọc booking/khoảng ngày chỉ đọc; cập nhật vùng workspace thay vì tải lại toàn iframe để
+            // giữ sidebar Admin và vị trí cuộn hiện tại.
+            if (document.body.classList.contains('reception-bookings')) {
+                document.addEventListener('click', function (event) {
+                    var link = event.target.closest('.rc-tabs a, .rc-presets a');
+                    if (!link || event.defaultPrevented || event.button !== 0
+                            || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                        return;
+                    }
+
+                    var url = new URL(link.href, window.location.origin);
+                    if (url.origin !== window.location.origin
+                            || url.pathname.indexOf('/reception/bookings') !== 0) {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    var scrollTop = window.scrollY;
+                    document.body.setAttribute('aria-busy', 'true');
+
+                    fetch(url.toString(), {credentials: 'same-origin'})
+                            .then(function (response) {
+                                if (!response.ok) {
+                                    throw new Error('Booking filter request failed.');
+                                }
+                                return response.text();
+                            })
+                            .then(function (html) {
+                                var nextDocument = new DOMParser().parseFromString(html, 'text/html');
+                                var nextContent = nextDocument.querySelector('.rc-content');
+                                var currentContent = document.querySelector('.rc-content');
+                                if (!nextContent || !currentContent) {
+                                    throw new Error('Booking filter response was incomplete.');
+                                }
+                                nextContent.querySelectorAll('a[href]').forEach(function (nextLink) {
+                                    var nextUrl = new URL(nextLink.href, window.location.origin);
+                                    if (nextUrl.origin === window.location.origin
+                                            && (nextUrl.pathname.indexOf('/reception/') === 0
+                                            || nextUrl.pathname.indexOf('/spa/reception') === 0)) {
+                                        nextUrl.searchParams.set('embed', 'admin');
+                                        nextLink.href = nextUrl.toString();
+                                    }
+                                });
+                                nextContent.querySelectorAll('form[action]').forEach(function (nextForm) {
+                                    var nextAction = new URL(nextForm.action, window.location.origin);
+                                    if (nextAction.origin === window.location.origin
+                                            && (nextAction.pathname.indexOf('/reception/') === 0
+                                            || nextAction.pathname.indexOf('/spa/reception') === 0)) {
+                                        if (!nextForm.querySelector('input[name="embed"]')) {
+                                            var embedInput = document.createElement('input');
+                                            embedInput.type = 'hidden';
+                                            embedInput.name = 'embed';
+                                            embedInput.value = 'admin';
+                                            nextForm.appendChild(embedInput);
+                                        }
+                                    }
+                                });
+                                currentContent.replaceWith(nextContent);
+                                window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+                                window.scrollTo({top: scrollTop, behavior: 'instant'});
+                            })
+                            .catch(function () {
+                                // Dùng điều hướng đầy đủ nếu trình duyệt cũ hoặc mạng lỗi khiến cập nhật nhẹ thất bại.
+                                window.location.assign(url.toString());
+                            })
+                            .finally(function () {
+                                document.body.removeAttribute('aria-busy');
+                            });
+                });
+            }
+        }
+    })();
+</script>

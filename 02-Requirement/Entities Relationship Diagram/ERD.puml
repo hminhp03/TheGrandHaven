@@ -1,0 +1,525 @@
+@startuml TheGrandHaven_ERD
+title The Grand Haven Resort - Conceptual ERD
+hide circle
+skinparam linetype ortho
+skinparam roundcorner 5
+skinparam classAttributeIconSize 0
+
+skinparam class {
+  BackgroundColor White
+  BorderColor #4A90D9
+  HeaderBackgroundColor #4A90D9
+  HeaderFontColor White
+  FontSize 12
+}
+skinparam package {
+  BorderColor #9DB7D5
+  FontColor #2C5282
+}
+
+' ==========================================
+' MODULE 1: AUTHENTICATION & GUEST PROFILE
+' ==========================================
+
+entity "account" as account {
+  * account_id <<PK>>
+  --
+  full_name
+  email <<unique>>
+  account_type
+  is_verified
+  is_active
+}
+
+entity "account_token" as account_token {
+  * token_id <<PK>>
+  --
+  purpose
+  expires_at
+  is_used
+}
+
+entity "account_sso_identity" as account_sso_identity {
+  * account_sso_identity_id <<PK>>
+  --
+  provider
+  provider_subject
+}
+
+entity "role" as role {
+  * role_id <<PK>>
+  --
+  role_name <<unique>>
+  description
+}
+
+entity "account_role" as account_role {
+  * account_id <<PK, FK>>
+  * role_id <<PK, FK>>
+}
+
+entity "guest_profile" as guest_profile {
+  * guest_profile_id <<PK>>
+  --
+  date_of_birth
+  nationality
+  id_type
+  loyalty_points
+}
+
+entity "health_profile" as health_profile {
+  * health_profile_id <<PK>>
+  --
+  data_category
+  condition_name
+  severity
+  is_deleted
+}
+
+entity "consent_record" as consent_record {
+  * consent_id <<PK>>
+  --
+  consent_type
+  is_consented
+  consent_timestamp
+}
+
+entity "audit_log" as audit_log {
+  * log_id <<PK>>
+  --
+  action
+  entity_affected
+  details
+}
+
+' ==========================================
+' MODULE 1: MASTER DATA (VILLA, SPA, PACKAGE)
+' ==========================================
+
+entity "villa_category" as villa_category {
+  * villa_category_id <<PK>>
+  --
+  category_name <<unique>>
+  area_sqm
+  max_occupancy
+  base_price_per_night
+  is_active
+}
+
+entity "villa" as villa {
+  * villa_id <<PK>>
+  --
+  villa_number <<unique>>
+  front_desk_status
+  housekeeping_status
+  is_active
+}
+
+entity "amenity" as amenity {
+  * amenity_id <<PK>>
+  --
+  amenity_code <<unique>>
+  amenity_name
+}
+
+entity "villa_category_amenity" as villa_category_amenity {
+  * villa_category_id <<PK, FK>>
+  * amenity_id <<PK, FK>>
+}
+
+entity "villa_category_image" as villa_category_image {
+  * image_id <<PK>>
+  --
+  image_path
+  image_role
+  sort_order
+}
+
+entity "villa_category_booking_info" as villa_category_booking_info {
+  * booking_info_id <<PK>>
+  --
+  bed_summary
+  facilities
+}
+
+entity "spa_villa_guest_allowance" as spa_villa_guest_allowance {
+  * villa_category_id <<PK, FK>>
+  --
+  covered_guests
+}
+
+entity "pricing_rule" as pricing_rule {
+  * pricing_rule_id <<PK>>
+  --
+  rule_code <<unique>>
+  rule_name
+  rate_percent
+}
+
+entity "spa_service" as spa_service {
+  * spa_service_id <<PK>>
+  --
+  service_name
+  duration_minutes
+  price
+  category
+}
+
+entity "treatment_room" as treatment_room {
+  * treatment_room_id <<PK>>
+  --
+  room_name
+  room_type
+  capacity
+  status
+}
+
+entity "retreat_package" as retreat_package {
+  * package_id <<PK>>
+  --
+  package_code <<unique>>
+  package_name
+  goal_category
+  duration_days
+  total_price
+  is_active
+}
+
+entity "package_goal" as package_goal {
+  * package_id <<PK, FK>>
+  * goal_name <<PK>>
+}
+
+entity "package_villa_rate" as package_villa_rate {
+  * package_id <<PK, FK>>
+  * villa_category_id <<PK, FK>>
+  --
+  net_price
+}
+
+entity "package_spa_inclusion" as package_spa_inclusion {
+  * package_spa_id <<PK>>
+  --
+  quantity
+  quantity_scope
+  choice_group
+  max_guests
+}
+
+entity "menu_item" as menu_item {
+  * menu_item_id <<PK>>
+  --
+  item_name
+  category
+  meal_type
+  price
+  is_available
+}
+
+entity "ancillary_item" as ancillary_item {
+  * item_code <<PK>>
+  --
+  item_name
+  item_category
+  unit_price
+}
+
+entity "laundry_pricing" as laundry_pricing {
+  * pricing_id <<PK>>
+  --
+  service_type
+  turnaround
+  unit_price
+}
+
+' ==========================================
+' MODULE 2: BOOKING & FRONT DESK
+' ==========================================
+
+entity "booking" as booking {
+  * booking_id <<PK>>
+  --
+  booking_code
+  check_in_date
+  check_out_date
+  booking_status
+  guest_count
+  total_cost
+  deposit_amount
+  deposit_paid
+}
+
+entity "booking_payment" as booking_payment {
+  * booking_payment_id <<PK>>
+  --
+  payment_option
+  payment_method
+  amount
+  payment_status
+  paid_at
+}
+
+entity "room_booking" as room_booking {
+  * room_booking_id <<PK>>
+  --
+  status
+  check_in_actual
+  check_out_actual
+}
+
+entity "room_booking_member" as room_booking_member {
+  * room_booking_member_id <<PK>>
+  --
+  linked_at
+}
+
+entity "residence_declaration" as residence_declaration {
+  * declaration_id <<PK>>
+  --
+  guest_name
+  id_type
+  id_number_encrypted
+  nationality
+  declared_date
+  reported_to_authority
+}
+
+entity "arrival_waitlist" as arrival_waitlist {
+  * waitlist_id <<PK>>
+  --
+  status
+  queued_at
+  resolved_at
+}
+
+entity "review" as review {
+  * review_id <<PK>>
+  --
+  star_rating
+  review_text
+  submitted_at
+}
+
+' ==========================================
+' MODULE 3: SPA SCHEDULING
+' ==========================================
+
+entity "spa_session" as spa_session {
+  * session_id <<PK>>
+  --
+  session_date
+  start_time
+  end_time
+  session_status
+  is_extra
+  payment_mode
+  charge_amount
+  notes
+  completed_at
+  outcome_source
+  cancelled_at
+  cancel_reason_code
+}
+
+entity "therapist_schedule" as therapist_schedule {
+  * schedule_id <<PK>>
+  --
+  work_date
+  start_time
+  end_time
+  is_available
+}
+
+' ==========================================
+' MODULE 4: DIETARY F&B
+' ==========================================
+
+entity "daily_meal_order" as daily_meal_order {
+  * meal_order_id <<PK>>
+  --
+  order_date
+  meal_time
+  order_status
+  is_package_included
+}
+
+entity "meal_order_item" as meal_order_item {
+  * order_item_id <<PK>>
+  --
+  quantity
+  item_price_at_order
+}
+
+entity "extra_fb_order" as extra_fb_order {
+  * extra_fb_order_id <<PK>>
+  --
+  order_date
+  order_time
+  total_amount
+  order_status
+}
+
+entity "extra_fb_order_item" as extra_fb_order_item {
+  * extra_fb_item_id <<PK>>
+  --
+  quantity
+  item_price_at_order
+}
+
+' ==========================================
+' MODULE 5: CHECKOUT & BILLING
+' ==========================================
+
+entity "folio" as folio {
+  * folio_id <<PK>>
+  --
+  total_package_cost
+  total_extra_spa
+  total_extra_fb
+  total_minibar
+  total_laundry
+  balance_due
+  folio_status
+}
+
+entity "folio_line_item" as folio_line_item {
+  * line_item_id <<PK>>
+  --
+  charge_type
+  description
+  amount
+  charge_date
+  source_module
+}
+
+entity "payment" as payment {
+  * payment_id <<PK>>
+  --
+  payment_type
+  payment_method
+  amount
+  payment_status
+  paid_at
+}
+
+' ==========================================
+' MODULE 6: HOUSEKEEPING & SERVICES
+' ==========================================
+
+entity "cleaning_task" as cleaning_task {
+  * task_id <<PK>>
+  --
+  task_type
+  priority
+  status
+  completed_at
+}
+
+entity "maintenance_report" as maintenance_report {
+  * report_id <<PK>>
+  --
+  issue_description
+  severity
+  impact_level
+  status
+  reported_at
+}
+
+entity "minibar_consumption" as minibar_consumption {
+  * consumption_id <<PK>>
+  --
+  item_name
+  quantity
+  unit_price
+  billing_status
+}
+
+entity "laundry_request" as laundry_request {
+  * laundry_id <<PK>>
+  --
+  service_type
+  turnaround
+  item_count
+  total_charge
+  status
+}
+
+entity "laundry_request_item" as laundry_request_item {
+  * laundry_item_id <<PK>>
+  --
+  garment_category
+  quantity
+}
+
+' ==========================================
+' RELATIONSHIPS
+' ==========================================
+
+account ||--o{ account_token : "owns"
+account ||--o{ account_sso_identity : "links"
+account ||--o{ account_role
+role ||--o{ account_role
+account ||--o| guest_profile : "is"
+guest_profile ||--o{ health_profile : "has"
+residence_declaration |o--o{ health_profile : "recorded for"
+guest_profile ||--o{ consent_record : "gives"
+residence_declaration |o--o{ consent_record : "given for"
+account ||--o{ audit_log : "performs"
+villa_category ||--o{ villa : "classifies"
+villa_category ||--o{ villa_category_amenity
+amenity ||--o{ villa_category_amenity
+villa_category ||--o{ villa_category_image : "has images"
+villa_category ||--o| villa_category_booking_info : "described by"
+villa_category ||--o| spa_villa_guest_allowance : "spa allowance"
+retreat_package ||--o{ package_goal : "targets"
+retreat_package ||--o{ package_villa_rate : "priced per"
+villa_category ||--o{ package_villa_rate : "rate of"
+retreat_package ||--o{ package_spa_inclusion : "includes"
+spa_service ||--o{ package_spa_inclusion : "covers"
+guest_profile ||--o{ booking : "makes"
+retreat_package ||--o{ booking : "for"
+booking ||--o{ booking_payment : "paid by"
+booking ||--o{ room_booking : "consists of"
+villa_category ||--o{ room_booking : "reserved as"
+villa |o--o{ room_booking : "assigned at check-in"
+room_booking ||--o{ room_booking_member : "has member"
+guest_profile ||--o{ room_booking_member : "joins"
+room_booking ||--o{ residence_declaration : "declares"
+room_booking ||--o{ arrival_waitlist : "waits"
+account ||--o{ arrival_waitlist : "queued by"
+booking ||--o| review : "reviewed by"
+guest_profile ||--o{ review : "writes"
+room_booking ||--o{ spa_session : "books"
+guest_profile |o--o{ spa_session : "received by"
+residence_declaration |o--o{ spa_session : "received by"
+spa_service ||--o{ spa_session : "performs"
+account ||--o{ spa_session : "delivered by"
+guest_profile |o--o{ spa_session : "booked by"
+residence_declaration |o--o{ spa_session : "booked by"
+account |o--o{ spa_session : "booked via account"
+treatment_room ||--o{ spa_session : "held in"
+account ||--o{ therapist_schedule : "works"
+room_booking ||--o{ daily_meal_order : "orders meals"
+guest_profile |o--o{ daily_meal_order : "ordered by"
+daily_meal_order ||--o{ meal_order_item : "contains"
+menu_item ||--o{ meal_order_item : "is"
+room_booking ||--o{ extra_fb_order : "orders extra F&B"
+guest_profile |o--o{ extra_fb_order : "ordered by"
+extra_fb_order ||--o{ extra_fb_order_item : "contains"
+menu_item ||--o{ extra_fb_order_item : "is"
+room_booking ||--o| folio : "billed in"
+folio ||--o{ folio_line_item : "itemizes"
+folio ||--o{ payment : "settled by"
+villa |o--o{ cleaning_task : "cleans"
+treatment_room |o--o{ cleaning_task : "cleans"
+account |o--o{ cleaning_task : "assigned to"
+villa ||--o{ maintenance_report : "reported for"
+account ||--o{ maintenance_report : "reported by"
+room_booking ||--o{ minibar_consumption : "consumes"
+ancillary_item |o--o{ minibar_consumption : "item"
+folio_line_item |o--o{ minibar_consumption : "charged as"
+room_booking ||--o{ laundry_request : "requests"
+folio_line_item |o--o{ laundry_request : "charged as"
+laundry_request ||--o{ laundry_request_item : "contains"
+
+@enduml

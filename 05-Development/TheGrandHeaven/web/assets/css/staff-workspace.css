@@ -1,0 +1,147 @@
+@import url('admin-workspace-headings.css?v=20261104-css-compat-10');
+
+/* Staff pages use the same title, text, colours and gutters as the Admin workspaces. */
+body.staff-workspace-page { background: #f5f3ec !important; }
+/* Housekeeping marks the link itself; nested legacy cards must not paint a second layer. */
+html body.staff-workspace-page [class^="staff-navigation-"] [class*="navigation-links"] > a,
+html body.staff-workspace-page .hk-nav > a { background:transparent !important; border-radius:8px; }
+html body.staff-workspace-page [class^="staff-navigation-"] [class*="navigation-links"] > a:hover,
+html body.staff-workspace-page .hk-nav > a:hover { background:rgba(255,255,255,.08) !important; }
+html body.staff-workspace-page [class^="staff-navigation-"] [class*="navigation-links"] > a[aria-current="page"],
+html body.staff-workspace-page .hk-nav > a[aria-current="page"] { background:#555d50 !important; }
+html body.staff-workspace-page [class^="staff-navigation-"] [class*="navigation-links"] > a > [class*="navigation-item"],
+html body.staff-workspace-page .hk-nav > a > div {
+  background:transparent !important;
+  box-shadow:none !important;
+}
+/* Keep sidebar typography at the same scale as Admin, across all staff layouts. */
+html body.staff-workspace-page[class] :is(.rc-sidebar,.hk-sidebar,[class^="staff-navigation-"],.gh-staff-side,.fnb-side),
+html body.staff-workspace-page[class] :is(.rc-sidebar,.hk-sidebar,[class^="staff-navigation-"],.gh-staff-side,.fnb-side) * {
+  font-size:12px !important;
+  line-height:1.45 !important;
+}
+html body.staff-workspace-page[class] :is(.rc-sidebar,.hk-sidebar,[class^="staff-navigation-"],.gh-staff-side,.fnb-side) :is(.brand-script,.gh-staff-brand__name,.hk-brand-name,.fnb-side__brand-name,.text-4110,.text-3763,.text-4,.text-3272,.text-3519),
+html body.staff-workspace-page[class] :is(.rc-sidebar,.hk-sidebar,[class^="staff-navigation-"],.gh-staff-side,.fnb-side) :is(.brand-script,.gh-staff-brand__name,.hk-brand-name,.fnb-side__brand-name,.text-4110,.text-3763,.text-4,.text-3272,.text-3519) * {
+  font-size:18.5px !important;
+  line-height:1.2 !important;
+}
+/* Match Reception/Admin sidebar dimensions and palette across staff roles. */
+html body.staff-workspace-page :is(.hk-sidebar,[class^="staff-navigation-"],.gh-staff-side) {
+  width:260px !important;
+  min-width:260px !important;
+  max-width:260px !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  position: sticky !important;
+  top: 0 !important;
+  align-self: flex-start !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background-color:#343b2f !important;
+  box-sizing:border-box !important;
+  z-index: 100 !important;
+}
+/* The shared sticky sidebar participates in normal flow, unlike Spa's original fixed sidebar. */
+html body.staff-workspace-page .gh-staff-shell {
+  --st-w:260px;
+  display:flex;
+  align-items:stretch;
+}
+html body.staff-workspace-page .gh-staff-main {
+  flex:1;
+  min-width:0;
+  margin-left:0;
+}
+html body.staff-workspace-page :is(.page-4132,.page-3787,.workspace-28,.page-3296,.page-3543,.hk-main) {
+  width:calc(100% - 260px) !important;
+  max-width:calc(100% - 260px) !important;
+  min-width:0 !important;
+  overflow-x: hidden !important;
+}
+body.staff-workspace-page :is(h1,h2,h3,h4,h5,h6,.text-4143,.text-47,.text-3308,.text-3554,.text-3798,.hk-title),
+body.staff-workspace-page :is(h1,h2,h3,h4,h5,h6,.text-4143,.text-47,.text-3308,.text-3554,.text-3798,.hk-title) :is(span,em,strong) { color: #000 !important; }
+html body.staff-workspace-page :is(h1,h2,h3,h4,h5,h6) :is(span,em,strong),
+html.spa-admin-embed body.spa-admin-embed :is(h1,h2,h3,h4,h5,h6) :is(span,em,strong) { font-family:'Lora','Playfair Display','Times New Roman',Georgia,serif !important; color:#000 !important; }
+html body.staff-workspace-page h1 { font-size:40px !important; line-height:1.3 !important; color:#000 !important; }
+html body.staff-workspace-page :is(.text-4143,.text-47,.text-3308,.text-3554,.text-3798,.hk-title),
+html body.staff-workspace-page :is(.text-4143,.text-47,.text-3308,.text-3554,.text-3798,.hk-title) span { font: 600 40px/1.3 'Lora','Playfair Display','Times New Roman',Georgia,serif !important; }
+html body.staff-workspace-page .rc-shell .rc-content,
+html body.staff-workspace-page :is(.hk-content,.content-4140,.content-3795,.content-36,.content-3304,.content-3551,.fnb-content,.gh-staff-body) { box-sizing:border-box !important; padding:32px 36px 60px !important; }
+html body.staff-workspace-page .rc-shell .rc-content { width:100% !important; max-width:none !important; margin:0 !important; }
+body.staff-workspace-page .gh-staff-main .gh-container { width:100%; max-width:none; padding-inline:0; }
+body.staff-workspace-page .gh-staff-main .gh-hero__inner { padding-top:0; }
+body.staff-workspace-page :is(.rc-content,.hk-main,.gh-hero,.gh-main,.fnb-content,[class^="page-"],[class^="workspace-"]) { animation:none !important; transition:none !important; }
+body.staff-workspace-active { overflow:hidden !important; }
+.staff-workspace-host { position:fixed; right:0; bottom:0; z-index:50; overflow:hidden; pointer-events:none; }
+.staff-workspace-frame { position:absolute; inset:0; width:100%; height:100%; border:0; opacity:0; pointer-events:none; background:#f5f3ec; }
+.staff-workspace-frame.is-current { opacity:1; pointer-events:auto; }
+.staff-workspace-host.is-busy .staff-workspace-frame.is-current { pointer-events:none; }
+.staff-workspace-progress { position:absolute; top:0; left:0; right:0; height:3px; z-index:2; overflow:hidden; }
+.is-busy > .staff-workspace-progress::before { content:''; display:block; height:100%; width:35%; background:#a87946; animation:staff-workspace-loading 1s ease-in-out infinite; }
+.staff-workspace-message { position:absolute; z-index:3; top:16px; right:20px; padding:12px 16px; border:1px solid #ded8cc; border-radius:8px; background:#fff; color:#27291f; font:400 13px/1.5 Inter,Arial,sans-serif; }
+@keyframes staff-workspace-loading { from { transform:translateX(-100%); } to { transform:translateX(390%); } }
+@media(prefers-reduced-motion:reduce) { .is-busy > .staff-workspace-progress::before { animation:none; width:100%; } }
+html body.staff-workspace-embedded { margin:0 !important; min-height:100%; overflow:auto !important; background:#f5f3ec !important; }
+body.staff-workspace-embedded :is(.sidebar,.hk-sidebar,[class^="staff-navigation-"],.gh-staff-side,.fnb-sidebar,.fnb-side,.rc-topbar,.hk-topbar,[class^="top-bar-"],.gh-staff-top,.fnb-topbar,.gh-devbar) { display:none !important; }
+body.staff-workspace-embedded :is(.rc-main,.hk-main,.gh-staff-main,.fnb-main,[class^="page-"],[class^="workspace-"]) { margin-left:0 !important; width:100% !important; min-width:0 !important; animation:none !important; }
+body.staff-workspace-embedded .gh-staff-shell { grid-template-columns:1fr !important; }
+@view-transition { navigation:none; }
+
+/* Match semantic sidebar parts to the Admin shell. */
+html body.staff-workspace-page[class] .staff-sidebar-standard  { padding:28px 20px 24px 20px !important;gap:0 !important;color:#f8f6ef !important;overflow-y:auto !important;overflow-x:hidden !important;box-sizing:border-box !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="brand"] { padding:0 0 10px 0 !important;margin:0 !important;border:0 !important;width:100% !important;box-sizing:border-box !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="name"],
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="name"] * { font:600 18.5px/1.2 'Playfair Display',Georgia,serif !important;color:#f8f6ef !important;letter-spacing:.2px !important;white-space:nowrap !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="sub"],
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="sub"] * { font:500 8px/1 Inter,Arial,sans-serif !important;color:rgba(248,246,239,.72) !important;letter-spacing:1.8px !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="label"],
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="label"] * { font:600 9px/1.4 Inter,Arial,sans-serif !important;color:rgba(248,246,239,.72) !important;letter-spacing:1.35px !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="property-label"],
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="property-label"] * { font:500 8px/1 Inter,Arial,sans-serif !important;color:rgba(248,246,239,.72) !important;letter-spacing:1.35px !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="property-name"],
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="property-name"] * { font:600 12px/1 Inter,Arial,sans-serif !important;color:#f8f6ef !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="property-meta"],
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="property-meta"] * { font:400 10px/1.4 Inter,Arial,sans-serif !important;color:rgba(248,246,239,.82) !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="name"] { margin:0 !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="sub"] { margin:5px 0 0 !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="label"] { padding:14px 0 8px 0 !important;margin:0 !important;width:100% !important;box-sizing:border-box !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="label"] p { margin:0 !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="badge"] { display:flex !important;align-items:center !important;min-height:22px !important;margin:0 0 12px !important;padding:0 10px !important;border-radius:999px !important;background:#e8f1e9 !important;color:#35644e !important;font:600 10px/1 Inter,Arial,sans-serif !important;width:100% !important;box-sizing:border-box !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] { display:flex !important;flex-direction:column !important;padding:8px 0 0 !important;margin:0 !important;gap:0 !important;width:100% !important;box-sizing:border-box !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] > a { display:flex !important;align-items:center !important;min-height:36px !important;padding:0 12px !important;margin:0 0 4px !important;border:0 !important;border-radius:8px !important;color:#f8f6ef !important;text-decoration:none !important;transform:none !important;width:100% !important;box-sizing:border-box !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] a,
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] a * { font:400 12px/1.4 Inter,Arial,sans-serif !important;color:inherit !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] a[aria-current="page"],
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] a[aria-current="page"] * { font-weight:600 !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] a[aria-current="page"] { background:#555d50 !important;box-shadow:none !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] a > div { min-height:0 !important;padding:0 !important;margin:0 !important;background:transparent !important;box-shadow:none !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] p { margin:0 !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] svg { display:none !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="property"] { margin:28px 0 0 !important;padding:12px 14px !important;border:0 !important;border-radius:8px !important;background:rgba(255,255,255,.16) !important;width:100% !important;box-sizing:border-box !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="property-label"] { margin:0 !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="property-name"] { margin:7px 0 0 !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="property-meta"] { margin:6px 0 0 !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="user"] { margin-top:auto !important;padding:23px 19px 0 !important;border:0 !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="user"] * { color:rgba(248,246,239,.82) !important;font:400 10px/1.4 Inter,Arial,sans-serif !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard .gh-staff-user__name { color:#f8f6ef !important;font-size:12px !important;font-weight:600 !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] > a { height:35px !important; box-sizing:border-box !important; }
+html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] a, html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] a * { color:#f8f6ef !important; } html body.staff-workspace-page[class] .staff-sidebar-standard [data-sidebar-part="nav"] a * { background:transparent !important; box-shadow:none !important; }
+
+/* Beat the shared body-copy selector on the initial, non-embedded page too. */
+html body.staff-workspace-page.staff-workspace-page[class] :is(h1,h2,h3,h4,h5,h6) :is(span,em,strong) { font-family:'Lora','Playfair Display','Times New Roman',Georgia,serif !important; color:#000 !important; }
+
+/* Keep Spa's compact navigation above the content on narrow screens. */
+@media (max-width:960px) {
+  html body.staff-workspace-page .gh-staff-shell { flex-direction:column; }
+  html body.staff-workspace-page.gh-staff .gh-staff-side {
+    position:static !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+    height:auto !important;
+    max-height:none !important;
+    align-self:stretch !important;
+    overflow-y:visible !important;
+  }
+  html body.staff-workspace-page .gh-staff-main { width:100%; }
+}

@@ -1,0 +1,651 @@
+{
+  "generatedAt": "2026-11-11T16:33:05.819Z",
+  "startedAt": "2026-11-11T16:32:21.686Z",
+  "baseURL": "http://localhost:8080/TheGrandHaven",
+  "mode": "write-enabled",
+  "node": "v26.13.0",
+  "results": {
+    "AUTH-FLOW-01": {
+      "id": "AUTH-FLOW-01",
+      "title": "Public pages are reachable without login and expose no server errors",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "10 trang công khai đã mở",
+        "URL không tồn tại -> HTTP 404"
+      ],
+      "durationMs": 239,
+      "screenshots": []
+    },
+    "AUTH-FLOW-02": {
+      "id": "AUTH-FLOW-02",
+      "title": "Each of the 6 roles logs in and lands on its own start page",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "guest (lily@guest.com) -> /dashboard",
+        "reception (robert@staff.com) -> /reception/dashboard",
+        "housekeeper (elena@staff.com) -> /housekeeping/dashboard",
+        "admin (admin@staff.com) -> /admin/dashboard",
+        "chef (marco@staff.com) -> /fnb/chef/dashboard",
+        "therapist (sarah@staff.com) -> /spa/therapist/schedule"
+      ],
+      "durationMs": 6875,
+      "screenshots": []
+    },
+    "AUTH-NEG-01": {
+      "id": "AUTH-NEG-01",
+      "title": "Wrong password is rejected",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "HTTP 200 -> /auth/login"
+      ],
+      "durationMs": 912,
+      "screenshots": []
+    },
+    "AUTH-NEG-02": {
+      "id": "AUTH-NEG-02",
+      "title": "SQL injection in the login form is rejected",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "\"' OR 1=1 --\" -> HTTP 200 /auth/login",
+        "\"admin@staff.com' --\" -> HTTP 200 /auth/login"
+      ],
+      "durationMs": 1900,
+      "screenshots": []
+    },
+    "AUTH-NEG-03": {
+      "id": "AUTH-NEG-03",
+      "title": "Repeated failed logins are throttled or the account is locked",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "Bị khóa/chặn: lần 5, khớp \"locked\": …your island stay. Log In All fields are required. Account temporarily locked. Try again in 15 minute(s). Email address * Password * Show Forgot your password? L…",
+        "alex@guest.com: mật khẩu đúng sau đó KHÔNG đăng nhập được"
+      ],
+      "durationMs": 924,
+      "screenshots": []
+    },
+    "AUTH-NEG-04": {
+      "id": "AUTH-NEG-04",
+      "title": "Registration form validation (POST /auth/register)",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "mật khẩu yếu: bị từ chối",
+        "mật khẩu nhập lại không khớp: bị từ chối",
+        "email đã tồn tại: bị từ chối",
+        "chưa đồng ý Điều khoản và Chính sách riêng tư: bị từ chối",
+        "email sai định dạng: bị từ chối"
+      ],
+      "durationMs": 69,
+      "screenshots": []
+    },
+    "AUTH-SEC-01": {
+      "id": "AUTH-SEC-01",
+      "title": "Anonymous users cannot reach protected pages",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "25 URL được bảo vệ đã thử khi chưa đăng nhập"
+      ],
+      "durationMs": 205,
+      "screenshots": []
+    },
+    "AUTH-SEC-02": {
+      "id": "AUTH-SEC-02",
+      "title": "Role isolation: Guest, Housekeeper, Chef and Therapist cannot open other roles' pages",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "guest: 5 URL của vai trò khác đã thử",
+        "housekeeper: 5 URL của vai trò khác đã thử",
+        "therapist: 5 URL của vai trò khác đã thử",
+        "chef: 3 URL của vai trò khác đã thử"
+      ],
+      "durationMs": 140,
+      "screenshots": []
+    },
+    "AUTH-SEC-03": {
+      "id": "AUTH-SEC-03",
+      "title": "Page scope of Receptionist and Admin matches the team-confirmed permission rules",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "reception: /housekeeping/dashboard=403 (chặn), /housekeeping/minibar=403 (chặn), /housekeeping/laundry=403 (chặn), /spa/therapist/schedule=403 (chặn), /fnb/chef/dashboard=403 (chặn), /admin/dashboard=403 (chặn), /spa/schedule=403 (chặn)",
+        "admin: /spa/schedule=403 (chặn), /my-bookings=403 (chặn), /guest/folio=403 (chặn), /housekeeping/dashboard=200 (mở), /spa/therapist/schedule=200 (mở), /fnb/chef/dashboard=200 (mở), /spa-services=200 (mở)"
+      ],
+      "durationMs": 223,
+      "screenshots": []
+    },
+    "AUTH-SEC-04": {
+      "id": "AUTH-SEC-04",
+      "title": "Session cookie is HttpOnly",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "Cookie: lang, gh_lang, JSESSIONID(HttpOnly), lang, gh_lang"
+      ],
+      "durationMs": 281,
+      "screenshots": []
+    },
+    "AUTH-SEC-05": {
+      "id": "AUTH-SEC-05",
+      "title": "Security headers are sent",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "/auth/login -> HTTP 200; XFO=SAMEORIGIN; CSP=object-src 'none'; base-uri 'self'; frame-ancestors 'self'; PP=có; XCTO=nosniff; RP=strict-origin-when-cross-origin",
+        "/ -> HTTP 200; XFO=SAMEORIGIN; CSP=object-src 'none'; base-uri 'self'; frame-ancestors 'self'; PP=có; XCTO=nosniff; RP=strict-origin-when-cross-origin",
+        "/nonexistent-page-xyz -> HTTP 404; XFO=SAMEORIGIN; CSP=object-src 'none'; base-uri 'self'; frame-ancestors 'self'; PP=có; XCTO=nosniff; RP=strict-origin-when-cross-origin",
+        "/health/profile -> Cache-Control: no-store"
+      ],
+      "durationMs": 248,
+      "screenshots": []
+    },
+    "AUTH-SEC-06": {
+      "id": "AUTH-SEC-06",
+      "title": "Logout started from another site is ignored",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "GET /auth/logout (Sec-Fetch-Site: cross-site) -> HTTP 302; phiên còn",
+        "GET /auth/logout (Referer: https://evil.example) -> HTTP 302; phiên còn",
+        "GET /auth/logout (Sec-Fetch-Site: same-origin) -> HTTP 302; phiên đã kết thúc"
+      ],
+      "durationMs": 1286,
+      "screenshots": []
+    },
+    "AUTH-SEC-07": {
+      "id": "AUTH-SEC-07",
+      "title": "State-changing POST forms are protected by a CSRF token",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "55 form POST đã kiểm tra trường _csrf",
+        "POST không token /reception/arrivals/walk-in (reception) -> HTTP 302",
+        "POST không token /reception/arrivals/no-show (reception) -> HTTP 302",
+        "POST không token /reception/villas/bulk-available (reception) -> HTTP 302",
+        "POST không token /my-bookings/cancel (guest) -> HTTP 302",
+        "POST không token /account/settings (guest) -> HTTP 302",
+        "POST không token /health/profile/delete-item (guest) -> HTTP 302",
+        "POST không token /account/privacy (guest) -> HTTP 403",
+        "POST không token /checkout/invoice (reception) -> HTTP 403",
+        "POST không token /checkout/payment (reception) -> HTTP 403",
+        "/reception/night-audit: chỉ kiểm tra form có _csrf (không gửi POST; đặt GH_ALLOW_NIGHT_AUDIT=1 để gửi)"
+      ],
+      "durationMs": 644,
+      "screenshots": []
+    },
+    "AUTH-SEC-08": {
+      "id": "AUTH-SEC-08",
+      "title": "Reflected XSS payloads in query parameters are not echoed raw",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "/booking/new?checkIn=%3Cscript%3Ealert(1... -> HTTP 200",
+        "/packages?x=%3Cimg%20src%3Dx%20onerror%3... -> HTTP 200",
+        "/villas/detail?id=%22%3E%3Cscript%3Ealer... -> HTTP 400"
+      ],
+      "durationMs": 46,
+      "screenshots": []
+    },
+    "PROF-FLOW-01": {
+      "id": "PROF-FLOW-01",
+      "title": "Guest portal pages open for a signed-in guest",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "guest: 86 URL đã mở"
+      ],
+      "durationMs": 1585,
+      "screenshots": []
+    },
+    "PROF-FLOW-02": {
+      "id": "PROF-FLOW-02",
+      "title": "Health profile page opens and shows the guest's recorded entries",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "/health/profile 200, 1606 ký tự văn bản"
+      ],
+      "durationMs": 117,
+      "screenshots": []
+    },
+    "PROF-FLOW-03": {
+      "id": "PROF-FLOW-03",
+      "title": "Health profile: explicit consent, note encryption, per-entry and full deletion",
+      "status": "Pending",
+      "notes": [
+        "Chưa chạy: thêm/sửa/xóa, rút đồng ý và mã hóa ghi chú làm thay đổi dữ liệu sức khỏe của khách (chế độ chỉ-đọc)."
+      ],
+      "evidence": [
+        "/health/profile/edit -> HTTP 200; có _csrf; có ô đồng ý",
+        "GET /health/profile/delete-item -> HTTP 302 (GET không được xóa)"
+      ],
+      "durationMs": 78,
+      "screenshots": []
+    },
+    "ADM-FLOW-01": {
+      "id": "ADM-FLOW-01",
+      "title": "Admin console pages open",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "admin: 90 URL đã mở"
+      ],
+      "durationMs": 6200,
+      "screenshots": []
+    },
+    "ADM-FLOW-02": {
+      "id": "ADM-FLOW-02",
+      "title": "Audit trail view shows real audit_log data",
+      "status": "Failed",
+      "notes": [
+        "Audit trail hiển thị sự kiện mẫu viết cứng (hk.elena, chef.temp, reception.jane), không đọc từ audit_log"
+      ],
+      "evidence": [
+        "/admin/dashboard?view=audit -> HTTP 200",
+        "Có 3 sự kiện mẫu viết cứng trong trang: hk.elena, chef.temp, reception.jane"
+      ],
+      "durationMs": 27,
+      "screenshots": []
+    },
+    "BKG-FLOW-01": {
+      "id": "BKG-FLOW-01",
+      "title": "Search villas for a date range",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "HTTP 200; 60 mức giá hiển thị"
+      ],
+      "durationMs": 1168,
+      "screenshots": []
+    },
+    "BKG-FLOW-02": {
+      "id": "BKG-FLOW-02",
+      "title": "Create a booking hold with correct amounts",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "/booking/summary -> HTTP 200; form POST /booking/pay có",
+        "POST /booking/pay -> HTTP 302, chuyển tới /booking/payment?ids=38",
+        "booking #38: tổng 25482574, đặt cọc 12741287, giữ chỗ còn 1800s"
+      ],
+      "durationMs": 126,
+      "screenshots": []
+    },
+    "BKG-FLOW-03": {
+      "id": "BKG-FLOW-03",
+      "title": "Reception pages open",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "reception: 90 URL đã mở"
+      ],
+      "durationMs": 4151,
+      "screenshots": []
+    },
+    "BKG-FLOW-04": {
+      "id": "BKG-FLOW-04",
+      "title": "Credit-card payment through VNPay sandbox",
+      "status": "Pending",
+      "notes": [
+        "Không chạy: server chuyển hướng sang cổng bên thứ ba (khác origin) và test không nhập thông tin thẻ."
+      ],
+      "evidence": [],
+      "durationMs": 1,
+      "screenshots": []
+    },
+    "BKG-FLOW-05": {
+      "id": "BKG-FLOW-05",
+      "title": "Reception check-in: residence declaration, villa assignment, folio opened",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "lily có 2 lưu trú Checked-In (mã 7, 35); các test dùng lưu trú 35 (mới nhất; tài khoản nhiều lưu trú nên mọi trang theo phòng gửi kèm ?stay=)",
+        "/guest/folio -> HTTP 200",
+        "/reception/arrivals -> HTTP 200; thấy lily@guest.com: có",
+        "Các bước nhập liệu trên màn hình lễ tân (thanh toán tiền mặt, khai báo cư trú đủ khách, chọn villa, Check in) do người kiểm thử thực hiện tay; ảnh chụp lưu kèm báo cáo."
+      ],
+      "durationMs": 102,
+      "screenshots": []
+    },
+    "BKG-NEG-01": {
+      "id": "BKG-NEG-01",
+      "title": "Check-in date in the past is rejected",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "HTTP 409: Booking unavailable - The Grand Haven The Grand Haven Private island retreat Need help? +1 (888) 472"
+      ],
+      "durationMs": 34,
+      "screenshots": []
+    },
+    "BKG-NEG-02": {
+      "id": "BKG-NEG-02",
+      "title": "Capacity and malformed parameters are rejected",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "room=1:2:3:0 -> HTTP 409 (mong đợi 409)",
+        "room=1:2:5:0 -> HTTP 409 (mong đợi 409)",
+        "room=1:2:6:0 -> HTTP 409 (mong đợi 409)",
+        "room=1:2:0:3 -> HTTP 400 (mong đợi 400)",
+        "room=999:2:2:0 -> HTTP 404 (mong đợi 404)",
+        "room=1:999:2:0 -> HTTP 404 (mong đợi 404)",
+        "room=x -> HTTP 400 (mong đợi 400)"
+      ],
+      "durationMs": 30,
+      "screenshots": []
+    },
+    "BKG-NEG-03": {
+      "id": "BKG-NEG-03",
+      "title": "Guest-detail form validation",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "(a) chưa chấp nhận điều khoản -> HTTP 200: accept the booking terms",
+        "(b) email sai -> HTTP 200: valid e-mail",
+        "(c) bỏ trống tên -> HTTP 200: first name and surname",
+        "(d) 9 người lớn -> HTTP 400"
+      ],
+      "durationMs": 69,
+      "screenshots": []
+    },
+    "BKG-NEG-04": {
+      "id": "BKG-NEG-04",
+      "title": "Payment method must be chosen",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "booking #38: POST không chọn phương thức -> HTTP 400: payment method",
+        "Sau đó trang thanh toán -> HTTP 200 (200 = booking chưa bị đánh dấu đã thanh toán)"
+      ],
+      "durationMs": 50,
+      "screenshots": []
+    },
+    "BKG-NEG-05": {
+      "id": "BKG-NEG-05",
+      "title": "VietQR without configuration never fakes a payment",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "booking #38: POST BANK_TRANSFER -> HTTP 400: Payment - The Grand Haven The Grand Haven Private island retreat Need help? +1 (888) 472-6836 VIE &#10003; 1 Your stay 2",
+        "Sau đó trang thanh toán -> HTTP 200 (200 = booking chưa bị đánh dấu đã thanh toán)"
+      ],
+      "durationMs": 43,
+      "screenshots": []
+    },
+    "BKG-DATA-01": {
+      "id": "BKG-DATA-01",
+      "title": "Villa prices in the catalogue are plausible",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "Giá \"From\" của 6 villa: 9481888, 14519141, 16000686, 19852703, 24297338, 35557080",
+        "Tỷ lệ giá cao nhất / thấp nhất = 3.75"
+      ],
+      "durationMs": 39,
+      "screenshots": []
+    },
+    "SPA-FLOW-01": {
+      "id": "SPA-FLOW-01",
+      "title": "Spa catalogue: all 11 treatments open",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "guest: 11 trang chi tiết, 11 tiêu đề khác nhau",
+        "therapist: 11 trang chi tiết, 11 tiêu đề khác nhau"
+      ],
+      "durationMs": 1528,
+      "screenshots": []
+    },
+    "SPA-FLOW-02": {
+      "id": "SPA-FLOW-02",
+      "title": "Guest without a checked-in stay cannot book spa",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "/spa/schedule: 0 form POST; có thông báo về lưu trú",
+        "/spa-services: 0 form POST; có thông báo về lưu trú"
+      ],
+      "durationMs": 24,
+      "screenshots": []
+    },
+    "SPA-FLOW-03": {
+      "id": "SPA-FLOW-03",
+      "title": "Therapist schedule for a date range",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "5 ngày liên tiếp quanh hôm nay đã mở"
+      ],
+      "durationMs": 47,
+      "screenshots": []
+    },
+    "SPA-FLOW-04": {
+      "id": "SPA-FLOW-04",
+      "title": "Therapist layout regression (gh-spa-staff.css) is fixed",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "CSS liên kết: gh-spa-staff.css?v=20261109-1",
+        "1366px: thanh bên và nội dung không chồng lấn",
+        "765px: thanh bên và nội dung không chồng lấn"
+      ],
+      "durationMs": 469,
+      "screenshots": []
+    },
+    "SPA-FLOW-05": {
+      "id": "SPA-FLOW-05",
+      "title": "Business rules: >24h cancel/reschedule, Q30 completion after 50% duration, credit refund, Admin correction",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "Đặt buổi trả phí: dv1: không có khung giờ; dv2: member=-59 bookedBy=-59 -> HTTP 302 /TheGrandHaven/itinerary?stay=35",
+        "Buổi mới 2026-11-14T09:00 (dịch vụ 2); mã buổi mới: 54",
+        "Folio sau khi đặt: có dòng spa",
+        "Lễ tân đóng buổi 54 trước giờ kết thúc -> HTTP 302 -> /TheGrandHaven/spa/reception/stay?roomBookingId=35",
+        "Khách hủy buổi 54 (còn hơn 24 giờ) -> HTTP 403: Couldn't complete that · The Grand Haven Skip to content The Grand Haven Private island retreat Home Villas Dining Spa Experiences Hello, Lily Guest My Account Log out VIE Overview Profile My Bookings",
+        "Khách chưa hủy được buổi 54 (nhiều khả năng đã hết lượt tự hủy trong ngày, Q31/M3-025: mỗi phòng tối đa max(2, số người) lần mỗi ngày). Dọn bằng lễ tân.",
+        "lễ tân hủy buổi 54 -> HTTP 302 -> /TheGrandHaven/spa/reception/stay?roomBookingId=35&cancelled=54",
+        "Folio sau khi lễ tân hủy: đã đổi (có dòng hoàn phí)",
+        "Chưa kiểm bằng test này (đã có unit test TDD-003): hủy/đổi trong vòng 24 giờ bị từ chối, đóng buổi sau 50% thời lượng (Q30), Admin chỉnh kết quả buổi đã đóng."
+      ],
+      "durationMs": 553,
+      "screenshots": []
+    },
+    "SPA-SEC-01": {
+      "id": "SPA-SEC-01",
+      "title": "Spa POST endpoints reject requests without a CSRF token",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "POST không token /spa/schedule -> HTTP 403",
+        "POST không token /spa/cancel -> HTTP 403",
+        "POST không token /spa/correct -> HTTP 403",
+        "POST không token /spa/session/status -> HTTP 403"
+      ],
+      "durationMs": 24,
+      "screenshots": []
+    },
+    "FNB-FLOW-01": {
+      "id": "FNB-FLOW-01",
+      "title": "Chef dashboard opens for a range of dates",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "Tiêu đề: Meal Operations Dashboard · The Grand Haven",
+        "chef: 23 URL đã mở"
+      ],
+      "durationMs": 1529,
+      "screenshots": []
+    },
+    "FNB-SEC-01": {
+      "id": "FNB-SEC-01",
+      "title": "Guest meal page opens; other staff roles are blocked",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "guest /fnb/meals -> HTTP 200 (mong đợi 200)",
+        "housekeeper /fnb/meals -> HTTP 403 (mong đợi 403)",
+        "therapist /fnb/meals -> HTTP 403 (mong đợi 403)"
+      ],
+      "durationMs": 1231,
+      "screenshots": []
+    },
+    "FNB-FLOW-02": {
+      "id": "FNB-FLOW-02",
+      "title": "Order meals, kitchen cut-off, cancel/refund, extra F&B",
+      "status": "Pending",
+      "notes": [
+        "Không có ngày nào (từ +3 đến +8) còn bữa chọn được trong lưu trú 35: gói của lưu trú không kèm bữa, hoặc các ngày còn lại đã hết hạn đặt / nằm ngoài kỳ lưu trú. Chi tiết từng ngày ở evidence."
+      ],
+      "evidence": [
+        "Lưu trú 35; đã thử 2026-11-14: có form | 2026-11-15: có form | 2026-11-16: có form | 2026-11-17: có form | 2026-11-18: có form | 2026-11-19: có form",
+        "Trang chọn bữa 2026-11-19: _csrf có; món chọn được (không thấy)"
+      ],
+      "durationMs": 108,
+      "screenshots": []
+    },
+    "CHK-FLOW-01": {
+      "id": "CHK-FLOW-01",
+      "title": "Admin revenue dashboard and occupancy report open",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "/admin/revenue-dashboard -> HTTP 200",
+        "/admin/revenue-dashboard?from=2026-10-12&to=2026-11-11 -> HTTP 200",
+        "/admin/report?year=2026&month=11 -> HTTP 200"
+      ],
+      "durationMs": 1350,
+      "screenshots": []
+    },
+    "CHK-FLOW-02": {
+      "id": "CHK-FLOW-02",
+      "title": "Guest folio page",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "HTTP 200: Folio — The Grand Haven The Grand Haven PRIVATE ISLAND RETREAT Home Villas Dining Spa Experiences He"
+      ],
+      "durationMs": 15,
+      "screenshots": []
+    },
+    "CHK-FLOW-03": {
+      "id": "CHK-FLOW-03",
+      "title": "Reception checkout invoice page; finalize requires CSRF",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "POST không token /checkout/invoice -> HTTP 403"
+      ],
+      "durationMs": 8,
+      "screenshots": []
+    },
+    "CHK-FLOW-04": {
+      "id": "CHK-FLOW-04",
+      "title": "Finalize folio, settle (VNPay/VietQR), check out, villa becomes Dirty, guest review",
+      "status": "Pending",
+      "notes": [
+        "Chốt hóa đơn, thanh toán (VNPay/VietQR), trả phòng, villa chuyển Dirty và đánh giá của khách phải làm tay vì đi qua cổng thanh toán và kết thúc lưu trú. Xem phần hóa đơn chỉ-đọc ở evidence."
+      ],
+      "evidence": [
+        "Hóa đơn lưu trú 35 -> HTTP 200; có nút chốt hóa đơn: không thấy; nhắc tới spa: true, bữa/F&B: true, minibar: true, giặt là: true"
+      ],
+      "durationMs": 16,
+      "screenshots": []
+    },
+    "HK-FLOW-01": {
+      "id": "HK-FLOW-01",
+      "title": "Housekeeper pages open",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "housekeeper: 60 URL đã mở",
+        "/my-bookings -> HTTP 403 (trang của khách, mong đợi 403)",
+        "/fnb/meals -> HTTP 403 (trang của khách, mong đợi 403)",
+        "/guest/folio -> HTTP 403 (trang của khách, mong đợi 403)"
+      ],
+      "durationMs": 5831,
+      "screenshots": []
+    },
+    "HK-FLOW-02": {
+      "id": "HK-FLOW-02",
+      "title": "Minibar and laundry records post to the guest folio",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "Lưu trú 35 của lily nằm ở villaId 6 (các villaId đang ở: 1, 2, 4, 5, 6, 8, 3, 22, 23, 26, 42, 43, 56, 57, 66, 76)",
+        "Ghi minibar MB-COCONUT-WATER x1 -> HTTP 302 -> /TheGrandHaven/housekeeping/minibar/confirmation?submissionId=727aefd6-ccb0-4b58-b1af-3fb677ed37a0",
+        "Folio sau minibar: đã đổi",
+        "Ghi đồ giặt (Wash & Fold, 2 áo) -> HTTP 302 -> /TheGrandHaven/housekeeping/laundry/confirmation?id=11",
+        "Folio sau giặt là: đã đổi"
+      ],
+      "durationMs": 285,
+      "screenshots": []
+    },
+    "QA-ENV-01": {
+      "id": "QA-ENV-01",
+      "title": "Application is reachable on the deployed context path",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "HTTP 200; 6 mức giá trên trang chủ"
+      ],
+      "durationMs": 42,
+      "screenshots": []
+    },
+    "QA-DOC-01": {
+      "id": "QA-DOC-01",
+      "title": "README lists the correct initial URL",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "URL ban đầu trong README: http://localhost:8080/TheGrandHaven/"
+      ],
+      "durationMs": 13,
+      "screenshots": []
+    },
+    "QA-DOC-02": {
+      "id": "QA-DOC-02",
+      "title": "README states Module 4 status correctly",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "README không còn ghi \"Module 4 chưa có controller/page\"; ứng dụng đã có chef dashboard"
+      ],
+      "durationMs": 25,
+      "screenshots": []
+    },
+    "QA-PERF-01": {
+      "id": "QA-PERF-01",
+      "title": "Page response time",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "24 lượt tải: trung vị 10 ms, lớn nhất 35 ms"
+      ],
+      "durationMs": 259,
+      "screenshots": []
+    },
+    "QA-ERR-01": {
+      "id": "QA-ERR-01",
+      "title": "Invalid ids show a controlled error page",
+      "status": "Passed",
+      "notes": [],
+      "evidence": [
+        "id=\"\" -> HTTP 400",
+        "id=\"abc\" -> HTTP 400",
+        "id=\"-1\" -> HTTP 400",
+        "id=\"1'\" -> HTTP 400",
+        "id=\"999999\" -> HTTP 404"
+      ],
+      "durationMs": 20,
+      "screenshots": []
+    }
+  }
+}

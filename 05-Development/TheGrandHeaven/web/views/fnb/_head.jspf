@@ -1,0 +1,33 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %><%-- Nạp JSTL core --%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %><%-- Nạp JSTL fmt --%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %><%-- Nạp JSTL functions --%>
+<%@ taglib prefix="gh" uri="/WEB-INF/fnb.tld" %><%-- Nạp hàm riêng Module 4 (gh:) --%>
+<%-- Module 4 · phần <head> dùng chung: font giống dashboard của nhóm (Raleway, Dancing Script, Inter) + Lora cho màn
+     bếp.
+     Ngôn ngữ: FnbGuard đặt request attribute fnbLang = en | vi → L; câu tĩnh lấy từ
+         com/grandhaven/i18n/fnb_*.properties.
+     ?v= để trình duyệt tải lại fnb.css/fnb.js mỗi khi đổi giao diện. --%>
+<c:set var="L" value="${fnbLang == 'vi' ? 'vi' : 'en'}"/><%-- Biến L = vi hoặc en (từ fnbLang do FnbGuard đặt), mọi trang dùng --%>
+<%-- Always keep links and JavaScript assets inside the deployed application.
+     This is essential when the kitchen workspace is embedded in Admin. --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/><%-- Biến ctx = context path của web app, dùng ghép đường dẫn --%>
+<fmt:setLocale value="${L}"/><%-- Đặt ngôn ngữ cho fmt --%>
+<fmt:setBundle basename="com.grandhaven.i18n.fnb"/><%-- Chọn bộ chữ com/grandhaven/i18n/fnb (fnb_en / fnb_vi.properties) --%>
+<c:set var="fnbAssetVersion" value="20261113a"/><%-- Số phiên bản giao diện, gắn ?v= để trình duyệt tải lại CSS/JS mới --%>
+<meta charset="UTF-8"><%-- Mã hoá UTF-8 --%>
+<meta name="viewport" content="width=device-width, initial-scale=1"><%-- Hiển thị đúng trên điện thoại --%>
+<link rel="preconnect" href="https://fonts.googleapis.com"><%-- Kết nối sớm tới Google Fonts --%>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><%-- … --%>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Lora:wght@400;500;700&family=Raleway:wght@400;500;600;700&family=Rethink+Sans:wght@400;500;700&display=swap&subset=vietnamese" rel="stylesheet"><%-- Nạp font chữ --%>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/fnb.css?v=${fnbAssetVersion}"><%-- Nạp CSS chính của Module 4 (fnb.css) --%>
+<%-- Shared guest transitions; embedded and staff workspaces opt out. --%>
+<%@ include file="/views/fragments/site-motion.jspf" %><%-- Chèn hiệu ứng chuyển trang chung (#12) --%>
+<%-- Trang khách luôn ở chế độ sáng (đã bỏ Dark mode / Hoàng hôn). CSS chỉ áp dụng cho body.fnb-guest; màn bếp không đổi. --%>
+<script>document.documentElement.className += ' js';<%-- JS chạy ngay: thêm class js vào <html> (CSS biết có JS) --%>
+(function () { document.documentElement.setAttribute('data-fnb-theme', 'light');<%-- Đặt chế độ hiển thị sáng ngay từ đầu (không nháy màu) --%>
+  if (document.documentElement.classList.contains('fnb-guest-root')) { document.documentElement.style.colorScheme = 'light'; } })();</script><%-- Trang khách thì thanh cuộn, ô nhập theo màu sáng --%>
+
+<script defer src="${pageContext.request.contextPath}/assets/js/staff-workspace.js?v=20261104-spa-detail-11"></script><%-- Nạp staff-workspace.js của khung nhân viên --%>
+
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/dining-typography.css?v=20261103-scale-3"><%-- Nạp CSS chữ dùng chung --%>

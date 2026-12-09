@@ -1,0 +1,200 @@
+/* Reception dashboard — visual values from 29 - Reception Dashboard.png. */
+html,
+body {
+  margin: 0;
+  min-width: 0;
+  background: #f5f3ec;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.node-5717 {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh !important;
+  padding: 0 !important;
+  background: #f5f3ec !important;
+}
+
+.staff-navigation-5718 {
+  width: 227px !important;
+  min-width: 227px !important;
+  max-width: 227px !important;
+  min-height: 100vh !important;
+  padding: 28px 19px 0 !important;
+  gap: 0 !important;
+  background: #343b2f !important;
+}
+
+.wordmark-5719 {
+  width: 100%;
+  gap: 5px !important;
+}
+
+.text-5720,
+.text-5720 span {
+  margin: 0 !important;
+  white-space: nowrap !important;
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: 25px !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0 !important;
+  color: #f8f6ef !important;
+}
+
+.text-5721,
+.text-5721 span {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 8px !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 1.8px !important;
+  color: rgba(248, 246, 239, .72) !important;
+}
+
+.workspace-5722 {
+  margin-top: 21px !important;
+  gap: 8px !important;
+}
+
+.text-5723,
+.text-5723 span {
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 1.4px !important;
+}
+
+.status-badge-5724 {
+  min-height: 22px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #e6f0e9 !important;
+}
+
+.text-5725,
+.text-5725 span {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  color: #35644e !important;
+}
+
+.navigation-links-5726 {
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  margin-top: 9px !important;
+  gap: 4px !important;
+}
+
+.navigation-links-5726 > div {
+  width: 100% !important;
+  min-height: 35px !important;
+  padding: 0 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  border-radius: 6px !important;
+}
+
+.navigation-links-5726 > a {
+  width: 100% !important;
+  min-height: 35px !important;
+  padding: 0 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+}
+
+.navigation-links-5726 p,
+.navigation-links-5726 span {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  color: #f8f6ef !important;
+  text-align: left !important;
+}
+
+.navigation-links-5726 p {
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.navigation-item-5727 {
+  background: rgba(255, 255, 255, .18) !important;
+}
+
+.navigation-item-5727 span {
+  font-weight: 600 !important;
+}
+
+.reception-villa-actions {
+  display: flex;
+  align-self: flex-start;
+  gap: 10px;
+}
+
+.reception-villa-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid #ddd8cc;
+  border-radius: 6px;
+  background: #fff;
+  color: #27291f;
+  font: 600 12px/1 'Inter', sans-serif;
+  text-decoration: none;
+}
+
+.reception-villa-actions a:first-child {
+  border-color: #3b4034;
+  background: #3b4034;
+  color: #fff;
+}
+
+.reception-villa-actions a:hover {
+  filter: brightness(.96);
+}
+
+.shift-context-5737 {
+  width: 100% !important;
+  margin-top: 28px !important;
+  padding: 14px 15px !important;
+  gap: 5px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, .16) !important;
+}
+
+.staff-profile-5741 {
+  margin-top: 23px !important;
+  padding: 0 !important;
+  gap: 5px !important;
+}
+
+.shift-context-5737 span,
+.staff-profile-5741 span {
+  font-family: 'Inter', sans-serif !important;
+}
+
+.page-5744 {
+  width: calc(100% - 227px) !important;
+  min-width: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .page-5744 {
+    width: calc(100% - 227px) !important;
+  }
+}

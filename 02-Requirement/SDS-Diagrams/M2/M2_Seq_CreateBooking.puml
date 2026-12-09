@@ -1,0 +1,76 @@
+@startuml M2_Seq_CreateBooking
+' Figure 2.2: Sequence diagram - Create Booking (UC12, UC13)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 220
+hide footbox
+autonumber "0 :"
+
+actor Guest
+participant "BookingSummaryView\n(booking-summary.jsp)" as View
+participant CreateBookingServlet as Ctrl
+participant BookingServiceImpl as Svc
+participant BookingPriceCalculator as Calc
+participant GuestProfileDao as GpDao
+participant VillaDao as VDao
+participant BookingDao as BDao
+participant RoomBookingDao as RbDao
+
+Guest -> View : Tick "Accept terms", click Confirm booking
+View -> Ctrl : POST /booking/pay
+activate Ctrl
+Ctrl -> Ctrl : requireGuest(), readBookingRequest()
+Ctrl -> Svc : createBookings(accountId, CreateBookingRequest)
+activate Svc
+Svc -> Svc : StayDatePolicy.validateStay(), check 1..5 rooms, validateContact()
+Svc -> BDao : cancelExpiredPending(30)
+activate BDao
+BDao --> Svc : expired Pending bookings cancelled
+deactivate BDao
+
+loop each BookingRoomRequest
+  Svc -> Svc : validateAndPrice(room) - capacity, package rules
+  Svc -> Calc : quote(netRate, perStay, nights, pricingPolicy)
+  activate Calc
+  Calc --> Svc : PriceQuote (base, 10% tax, 5% service charge, total)
+  deactivate Calc
+end
+
+Svc -> Svc : DbContext.getConnection(), setAutoCommit(false)
+Svc -> GpDao : findIdByAccountId(conn, accountId)
+activate GpDao
+GpDao --> Svc : guestProfileId (insert() if missing)
+deactivate GpDao
+
+loop each room
+  Svc -> VDao : lockCategory(conn, villaCategoryId)
+  activate VDao
+  note right : SELECT ... WITH (UPDLOCK, HOLDLOCK, ROWLOCK)
+  Svc -> VDao : countFreeSlots(conn, category, checkIn, checkOut)
+  VDao --> Svc : free slots
+  deactivate VDao
+  alt free slots < 1
+    Svc --> Ctrl : BusinessException M2-005 (rollback)
+    Ctrl --> Guest : redirect /booking/rooms?notice=unavailable
+  else slot available
+    Svc -> BDao : insert(conn, booking[status = Pending])
+    activate BDao
+    BDao --> Svc : bookingId
+    deactivate BDao
+    Svc -> RbDao : insert(conn, bookingId, villaCategoryId)
+    activate RbDao
+    RbDao --> Svc : roomBookingId
+    deactivate RbDao
+  end
+end
+
+Svc -> Svc : conn.commit()
+Svc --> Ctrl : List<BookingConfirmationResponse>
+deactivate Svc
+Ctrl --> Guest : redirect /booking/payment?ids=... (PRG)
+deactivate Ctrl
+@enduml

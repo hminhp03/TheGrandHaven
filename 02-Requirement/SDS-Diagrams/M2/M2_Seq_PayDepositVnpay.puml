@@ -1,0 +1,85 @@
+@startuml M2_Seq_PayDepositVnpay
+' Figure 2.3: Sequence diagram - Pay Deposit via VNPay (UC14)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 220
+hide footbox
+autonumber "0 :"
+
+actor Guest
+participant "PaymentView\n(booking-payment.jsp)" as View
+participant BookingPaymentServlet as PayCtrl
+participant BookingVnpayReturnServlet as RetCtrl
+participant PaymentServiceImpl as Svc
+participant VnpayGateway as Gw
+participant BookingDao as BDao
+participant BookingPaymentDao as BpDao
+participant "VNPay" as VNPay
+
+== Start payment ==
+Guest -> View : Choose Deposit 50% (or Full) and\n"Credit card · VNPay", click Pay
+View -> PayCtrl : POST /booking/payment
+activate PayCtrl
+PayCtrl -> Svc : startVnpayPayment(accountId, PaymentRequest, clientIp)
+activate Svc
+Svc -> BDao : cancelExpiredPending(30)
+Svc -> Svc : loadPaymentPage() - unpaid Pending bookings of the guest
+Svc -> Svc : amount = option.amountOf(total)\nref = "<accountId>-D-<bookingIds>"
+Svc -> Gw : createPaymentUrl(ref, amount, clientIp, ...)
+activate Gw
+Gw --> Svc : payment URL signed with HMAC-SHA512
+deactivate Gw
+loop each booking (one transaction)
+  Svc -> BpDao : insert(conn, payment[VNPay, Pending, transaction_ref = ref])
+end
+Svc --> PayCtrl : paymentUrl
+deactivate Svc
+PayCtrl --> Guest : redirect to VNPay
+deactivate PayCtrl
+
+Guest -> VNPay : Pay on VNPay page
+VNPay --> Guest : redirect /booking/vnpay/return?vnp_*
+
+== Handle VNPay return ==
+Guest -> RetCtrl : GET /booking/vnpay/return?vnp_*
+activate RetCtrl
+RetCtrl -> Svc : handleVnpayCallback(vnp_* parameters)
+activate Svc
+Svc -> Gw : verify(parameters)
+activate Gw
+Gw --> Svc : signature valid
+deactivate Gw
+Svc -> Svc : parse vnp_TxnRef -> accountId, option, bookingIds
+Svc -> BpDao : findByTransactionReferenceForUpdate(conn, ref)
+activate BpDao
+note right : WITH (UPDLOCK, HOLDLOCK)
+BpDao --> Svc : Pending payments
+deactivate BpDao
+Svc -> Svc : check references and amount (vnp_Amount / 100)
+
+alt already Completed
+  Svc --> RetCtrl : result success (idempotent)
+else vnp_ResponseCode = 00 and vnp_TransactionStatus = 00
+  loop each booking
+    Svc -> BDao : compareAndSetStatus(conn, id, Pending, Confirmed)
+    activate BDao
+    BDao --> Svc : 1 row changed
+    deactivate BDao
+  end
+  Svc -> BpDao : updatePendingByTransactionReference(conn, ref, Completed)
+  Svc -> Svc : conn.commit()
+  Svc --> RetCtrl : BookingVnpayResult(success)
+else declined / cancelled
+  Svc -> BpDao : updatePendingByTransactionReference(conn, ref, Failed, reason)
+  Svc -> Svc : conn.commit()
+  Svc --> RetCtrl : BookingVnpayResult(failed, "You can try again")
+end
+deactivate Svc
+RetCtrl -> RetCtrl : BookingVnpayReturnRouter.route(session, result)
+RetCtrl --> Guest : redirect to booking confirmation (or payment page to retry)
+deactivate RetCtrl
+@enduml

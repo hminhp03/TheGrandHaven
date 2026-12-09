@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap');
+
+/* Shared Figma sidebar for every Reception workspace page. */
+.va-sidebar, .vs-sidebar, .root > .sidebar {
+  width: 227px !important;
+  min-width: 227px !important;
+  max-width: 227px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  background: #343b2f !important;
+  color: #f8f6ef !important;
+}
+
+.va-sidebar-brand, .vs-sidebar-brand, .sidebar-brand {
+  padding: 28px 19px 0 !important;
+  border: 0 !important;
+}
+
+.va-brand-name, .vs-brand-name, .brand-name {
+  margin: 0 !important;
+  white-space: nowrap !important;
+  color: #f8f6ef !important;
+  font: italic 500 25px/1.1 'Lora', Georgia, serif !important;
+}
+
+.va-brand-sub, .vs-brand-sub, .brand-sub {
+  margin-top: 6px !important;
+  color: rgba(248,246,239,.72) !important;
+  font: 500 8px/1.2 'Inter', sans-serif !important;
+  letter-spacing: 1.8px !important;
+}
+
+.va-sidebar-ws, .vs-sidebar-ws, .workspace-block {
+  padding: 21px 19px 12px !important;
+  border: 0 !important;
+}
+
+.va-ws-label, .vs-ws-label, .ws-name {
+  margin-bottom: 8px !important;
+  color: #f8f6ef !important;
+  font: 500 10px/1.2 'Inter', sans-serif !important;
+  letter-spacing: 1.4px !important;
+  text-transform: uppercase !important;
+}
+
+.va-shift-badge, .vs-shift-badge, .shift-badge {
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #e6f0e9 !important;
+  color: #35644e !important;
+  font: 600 10px/1 'Inter', sans-serif !important;
+}
+.shift-badge span { color: #35644e !important; font: inherit !important; }
+
+.va-nav, .vs-nav, .nav-links {
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  padding: 9px 19px 0 !important;
+  gap: 4px !important;
+}
+
+.va-nav-item, .vs-nav-item, .nav-item {
+  min-height: 35px !important;
+  margin: 0 0 4px !important;
+  padding: 0 12px !important;
+  border-radius: 6px !important;
+  color: #f8f6ef !important;
+  font: 400 12px/1.2 'Inter', sans-serif !important;
+  text-align: left !important;
+}
+.nav-item { display: flex !important; align-items: center !important; }
+.nav-item span { color: #f8f6ef !important; font: inherit !important; }
+.va-nav-item.active, .vs-nav-item.active, .nav-item.active {
+  background: rgba(255,255,255,.18) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.va-sidebar-footer, .vs-sidebar-footer, .sidebar-footer {
+  margin: 28px 19px 0 !important;
+  padding: 14px 15px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: rgba(255,255,255,.16) !important;
+}
+.va-footer-label, .vs-footer-label, .footer-label { margin-bottom: 5px !important; color: rgba(248,246,239,.65) !important; font: 500 9px/1.2 'Inter', sans-serif !important; letter-spacing: 1.5px !important; }
+.va-footer-property, .vs-footer-property, .footer-property { color: #f8f6ef !important; font: 600 13px/1.2 'Inter', sans-serif !important; }
+.va-footer-date, .vs-footer-date, .footer-date { margin-top: 5px !important; color: rgba(248,246,239,.72) !important; font: 400 11px/1.2 'Inter', sans-serif !important; }
+
+.va-sidebar-user, .vs-sidebar-user, .staff-profile {
+  padding: 23px 19px 0 !important;
+  border: 0 !important;
+}
+.va-user-name, .vs-user-name, .staff-name { color:#f8f6ef !important; font:600 13px/1.2 'Inter', sans-serif !important; }
+.va-user-role, .vs-user-role, .staff-role { margin-top:5px !important; color:rgba(248,246,239,.8) !important; font:400 11px/1.2 'Inter',sans-serif !important; }
+
+.va-main, .vs-main { margin-left:227px !important; }

@@ -1,0 +1,157 @@
+/* ==========================================================================
+   The Grand Haven — Module 3: khung làm việc của nhân viên (Therapist)
+   Cùng bố cục / màu với khung Lễ tân (reception-shell.css): sidebar tối #343b2f + thanh trên trắng,
+   nhưng chữ ở sidebar lớn hơn một chút. Markup: views/spa/includes/staff-top.jspf + staff-bottom.jspf.
+   Hiệu ứng dùng lại token và easing của gh-spa.css (--gh-ease); prefers-reduced-motion đã được
+   gh-spa.css tắt cho mọi phần tử trong .gh-spa.
+   ========================================================================== */
+
+body.gh-staff { min-height: 100%; overflow-y: auto; }
+body.gh-staff { min-height: 100dvh; overflow-x: clip; background: #f5f3ec; color: #27291f; }
+
+.gh-staff-shell { --st-w: 264px; min-height: 100dvh; font-family: var(--gh-font-body); }
+
+/* ---------- Sidebar ---------- */
+.gh-staff-side {
+  position: fixed; inset: 0 auto 0 0; z-index: 80;
+  display: flex; flex-direction: column;
+  width: var(--st-w); padding: 0; overflow-y: auto;
+  background: #343b2f; color: #f8f6ef;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent;
+  view-transition-name: gh-staff-side;
+}
+.gh-staff-brand { padding: 32px 24px 0; }
+.gh-staff-brand__link { display: block; color: inherit; text-decoration: none; }
+.gh-spa .gh-staff-brand__link:hover { color: inherit; }
+.gh-staff-brand__name {
+  display: block; color: #f8f6ef; white-space: nowrap;
+  font: normal 600 22px/1.2 'Playfair Display', Georgia, serif; letter-spacing: .2px;
+}
+.gh-staff-brand__sub {
+  display: block; margin-top: 6px; color: rgba(248, 246, 239, .72);
+  font: 500 9.5px/1 'Inter', sans-serif; letter-spacing: 1.9px; text-transform: uppercase;
+}
+.gh-staff-label {
+  padding: 26px 24px 10px; color: rgba(248, 246, 239, .72);
+  font: 600 11px/1 'Inter', sans-serif; letter-spacing: 1.4px; text-transform: uppercase;
+}
+.gh-staff-badge {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  min-height: 26px; margin: 0 24px 14px; padding: 0 12px; border-radius: 999px;
+  background: #e8f1e9; color: #35644e; font: 600 12px/1 'Inter', sans-serif;
+}
+.gh-staff-nav { margin: 0; padding: 10px 24px 0; list-style: none; }
+.gh-spa .gh-staff-nav a {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 46px; margin-bottom: 6px; padding: 0 14px; border-radius: 8px;
+  color: #f8f6ef; font: 500 15px/1 'Inter', sans-serif; text-decoration: none;
+  transition: background .22s var(--gh-ease), color .22s var(--gh-ease), transform .22s var(--gh-ease);
+}
+.gh-staff-nav svg {
+  flex: 0 0 auto; width: 19px; height: 19px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .85;
+  transition: opacity .22s var(--gh-ease);
+}
+.gh-spa .gh-staff-nav a:hover { background: #3f4a35; color: #fff; transform: translateX(3px); }
+.gh-staff-nav a:hover svg { opacity: 1; }
+.gh-spa .gh-staff-nav a.is-active { background: rgba(255, 255, 255, .18); color: #fff; font-weight: 600; }
+.gh-staff-nav a.is-active svg { opacity: 1; }
+.gh-spa .gh-staff-nav a:focus-visible, .gh-spa .gh-staff-brand__link:focus-visible { outline: 2px solid #e8f1e9; outline-offset: 2px; }
+
+.gh-staff-property { margin: 32px 24px 0; padding: 16px 18px; border-radius: 10px; background: rgba(255, 255, 255, .16); }
+.gh-staff-property__label {
+  color: rgba(248, 246, 239, .72); font: 500 9.5px/1 'Inter', sans-serif; letter-spacing: 1.4px; text-transform: uppercase;
+}
+.gh-staff-property__name { margin-top: 8px; color: #f8f6ef; font: 600 14px/1.2 'Inter', sans-serif; }
+.gh-staff-property__meta { margin-top: 7px; color: rgba(248, 246, 239, .82); font: 400 12px/1.3 'Inter', sans-serif; }
+
+.gh-staff-user { margin-top: auto; padding: 28px 24px 30px; }
+.gh-staff-user__name { color: #f8f6ef; font: 600 14px/1.2 'Inter', sans-serif; }
+.gh-staff-user__role { margin-top: 7px; color: rgba(248, 246, 239, .82); font: 400 12px/1.2 'Inter', sans-serif; }
+
+/* ---------- Thanh trên + vùng nội dung ---------- */
+.gh-staff-main { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; margin-left: var(--st-w); background: #f5f3ec; }
+.gh-staff-top {
+  position: sticky; top: 0; z-index: 70;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 64px; padding: 0 36px; border-bottom: 1px solid #e7e3d8; background: #fff;
+  view-transition-name: gh-staff-top;
+}
+.gh-staff-crumb { color: #6b7265; font-size: 13px; }
+.gh-staff-crumb span { color: #2b2e28; font-weight: 600; }
+.gh-spa .gh-staff-crumb a { color: inherit; text-decoration: none; transition: color .2s var(--gh-ease); }
+.gh-spa .gh-staff-crumb a:hover { color: #343b2f; text-decoration: underline; }
+.gh-staff-top__right { display: flex; align-items: center; gap: 18px; color: #6b7265; font-size: 13px; }
+.gh-staff-date { font-weight: 500; white-space: nowrap; }
+.gh-spa .gh-staff-lang {
+  padding: 4px 11px; border: 1px solid rgba(113, 108, 80, .4); border-radius: 20px;
+  background: #f8f6ef; color: #716c50; font-size: 12px; font-weight: 700; letter-spacing: .5px; text-decoration: none;
+  transition: background .2s var(--gh-ease), color .2s var(--gh-ease), border-color .2s var(--gh-ease);
+}
+.gh-spa .gh-staff-lang:hover { background: #716c50; border-color: #716c50; color: #fff; }
+.gh-spa .gh-staff-logout {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 82px; height: 34px; padding: 0 16px; border: 1px solid #d5cebf; border-radius: 6px;
+  background: #fff; color: #343b2f; font: 600 13px/1 'Inter', sans-serif; text-decoration: none;
+  transition: background .2s var(--gh-ease), color .2s var(--gh-ease), border-color .2s var(--gh-ease);
+}
+.gh-spa .gh-staff-logout:hover { border-color: #343b2f; background: #343b2f; color: #fff; }
+
+.gh-staff-body { flex: 1; min-width: 0; overflow: visible; transition: opacity .17s var(--gh-ease); }
+.gh-staff-body.is-leaving { opacity: 0; }
+
+/* Trang con trong khung: hero chữ trên nền kem, không viền; nội dung thu về bề rộng làm việc */
+.gh-staff-main .gh-container { max-width: 1120px; padding: 0 36px; }
+.gh-staff-main .gh-hero--plain { background: transparent; border-bottom: 0; }
+.gh-staff-main .gh-hero--plain .gh-hero__inner { padding-block: 32px 4px; }
+.gh-staff-main .gh-h1 { font-size: clamp(1.9rem, 3vw, 2.5rem); margin-bottom: 10px; }
+.gh-staff-main main.gh-main { padding-bottom: 56px; }
+.gh-staff-main .gh-stats { margin-top: 18px; }
+.gh-staff-main .gh-section { padding-top: 28px; }
+
+/* ---------- Hiệu ứng (fade in/out như phần còn lại của Module 3) ---------- */
+/* Sidebar và thanh trên đứng yên khi chuyển trang (View Transitions); chỉ phần nội dung mờ ra / hiện dần */
+::view-transition-group(gh-staff-side), ::view-transition-group(gh-staff-top) { animation-duration: .2s; }
+
+/* Dự phòng khi chưa có View Transitions: hero + nội dung hiện dần khi mở trang */
+.gh-staff-main .gh-hero, .gh-staff-main .gh-main { animation: gh-page-in .35s var(--gh-ease) backwards; }
+.gh-staff-main .gh-main { animation-delay: .05s; }
+html[data-gh-nav] .gh-staff-main .gh-hero, html[data-gh-nav] .gh-staff-main .gh-main { animation: none; }
+
+/* Thẻ thống kê và từng buổi hiện lần lượt; rê chuột thì nổi nhẹ */
+.gh-staff-main .gh-stat, .gh-staff-main .gh-tl__card {
+  transition: transform .22s var(--gh-ease), box-shadow .22s var(--gh-ease), border-color .22s var(--gh-ease);
+}
+.gh-staff-main .gh-stat { animation: gh-card-in .4s var(--gh-ease) backwards; }
+.gh-staff-main .gh-stat:nth-child(2) { animation-delay: .06s; }
+.gh-staff-main .gh-stat:nth-child(3) { animation-delay: .12s; }
+.gh-staff-main .gh-tl { animation: gh-card-in .4s var(--gh-ease) backwards; }
+.gh-staff-main .gh-tl:nth-child(1) { animation-delay: .10s; }
+.gh-staff-main .gh-tl:nth-child(2) { animation-delay: .15s; }
+.gh-staff-main .gh-tl:nth-child(3) { animation-delay: .20s; }
+.gh-staff-main .gh-tl:nth-child(4) { animation-delay: .25s; }
+.gh-staff-main .gh-tl:nth-child(n+5) { animation-delay: .30s; }
+.gh-staff-main .gh-stat:hover, .gh-staff-main .gh-tl__card:hover {
+  transform: translateY(-2px); border-color: var(--gh-sand); box-shadow: var(--gh-shadow-card);
+}
+.gh-staff-main .gh-panel { animation: gh-card-in .4s var(--gh-ease) .08s backwards; }
+/* Danh sách liệu trình trong khung Therapist: thẻ hiện lần lượt */
+.gh-staff-main .gh-grid > .gh-card { animation: gh-card-in .4s var(--gh-ease) backwards; }
+.gh-staff-main .gh-grid > .gh-card:nth-child(2) { animation-delay: .06s; }
+.gh-staff-main .gh-grid > .gh-card:nth-child(3) { animation-delay: .12s; }
+.gh-staff-main .gh-grid > .gh-card:nth-child(n+4) { animation-delay: .18s; }
+
+/* Vị trí sidebar: staff-workspace.css (dùng chung) đã đặt .gh-staff-side là sticky 260px trong .gh-staff-shell (flex) và
+   .gh-staff-main margin-left:0. Vì vậy KHÔNG ép sidebar position:fixed ở đây — làm vậy sidebar rời luồng, đè lên nội dung. */
+
+/* ---------- Màn hình hẹp ---------- */
+@media (max-width: 960px) {
+  .gh-staff-side { position: static; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 14px 18px; overflow: visible; view-transition-name: none; }
+  .gh-staff-brand, .gh-staff-label, .gh-staff-badge, .gh-staff-nav { padding: 0; margin: 0; }
+  .gh-staff-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gh-spa .gh-staff-nav a { margin: 0; min-height: 40px; }
+  .gh-staff-label, .gh-staff-property, .gh-staff-user { display: none; }
+  .gh-staff-main { margin-left: 0; min-height: 0; }
+  .gh-staff-top { position: static; padding: 0 18px; height: auto; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+  .gh-staff-main .gh-container { padding: 0 18px; }
+}

@@ -1,0 +1,223 @@
+<%@ include file="/views/fragments/site-motion.jspf" %>
+<%-- Layout rules for the shared header/footer (same exact alignment as logged-in portal header). --%>
+<c:set var="currentLang" value="${empty sessionScope.lang ? 'en' : sessionScope.lang}" scope="request"/>
+<style>
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: rgba(250, 249, 246, 1);
+    overflow-x: hidden;
+  }
+
+  .pt-top,
+  .pt-top *,
+  .navigation-7705,
+  .navigation-7705 *,
+  .footer-7840,
+  .footer-7840 * {
+    box-sizing: border-box;
+  }
+
+  .pt-top p,
+  .navigation-7705 p,
+  .footer-7840 p {
+    margin: 0;
+  }
+
+  .pt-top a,
+  .navigation-7705 a,
+  .footer-7840 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Vector alignment: Symmetrical 3-column CSS Grid (1fr auto 1fr) exactly matching
+     the logged-in portal top header (.pt-top) so that center nav links
+     ([Home][Villas][Dining][Spa][Experiences]) always stay at the exact same pixel position
+     before and after login across all pages and on widescreen monitors. */
+  .pt-top,
+  .navigation-7705,
+  .unified-public-navbar {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 84px !important;
+    min-height: 84px !important;
+    max-height: 84px !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    padding: 0 64px !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #ebe9e1 !important;
+    position: relative !important;
+    z-index: 1000 !important;
+    margin: 0 !important;
+  }
+
+  /* Brand / Logo (Column 1 - Left) */
+  .pt-logo,
+  .wordmark-7706 {
+    justify-self: start !important;
+    display: flex !important;
+    flex-direction: column !important;
+    text-decoration: none !important;
+    color: #716c50 !important;
+  }
+
+  .pt-logo:visited, .pt-logo:hover, .pt-logo:active, .pt-logo *,
+  .wordmark-7706:visited, .wordmark-7706:hover, .wordmark-7706:active, .wordmark-7706 * {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .pt-brand,
+  .wordmark-7706 .text-7707 span {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    color: #716C50 !important;
+  }
+
+  .pt-brand-sub,
+  .wordmark-7706 .text-7708 span {
+    margin-top: 2px !important;
+    font: 10px/1 'Inter', sans-serif !important;
+    letter-spacing: 2px !important;
+    color: #8C897F !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+  }
+
+  /* Menu Links (Column 2 - Exact Center Axis, gap: 26px matching portal.css) */
+  .pt-menu,
+  .primary-links-7709 {
+    justify-self: center !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    font: 400 16px/1 'Inter', sans-serif !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .pt-menu li,
+  .primary-links-7709 li {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .pt-menu a,
+  .pt-menu a:visited,
+  .primary-links-7709 a,
+  .primary-links-7709 a:visited {
+    font: inherit !important;
+    text-decoration: none !important;
+    color: #1b211d !important;
+    line-height: 1 !important;
+    transition: color 0.2s ease !important;
+  }
+
+  .pt-menu a:hover,
+  .pt-menu a:active,
+  .primary-links-7709 a:hover,
+  .primary-links-7709 a:active {
+    color: #716C50 !important;
+  }
+
+  /* Right Actions (Column 3 - Right, gap: 24px matching portal.css) */
+  .pt-user,
+  .guest-actions-7715 {
+    justify-self: end !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 24px !important;
+    font-family: 'Inter', sans-serif !important;
+    white-space: nowrap !important;
+  }
+
+  .pt-signin-text,
+  .guest-actions-7715 .text-7716 span {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #1B211D !important;
+    line-height: 1 !important;
+    transition: color 0.2s ease !important;
+  }
+
+  .pt-signin-link {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .pt-signin-link:hover,
+  .guest-actions-7715 .text-7716:hover span {
+    color: #716C50 !important;
+  }
+
+  .pt-book-btn,
+  .guest-actions-7715 .action-7717 {
+    background: #716C50 !important;
+    padding: 12px 24px !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: background 0.2s ease !important;
+    border-radius: 0 !important;
+    text-decoration: none !important;
+    color: #FFFFFF !important;
+  }
+
+  .pt-book-btn:hover,
+  .guest-actions-7715 .action-7717:hover {
+    background: #5d5942 !important;
+  }
+
+  .pt-book-btn span,
+  .guest-actions-7715 .action-7717 .text-7718 span {
+    color: #FFFFFF !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+  }
+
+  .pt-lang,
+  .guest-actions-7715 .text-7719 span {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #1B211D !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    user-select: none !important;
+  }
+
+  @media (max-width: 1100px) {
+    .pt-top,
+    .navigation-7705,
+    .unified-public-navbar {
+      grid-template-columns: 1fr !important;
+      justify-items: center !important;
+      padding: 20px !important;
+      gap: 16px !important;
+      height: auto !important;
+      min-height: auto !important;
+      max-height: none !important;
+    }
+
+    .pt-logo, .wordmark-7706,
+    .pt-menu, .primary-links-7709,
+    .pt-user, .guest-actions-7715 {
+      justify-self: center !important;
+    }
+  }
+</style>

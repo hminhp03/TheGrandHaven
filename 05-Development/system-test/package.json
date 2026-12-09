@@ -1,0 +1,23 @@
+{
+  "name": "grandhaven-system-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright system (function) tests for The Grand Haven, Modules 1-6",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:m1": "playwright test tests/01-m1-account.spec.ts",
+    "list": "playwright test --list",
+    "typecheck": "tsc --noEmit",
+    "report": "python tools/fill_results.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.0",
+    "@types/mssql": "^9.1.5",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "mssql": "^11.0.1"
+  }
+}

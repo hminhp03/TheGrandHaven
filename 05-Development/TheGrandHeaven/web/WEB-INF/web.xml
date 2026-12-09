@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+	 version="6.0">
+
+    <!--
+        Filters are declared here (not with @WebFilter) so the order is fixed:
+        SecurityHeadersFilter (security headers, ST-M1-11) -> CompressionFilter (gzip text responses) -> StaticAssetFilter (cache headers, WebP negotiation)
+        -> LocaleFilter (UTF-8 + language) -> AccountStatusFilter (revoke deleted account sessions)
+        -> AuthFilter (BR-03, account / reception / my-bookings)
+        -> HousekeepingAuthFilter (BR-03, Module 6) -> CheckoutAuthFilter (BR-03, Module 5)
+        -> CheckoutCsrfFilter (state-changing checkout/review requests)
+        -> CsrfProtectionFilter (CSRF token of the Module 1/2 forms, see csrf.mode below).
+        See Coding-Convention §6.7 / ADR-001 rule 10.
+    -->
+    <!-- Module 3 (Spa) settings: opening 09:00-22:00, 15-minute grid (meeting decision). -->
+    <context-param>
+        <param-name>spa.openTime</param-name>
+        <param-value>09:00</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.closeTime</param-name>
+        <param-value>22:00</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.slot.stepMinutes</param-name>
+        <param-value>15</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.minLeadMinutes</param-name>
+        <param-value>60</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.change.minHours</param-name>
+        <param-value>24</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.suggest.days</param-name>
+        <param-value>3</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.lock.timeoutMs</param-name>
+        <param-value>5000</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.notes.maxLength</param-name>
+        <param-value>500</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.cancel.reasonMaxLength</param-name>
+        <param-value>200</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.therapist.breakMinutes</param-name>
+        <param-value>15</param-value>
+    </context-param>
+    <!-- RR-LH-1: limits on guest self-service only (reception is not limited); 0 = no limit. -->
+    <context-param>
+        <param-name>spa.guest.maxSessionsPerDay</param-name>
+        <param-value>3</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.guest.maxCancelsPerPersonPerDay</param-name>
+        <param-value>1</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.guest.minCancelsPerRoomPerDay</param-name>
+        <param-value>2</param-value>
+    </context-param>
+    <context-param>
+        <param-name>spa.devLogin.enabled</param-name>
+        <param-value>false</param-value>
+    </context-param>
+    <!-- CsrfProtectionFilter: off = only create tokens, log = write a WARNING for a missing/wrong token but let the
+         request through, enforce = stop the request. Keep "log" until a full run of the reception, booking and account
+         flows leaves no WARNING in the Tomcat log, then switch to "enforce".
+         2026-11-09: switched to "enforce" after the group A flows ran with no WARNING; set back to "log" to roll back. -->
+    <context-param>
+        <param-name>csrf.mode</param-name>
+        <param-value>enforce</param-value>
+    </context-param>
+
+    <filter>
+        <filter-name>SecurityHeadersFilter</filter-name>
+        <filter-class>com.grandhaven.filter.SecurityHeadersFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>CompressionFilter</filter-name>
+        <filter-class>com.grandhaven.filter.CompressionFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>StaticAssetFilter</filter-name>
+        <filter-class>com.grandhaven.filter.StaticAssetFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>LocaleFilter</filter-name>
+        <filter-class>com.grandhaven.filter.LocaleFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>com.grandhaven.filter.AuthFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>AccountStatusFilter</filter-name>
+        <filter-class>com.grandhaven.filter.AccountStatusFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>HousekeepingAuthFilter</filter-name>
+        <filter-class>com.grandhaven.filter.HousekeepingAuthFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>CheckoutAuthFilter</filter-name>
+        <filter-class>com.grandhaven.filter.CheckoutAuthFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>CheckoutCsrfFilter</filter-name>
+        <filter-class>com.grandhaven.filter.CsrfFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>CsrfProtectionFilter</filter-name>
+        <filter-class>com.grandhaven.filter.CsrfProtectionFilter</filter-class>
+    </filter>
+    <!-- Khai báo ở đây (không dùng @WebFilter) để cố định thứ tự chạy: ADR-001 rule 10. -->
+    <filter>
+        <filter-name>DishImageFilter</filter-name>
+        <filter-class>com.grandhaven.filter.DishImageFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>SpaLocaleFilter</filter-name>
+        <filter-class>com.grandhaven.controller.spa.SpaLocaleFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>SpaAccessFilter</filter-name>
+        <filter-class>com.grandhaven.spa.support.SpaAccessFilter</filter-class>
+    </filter>
+
+    <!-- ERROR as well, so error pages (403/404/500) also carry the headers. -->
+    <filter-mapping>
+        <filter-name>SecurityHeadersFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+        <dispatcher>ERROR</dispatcher>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>CompressionFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>StaticAssetFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>LocaleFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AccountStatusFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/reception/*</url-pattern>
+        <url-pattern>/account/*</url-pattern>
+        <url-pattern>/my-bookings</url-pattern>
+        <url-pattern>/my-bookings/*</url-pattern>
+        <url-pattern>/itinerary</url-pattern>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>HousekeepingAuthFilter</filter-name>
+        <url-pattern>/housekeeping/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>CheckoutAuthFilter</filter-name>
+        <url-pattern>/guest/folio</url-pattern>
+        <url-pattern>/checkout</url-pattern>
+        <url-pattern>/checkout/*</url-pattern>
+        <url-pattern>/reception/checkout/*</url-pattern>
+        <url-pattern>/guest/reviews/*</url-pattern>
+        <url-pattern>/admin/revenue-dashboard</url-pattern>
+        <url-pattern>/admin/analytics/*</url-pattern>
+        <url-pattern>/admin/export-report</url-pattern>
+        <url-pattern>/admin/report</url-pattern>
+        <url-pattern>/admin/reports/*</url-pattern>
+        <url-pattern>/views/checkout/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>CheckoutCsrfFilter</filter-name>
+        <url-pattern>/checkout</url-pattern>
+        <url-pattern>/checkout/*</url-pattern>
+        <url-pattern>/reception/checkout/*</url-pattern>
+        <url-pattern>/guest/reviews/*</url-pattern>
+    </filter-mapping>
+    <!-- Pages that render or receive the protected forms; the filter itself only checks the paths it lists. -->
+    <filter-mapping>
+        <filter-name>CsrfProtectionFilter</filter-name>
+        <url-pattern>/reception/*</url-pattern>
+        <url-pattern>/my-bookings</url-pattern>
+        <url-pattern>/my-bookings/*</url-pattern>
+        <url-pattern>/booking/*</url-pattern>
+        <url-pattern>/account</url-pattern>
+        <url-pattern>/account/*</url-pattern>
+        <url-pattern>/profile</url-pattern>
+        <url-pattern>/health/*</url-pattern>
+        <url-pattern>/api/health/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>DishImageFilter</filter-name>
+        <url-pattern>/dining</url-pattern>
+        <url-pattern>/fnb/meals</url-pattern>
+        <url-pattern>/fnb/alacarte</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SpaLocaleFilter</filter-name>
+        <url-pattern>/spa/*</url-pattern>
+        <url-pattern>/spa-services</url-pattern>
+        <url-pattern>/spa-services/*</url-pattern>
+        <url-pattern>/spa-dev/*</url-pattern>
+        <url-pattern>/spa-lang</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SpaAccessFilter</filter-name>
+        <url-pattern>/spa/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Module 5: CheckoutAuthFilter sets requiredCheckoutRole before sendError(403); this page explains which role is needed. -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/views/errors/forbidden.jsp</location>
+    </error-page>
+    <!-- Branded pages for the other common errors (system test QA-ERR-01) instead of the default Tomcat page.
+         The page shows no stack trace or exception text. -->
+    <error-page>
+        <error-code>400</error-code>
+        <location>/WEB-INF/views/errors/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/errors/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>405</error-code>
+        <location>/WEB-INF/views/errors/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/errors/error.jsp</location>
+    </error-page>
+
+    <mime-mapping>
+        <extension>webp</extension>
+        <mime-type>image/webp</mime-type>
+    </mime-mapping>
+
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+
+    <!-- Charset mặc định của request/response là UTF-8 (Servlet 6.0). Dùng khai báo này thay vì response.setCharacterEncoding trong
+         filter: đặt trong filter làm Tomcat chuyển mã file tĩnh (i18n.js...) bằng charset của JVM và gây lỗi font trên JDK 17 / Windows. -->
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
+</web-app>

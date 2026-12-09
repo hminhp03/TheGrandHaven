@@ -1,0 +1,56 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 5, UC24–UC25: Admin analytics uses the shared staff workspace appearance. --%>
+<c:set var="analyticsLang" value="${empty sessionScope.lang ? 'en' : sessionScope.lang}"/>
+<div class="rc-shell${param.embed eq 'admin' ? ' rc-embedded' : ''}">
+    <c:if test="${param.embed ne 'admin'}">
+    <aside class="sidebar rc-sidebar">
+        <div class="sidebar-brand">
+            <a class="rc-brand" href="${pageContext.request.contextPath}/admin/dashboard">
+                <span class="brand-script">The Grand Haven</span>
+                <span class="brand-sub">Staff Operations</span>
+            </a>
+        </div>
+        <div class="sidebar-section-label">Admin Workspace</div>
+        <span class="sidebar-shift-badge">${analyticsLang == 'vi' ? 'Đang ca làm' : 'On shift'}</span>
+        <ul class="sidebar-nav" aria-label="Admin">
+            <%@ include file="analytics-nav.jspf" %>
+            <li><a href="${pageContext.request.contextPath}/admin/dashboard">Dashboard</a></li>
+            <li><a href="${pageContext.request.contextPath}/admin/staff">Staff accounts &amp; roles</a></li>
+            <li><a href="${pageContext.request.contextPath}/admin/master-data">Master data</a></li>
+        </ul>
+        <div class="sidebar-section-label">Staff Management</div>
+        <ul class="sidebar-nav" aria-label="Staff management">
+            <li><a href="${pageContext.request.contextPath}/admin/staff?role=Spa+Therapist">Spa Therapists</a></li>
+            <li><a href="${pageContext.request.contextPath}/admin/staff?role=Receptionist&amp;view=dashboard">Receptionists</a></li>
+            <li><a href="${pageContext.request.contextPath}/admin/staff?role=Chef">Chefs</a></li>
+            <li><a href="${pageContext.request.contextPath}/admin/staff?role=Housekeeper&amp;view=dashboard">Housekeepers</a></li>
+            <li><a href="${pageContext.request.contextPath}/admin/staff?role=F%26B+Staff">F&amp;B Staff</a></li>
+        </ul>
+        <div class="sidebar-property">
+            <div class="prop-label">Property</div>
+            <div class="prop-name">The Grand Haven</div>
+            <div class="prop-meta" data-today></div>
+        </div>
+        <div class="sidebar-user">
+            <div class="user-info-name"><c:out value="${sessionScope.user.fullName}" default="Admin"/></div>
+            <div class="user-info-link"><c:out value="${sessionScope.role}" default="Admin"/></div>
+        </div>
+    </aside>
+    </c:if>
+    <div class="main-content rc-main">
+        <c:if test="${param.embed ne 'admin'}">
+        <header class="topbar rc-topbar">
+            <div class="breadcrumb">Grand Haven / <span>Admin</span> / <c:out value="${analyticsCrumb}"/></div>
+            <div class="topbar-right">
+                <span class="topbar-date" data-today-short></span>
+                <button type="button" class="pt-lang rc-lang-btn" data-lang-toggle data-ctx="${pageContext.request.contextPath}" title="Switch language / Đổi ngôn ngữ">
+                    <span data-i18n="nav.lang_toggle">${analyticsLang == 'vi' ? 'EN' : 'VIE'}</span>
+                </button>
+                <form action="${pageContext.request.contextPath}/auth/logout" method="POST">
+                    <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                    <button type="submit" class="btn-logout-top">${analyticsLang == 'vi' ? 'Đăng xuất' : 'Logout'}</button>
+                </form>
+            </div>
+        </header>
+        </c:if>
+        <main class="rc-content">

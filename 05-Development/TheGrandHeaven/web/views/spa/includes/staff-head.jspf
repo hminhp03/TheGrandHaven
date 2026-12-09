@@ -1,0 +1,7 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 3: phần <head> bổ sung cho các trang nhân viên dùng khung sidebar (Therapist). Đặt SAU head.jspf.
+     Font Playfair Display giống thương hiệu ở sidebar của Lễ tân; CSS riêng của Module 3 nằm trong gh-spa-staff.css. --%>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/gh-spa-staff.css?v=20261109-1">
+
+<%@ include file="/views/fragments/staff-first-paint.jspf" %>

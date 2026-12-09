@@ -1,0 +1,45 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 3: đóng khung nhân viên mở bởi staff-top.jspf (.gh-staff-body, .gh-staff-main, .gh-staff-shell). --%>
+    </div>
+  </div>
+</div>
+<script src="${pageContext.request.contextPath}/assets/js/gh-spa.js?v=20261104-lang-1" defer></script>
+<script>
+  (function () {
+    'use strict';
+    // Ngày hôm nay ở thẻ "Cơ sở" và thanh trên, theo ngôn ngữ đang chọn
+    var locale = '${spaLang == 'en' ? 'en-GB' : 'vi-VN'}';
+    var fmt = function (opts) {
+      try {
+        var text = new Date().toLocaleDateString(locale, opts);
+        return text.charAt(0).toUpperCase() + text.slice(1);
+      } catch (ignored) { return ''; }
+    };
+    var longDate = fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    var shortDate = fmt({ weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    document.querySelectorAll('[data-staff-today]').forEach(function (el) { el.textContent = longDate; });
+    document.querySelectorAll('[data-staff-today-short]').forEach(function (el) { el.textContent = shortDate; });
+
+    // Trình duyệt chưa có View Transitions: làm mờ phần nội dung trước khi chuyển trang (có thì CSS lo việc đó)
+    if ('onpagereveal' in window) { return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+    var body = document.querySelector('.gh-staff-body');
+    if (!body) { return; }
+    window.addEventListener('pageshow', function () { body.classList.remove('is-leaving'); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+      if (a.target && a.target !== '_self') { return; }
+      if (a.hasAttribute('data-lang-switch') || a.hasAttribute('download')) { return; }
+      var url = new URL(a.href, window.location.href);
+      if (url.origin !== window.location.origin || (url.pathname === window.location.pathname && url.hash)) { return; }
+      e.preventDefault();
+      body.classList.add('is-leaving');
+      window.setTimeout(function () { window.location.href = a.href; }, 170);
+    });
+  })();
+</script>
+
+<script src="${pageContext.request.contextPath}/assets/js/i18n-workspaces.js?v=20261102-admin-health-1"></script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n-admin.js?v=20261102-admin-health-1"></script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n.js?v=20261104-i18n-1"></script>

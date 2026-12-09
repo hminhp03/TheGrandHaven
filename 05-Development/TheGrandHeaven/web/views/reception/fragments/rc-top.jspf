@@ -1,0 +1,103 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Khung dùng chung cho Reception: sidebar và thanh đầu trang; caller đặt rcActive/rcCrumb trước khi include. --%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
+<c:set var="rcLang" value="${empty sessionScope.lang ? 'en' : sessionScope.lang}"/>
+<script>
+    // Khi trang lễ tân mở trong iframe Admin, ẩn sidebar lồng để chỉ còn sidebar của workspace Admin.
+    if (window.self !== window.top) {
+        document.documentElement.classList.add('rc-admin-frame');
+    }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/reception-shell.css?v=20261030-2">
+<%-- Dùng cấu trúc shell tương thích Admin; giữ class rc-* vì iframe và rc-bottom.jspf dựa vào các hook này. --%>
+<div class="rc-shell${param.embed eq 'admin' ? ' rc-embedded' : ''}">
+    <c:if test="${param.embed ne 'admin'}">
+    <aside class="sidebar rc-sidebar">
+        <div class="sidebar-brand">
+            <a class="rc-brand" href="${pageContext.request.contextPath}/">
+                <span class="brand-script">The Grand Haven</span>
+                <span class="brand-sub" data-i18n-key="staff_ops">${rcLang == 'vi' ? 'Vận hành nhân viên' : 'Staff Operations'}</span>
+            </a>
+        </div>
+
+        <div class="sidebar-section-label" data-i18n-key="reception_ws">${rcLang == 'vi' ? 'Không gian Lễ tân' : 'Reception Workspace'}</div>
+        <span class="sidebar-shift-badge" data-i18n-key="on_shift">${rcLang == 'vi' ? 'Đang ca làm' : 'On shift'}</span>
+        <ul class="sidebar-nav" aria-label="Reception">
+            <li><a href="${pageContext.request.contextPath}/reception/dashboard"
+                   class="${rcActive == 'dashboard' ? 'active' : ''}" id="nav-dashboard"
+                   data-i18n-key="nav_dash">${rcLang == 'vi' ? 'Bảng điều khiển' : 'Dashboard'}</a></li>
+            <li><a href="${pageContext.request.contextPath}/reception/arrivals"
+                   class="${rcActive == 'arrivals' ? 'active' : ''}" id="nav-arrivals"
+                   data-i18n-key="nav_arrivals">${rcLang == 'vi' ? 'Khách đến &amp; Nhận phòng' : 'Arrivals &amp; check-in'}</a></li>
+            <li><a href="${pageContext.request.contextPath}/reception/bookings"
+                   class="${rcActive == 'bookings' ? 'active' : ''}" id="nav-bookings"
+                   data-i18n-key="nav_bookings">${rcLang == 'vi' ? 'Đặt phòng' : 'Bookings'}</a></li>
+            <li><a href="${pageContext.request.contextPath}/reception/villas"
+                   class="${rcActive == 'villas' ? 'active' : ''}" id="nav-villas"
+                   data-i18n-key="nav_villas">${rcLang == 'vi' ? 'Trạng thái biệt thự' : 'Villa status'}</a></li>
+            <li><a href="${pageContext.request.contextPath}/spa/reception"
+                   class="${rcActive == 'spa' ? 'active' : ''}" id="nav-spa"
+                   data-i18n-key="nav_spa">${rcLang == 'vi' ? 'Spa &amp; Trị liệu' : 'Spa &amp; Therapy'}</a></li>
+            <%-- BF-28 · Bắt đầu demo từ menu Checkout & Invoice. Link gửi GET tới GenerateInvoiceServlet.doGet(). Chưa có roomBookingId thì trang chỉ hiện form tra cứu. --%>
+            <li><a href="${pageContext.request.contextPath}/reception/checkout/invoice"
+                   class="${rcActive == 'checkout' ? 'active' : ''}" id="nav-checkout"
+                   data-i18n-key="nav_checkout">${rcLang == 'vi' ? 'Trả phòng &amp; Hóa đơn' : 'Checkout &amp; invoice'}</a></li>
+        </ul>
+
+        <div class="sidebar-property">
+            <div class="prop-label" data-i18n-key="property">${rcLang == 'vi' ? 'Cơ sở' : 'Property'}</div>
+            <div class="prop-name">The Grand Haven</div>
+            <div class="prop-meta" data-today></div>
+        </div>
+
+        <div class="sidebar-user" id="sidebarUserBox">
+            <div id="profilePopover" class="sidebar-popover" hidden>
+                <div class="pop-name"><c:out value="${sessionScope.user.fullName}"/></div>
+                <div class="pop-role"><c:out value="${sessionScope.role}"/></div>
+                <div class="pop-shift" data-i18n-key="on_shift">${rcLang == 'vi' ? 'Đang ca làm' : 'On shift'}</div>
+                <form action="${pageContext.request.contextPath}/auth/logout" method="POST" class="pop-logout">
+                    <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                    <button type="submit" data-i18n-key="logout">${rcLang == 'vi' ? 'Đăng xuất' : 'Logout'} &rarr;</button>
+                </form>
+            </div>
+            <div class="user-info-name" id="sidebarUserName" role="button" tabindex="0" aria-haspopup="true"><c:out value="${sessionScope.user.fullName}"/></div>
+            <div class="user-info-link"><c:out value="${sessionScope.role}"/></div>
+        </div>
+    </aside>
+    </c:if>
+    <div class="main-content rc-main">
+        <c:if test="${param.embed ne 'admin'}">
+        <header class="topbar rc-topbar">
+            <div class="breadcrumb">Grand Haven / <span>Reception</span><c:if test="${not empty rcCrumb}"> / <c:out value="${rcCrumb}"/></c:if></div>
+            <div class="topbar-right">
+                <span class="topbar-date" data-today-short></span>
+                <span class="pt-lang rc-lang-btn" data-lang-toggle
+                      data-ctx="${pageContext.request.contextPath}"
+                      title="Switch language / Đổi ngôn ngữ">
+                  <span data-i18n="nav.lang_toggle">${rcLang == 'vi' ? 'EN' : 'VIE'}</span>
+                </span>
+                <form action="${pageContext.request.contextPath}/auth/logout" method="POST" style="margin:0;">
+                    <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                    <button type="submit" class="btn-logout-top" id="btn-reception-logout" data-i18n-key="logout">${rcLang == 'vi' ? 'Đăng xuất' : 'Logout'}</button>
+                </form>
+            </div>
+        </header>
+        </c:if>
+        <main class="rc-content">
+<script>
+    // Điều khiển popover hồ sơ của người dùng trên sidebar theo cùng cách với workspace Admin.
+    (function () {
+        var box = document.getElementById('sidebarUserBox');
+        var name = document.getElementById('sidebarUserName');
+        var pop = document.getElementById('profilePopover');
+        if (!box || !name || !pop) { return; }
+        function toggle() { pop.hidden = !pop.hidden; }
+        name.addEventListener('click', toggle);
+        name.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        document.addEventListener('click', function (e) { if (!box.contains(e.target)) { pop.hidden = true; } });
+    })();
+</script>
+
+<script defer src="${pageContext.request.contextPath}/assets/js/staff-workspace.js?v=20261104-spa-detail-11"></script>

@@ -1,0 +1,109 @@
+<%-- Shared site footer: identical to the authenticated Profile footer. --%>
+<%@ include file="/views/fragments/profile-footer.jspf" %>
+<%--
+<div class="footer-7840">
+  <div class="footer-lead-7841">
+    <div class="brand-block-7842">
+      <p class="text-7843"><span class="text-white">The Grand Haven</span></p>
+      <p class="text-7844"><span class="text-rgb-214-208-188">A Secluded Tropical Retreat</span></p>
+      <div class="social-links-7845">
+        <div class="social-icon-7846">
+          <div class="instagram-7847">
+            <img src="${pageContext.request.contextPath}/images/vector-7848.svg" class="vector-7848"
+              alt="vector" />
+          </div>
+        </div>
+        <div class="social-icon-7849">
+          <div class="facebook-7850">
+            <img src="${pageContext.request.contextPath}/images/vector-7851.svg" class="vector-7851"
+              alt="vector" />
+          </div>
+        </div>
+        <div class="social-icon-7852">
+          <div class="twitter-7853">
+            <img src="${pageContext.request.contextPath}/images/vector-7854.svg" class="vector-7854"
+              alt="vector" />
+          </div>
+        </div>
+        <div class="social-icon-7855">
+          <div class="youtube-7856">
+            <img src="${pageContext.request.contextPath}/images/vector-7857.svg" class="vector-7857"
+              alt="vector" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-nav-7858">
+    <div class="nav-col-stay-7859">
+      <p class="text-7860"><span class="text-rgb-214-208-188">Stay</span></p>
+      <div class="frame-7861">
+        <p class="text-7862"><span class="text-rgb-246-243-236">Villas &amp; Suites</span></p>
+        <p class="text-7863"><span class="text-rgb-246-243-236">Retreat Packages</span></p>
+      </div>
+    </div>
+    <div class="nav-col-experiences-7865">
+      <p class="text-7866"><span class="text-rgb-214-208-188">Experiences</span></p>
+      <div class="frame-7867">
+        <p class="text-7868"><span class="text-rgb-246-243-236">Dining</span></p>
+        <p class="text-7869"><span class="text-rgb-246-243-236">Spa &amp; Therapy</span></p>
+      </div>
+    </div>
+    <div class="nav-col-contact-7873">
+      <p class="text-7874"><span class="text-rgb-214-208-188">Find Us</span></p>
+      <div class="frame-7875">
+        <div class="frame-7876">
+          <div class="map-pin-7877">
+            <img src="${pageContext.request.contextPath}/images/vector-7878.svg" class="vector-7878"
+              alt="vector" />
+          </div>
+          <p class="text-7879"><span class="text-rgb-200-194-173">A secluded tropical shore &middot; Arrival details
+              shared with confirmed guests</span></p>
+        </div>
+        <div class="frame-7880">
+          <div class="mail-7881">
+            <img src="${pageContext.request.contextPath}/images/vector-7882.svg" class="vector-7882"
+              alt="vector" />
+          </div>
+          <p class="text-7883"><span class="text-rgb-246-243-236">stay@thegrandhaven.com</span></p>
+        </div>
+        <div class="frame-7884">
+          <div class="phone-7885">
+            <img src="${pageContext.request.contextPath}/images/vector-7886.svg" class="vector-7886"
+              alt="vector" />
+          </div>
+          <p class="text-7887"><span class="text-rgb-246-243-236">+1 (888) 472-6836</span></p>
+        </div>
+        <div class="frame-7888">
+          <div class="frame-7889">
+            <div class="clock-7890">
+              <img src="${pageContext.request.contextPath}/images/vector-7891.svg" class="vector-7891"
+                alt="vector" />
+            </div>
+            <p class="text-7892"><span class="text-rgb-200-194-173">Check-in: 3:00 PM</span></p>
+          </div>
+          <div class="frame-7893">
+            <div class="clock-7894">
+              <img src="${pageContext.request.contextPath}/images/vector-7895.svg" class="vector-7895"
+                alt="vector" />
+            </div>
+            <p class="text-7896"><span class="text-rgb-200-194-173">Check-out: 12:00 PM</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="divider-7897"></div>
+  <div class="footer-bottom-7898">
+    <p class="text-7899"><span class="text-rgb-168-158-135">&copy; 2026 The Grand Haven. All rights
+        reserved.</span></p>
+    <div class="frame-7900">
+      <p class="text-7901"><span class="text-rgb-200-194-173">FAQs</span></p>
+      <p class="text-7902"><span class="text-rgb-200-194-173">Privacy Policy</span></p>
+      <p class="text-7903"><span class="text-rgb-200-194-173">Terms of Stay</span></p>
+      <p class="text-7904"><span class="text-rgb-200-194-173">Cookie Preferences</span></p>
+      <p class="text-7905"><span class="text-rgb-200-194-173">Accessibility</span></p>
+    </div>
+  </div>
+</div>
+--%>

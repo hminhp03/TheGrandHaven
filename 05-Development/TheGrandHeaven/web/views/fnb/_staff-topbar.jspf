@@ -1,0 +1,84 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · thanh trên cùng của khu bếp, cùng kiểu Lễ tân: đường dẫn bên trái; ngày hôm nay + chữ cái đầu tên bên
+     phải.
+     Bên phải: ngày, chuông, "Xin chào, tên" và chữ VI/EN đổi ngôn ngữ (giống header khách). Trang có thể đặt
+         fnbCrumb (mục con của đường dẫn). --%>
+<header class="fnb-topbar"><%-- Thanh trên của màn nhân viên --%>
+  <span class="fnb-topbar__crumb">Grand Haven / <b><fmt:message key="chef.side.navLabel"/><%-- VI: Bếp --%></b><c:if test="${not empty fnbCrumb}"> / <c:out value="${fnbCrumb}"/></c:if></span>
+  <span class="fnb-topbar__right"><%-- Phần bên phải --%>
+    <c:set var="fnbHere" value="${empty requestScope['jakarta.servlet.forward.servlet_path'] ? pageContext.request.servletPath : requestScope['jakarta.servlet.forward.servlet_path']}"/><%-- Đường dẫn trang hiện tại (kể cả khi được forward) --%>
+    <c:set var="fnbOtherLang" value="${L == 'vi' ? 'en' : 'vi'}"/><%-- Ngôn ngữ còn lại --%>
+    <c:url var="fnbLangHref" value="${fnbHere}"><c:if test="${not empty param.date}"><c:param name="date" value="${param.date}"/></c:if><c:if test="${not empty param.ref}"><c:param name="ref" value="${param.ref}"/></c:if><c:param name="lang" value="${fnbOtherLang}"/></c:url><%-- Địa chỉ nút đổi ngôn ngữ: chính trang này + giữ date/ref + ?lang= --%>
+    <span class="fnb-datechip" data-fnb-today-short></span><%-- Chip ngày hôm nay (JS dòng 54 ghi) --%>
+    <%-- Giống thanh trên Lễ tân: ngày · nút ngôn ngữ (EN / VIE) · Đăng xuất --%>
+    <%-- [ĐIỀU HƯỚNG] NÚT đổi ngôn ngữ EN / VIE
+         → Đích            : tải lại CHÍNH trang hiện tại kèm ?lang=<vi|en> (c:url fnbLangHref, dòng 11)
+         → Chứng minh      : bấm nút → URL giữ nguyên trang hiện tại, thêm ?lang=vi hoặc ?lang=en; F12 >
+             Network thấy GET Status 200. --%>
+<%-- NgonNguNV-1 → trang hiện tại (?lang=): MealPrepDashboardServlet.java dòng 32 / MealOrderDetailServlet.java dòng 33 --%>    <a class="fnb-langbtn" href="${fn:escapeXml(fnbLangHref)}" data-lang-switch data-fnb-keep-scroll draggable="false"<%-- Nút VIE/EN đổi ngôn ngữ (tải lại trang với ?lang=) --%>
+       aria-label="<fmt:message key='chef.lang.label'/>" title="<fmt:message key='chef.lang.label'/>">${L == 'vi' ? 'EN' : 'VIE'}</a><%-- Nhãn cho trình đọc màn hình --%>
+    <%-- Đăng xuất ở góc phải như thanh trên của Lễ tân (không còn ở cuối sidebar) --%>
+    <%-- [ĐIỀU HƯỚNG] FORM đăng xuất — POST /auth/logout
+         → Servlet xử lý   : auth/LogoutServlet.java doPost() dòng 82 (redirect /auth/login dòng 104)
+         → Chứng minh      : F12 > Network (tick Preserve log), bấm nút: thấy POST /auth/logout Status 302,
+             Response Headers > Location = trang kế tiếp (ghi ở dòng "Thành công / Lưu xong / Sau khi đổi" ở trên),
+             rồi GET Status 200. Nếu lỗi nghiệp vụ thì KHÔNG có 302: ở lại trang, POST trả 4xx. --%>
+<%-- DangXuatNV-2 → LogoutServlet.java dòng 28 | Dòng này: form Đăng xuất, gửi POST /auth/logout --%>    <form class="fnb-topbar__logout" action="${ctx}/auth/logout" method="post"><%-- Form Đăng xuất (POST /auth/logout) --%>
+      <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>"><%-- Ô ẩn mã chống giả mạo --%>
+      <%-- [ĐIỀU HƯỚNG] NÚT "Đăng xuất" — submit form fnb-topbar__logout phía trên
+           → Đích            : POST /auth/logout → quay về /auth/login
+           → Chứng minh      : F12 > Network (tick Preserve log), bấm nút: thấy POST /auth/logout Status 302,
+               Response Headers > Location = trang kế tiếp (ghi ở dòng "Thành công / Lưu xong / Sau khi đổi" ở
+               trên), rồi GET Status 200. Nếu lỗi nghiệp vụ thì KHÔNG có 302: ở lại trang, POST trả 4xx. --%>
+<%-- DangXuatNV-1 → dòng 26 --%>      <button type="submit" class="fnb-btn-logout"><fmt:message key="chef.side.signOut"/><%-- VI: Đăng xuất --%></button>
+    </form>
+  </span>
+</header>
+<script><%-- Mở khối JS --%>
+  (function () {<%-- Hàm tự chạy: đồng bộ cookie ngôn ngữ --%>
+    // i18n.js (Module 1) dịch theo cookie "lang": đặt cookie đúng ngôn ngữ trang để nó không dịch ngược màn bếp
+    var lang = (document.documentElement.lang || 'en').indexOf('vi') === 0 ? 'vi' : 'en';<%-- Ngôn ngữ trang --%>
+    ['lang', 'gh_lang'].forEach(function (n) { document.cookie = n + '=' + lang + '; path=/; max-age=31536000; SameSite=Lax'; });<%-- Ghi cookie lang và gh_lang --%>
+    try { localStorage.setItem('gh_lang', lang); } catch (e) {}<%-- Ghi localStorage --%>
+    // i18n.js (Module 1) viết lại mọi liên kết có ?lang= thành ngôn ngữ ĐANG hiển thị (nút EN/VIE sẽ trỏ về chính trang này) và gắn sự kiện
+    // chặn cú bấm vào [data-lang-switch]. Nút của M4 đổi ngôn ngữ qua máy chủ: data-lang-switch giúp bỏ khỏi việc viết lại liên kết,
+    // đánh dấu "đã gắn" để i18n.js không chặn cú bấm.
+    document.querySelectorAll('.fnb-langbtn').forEach(function (el) { el.__gh_switcher_bound = true; });<%-- Đánh dấu nút EN/VIE đã xử lý để i18n.js không chặn --%>
+  })();
+  (function () {<%-- Hàm tự chạy: hiện ngày hôm nay --%>
+    // Ngày hôm nay như sidebar Lễ tân: chip ngắn ở thanh trên, ngày đầy đủ trong thẻ "Cơ sở"
+    var now = new Date(), loc = document.documentElement.lang === 'vi' ? 'vi-VN' : 'en-GB';<%-- Ngày hiện tại và ngôn ngữ định dạng --%>
+    var long = now.toLocaleDateString(loc, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});<%-- Ngày đầy đủ --%>
+    var short = now.toLocaleDateString(loc, {day: 'numeric', month: 'short', year: 'numeric'});<%-- Ngày ngắn --%>
+    document.querySelectorAll('[data-fnb-today]').forEach(function (el) { el.textContent = long.charAt(0).toUpperCase() + long.slice(1); });<%-- Ghi ngày đầy đủ vào data-fnb-today --%>
+    document.querySelectorAll('[data-fnb-today-short]').forEach(function (el) { el.textContent = short; });<%-- Ghi ngày ngắn vào chip --%>
+  })();
+  (function () {<%-- Hàm tự chạy: giữ vị trí cuộn khi đổi ngày trên màn bếp --%>
+    // Màn bếp: đổi ngày (‹ hôm trước · hôm sau ›, Về hôm nay, chọn ngày) chuyển ngay, không hiệu ứng,
+    // và giữ nguyên chỗ đang cuộn. Lưu vị trí cuộn trước khi đi, đặt lại trước khi trang mới hiện ra.
+    var root = document.documentElement, KEY = 'fnbStaffScroll';<%-- Thẻ <html> và khoá lưu --%>
+    root.classList.add('fnb-staff-root');   // CSS: tắt hiệu ứng chuyển trang trong khu bếp<%-- Thêm class: tắt hiệu ứng chuyển trang trong khu bếp --%>
+    function remember() {<%-- Hàm lưu vị trí cuộn --%>
+      try { sessionStorage.setItem(KEY, JSON.stringify({ y: window.scrollY, t: Date.now() })); } catch (e) {}<%-- Lưu {y, thời điểm} vào sessionStorage --%>
+    }
+    function restore(done) {<%-- Hàm khôi phục vị trí cuộn --%>
+      var raw = null;<%-- Biến tạm --%>
+      try { raw = sessionStorage.getItem(KEY); if (done) { sessionStorage.removeItem(KEY); } } catch (e) {}<%-- Đọc (và xoá nếu done) --%>
+      if (!raw) { return; }<%-- Không có thì thôi --%>
+      try { var s = JSON.parse(raw); if (Date.now() - s.t < 10000) { window.scrollTo(0, s.y); } } catch (e) {}<%-- Lưu trong 10 giây gần đây thì cuộn tới --%>
+    }
+    document.addEventListener('click', function (e) {<%-- Bấm nút ngày / làm mới → lưu vị trí --%>
+      if (e.target.closest && e.target.closest('.fnb-daybar a, [data-fnb-refresh], [data-fnb-keep-scroll]')) { remember(); }<%-- … --%>
+    }, true);
+    document.addEventListener('submit', function (e) {<%-- Gửi form chọn ngày → lưu --%>
+      if (e.target.closest && e.target.closest('.fnb-daybar')) { remember(); }<%-- … --%>
+    }, true);
+    document.addEventListener('change', function (e) {<%-- Đổi ô ngày → lưu --%>
+      if (e.target.closest && e.target.closest('.fnb-daybar__input')) { remember(); }<%-- … --%>
+    }, true);
+    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }<%-- Tự quản lý vị trí cuộn --%>
+    window.addEventListener('pagereveal', function () { restore(false); });<%-- Trang mới hiện → khôi phục --%>
+    document.addEventListener('DOMContentLoaded', function () { restore(false); });<%-- DOM sẵn sàng → khôi phục --%>
+    window.addEventListener('load', function () { restore(true); });<%-- Tải xong → khôi phục lần cuối và xoá --%>
+  })();
+</script>

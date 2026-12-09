@@ -1,0 +1,38 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · UC19 · thanh tình trạng món cho khách: Đã đặt → Đang chuẩn bị → Sẵn sàng phục vụ → Đã phục vụ.
+     Trước khi include đặt: trackCode (mã đơn, vd. MO-27) và trackStatus (order_status trong DB).
+     fnb.js hỏi lại server định kỳ và tự chuyển sang bước mới khi bếp bấm đổi trạng thái (không tải lại trang).
+     Chef nấu xong → "Sẵn sàng"; F&B Staff giao món cho khách → "Đã mang tới" (bước cuối, khách không cần bấm gì). --%>
+<%-- [HIỆU ỨNG #13] : THANH TRẠNG THÁI ĐƠN (Đã đặt → Đang chuẩn bị → Sẵn sàng → Đã mang tới) + chấm nhấp nháy + nháy
+     viền khi bếp đổi trạng thái
+     TỪ KHÓA TÌM: trạng thái đơn, theo dõi đơn, thanh tiến trình, Đã đặt, Đang chuẩn bị, Sẵn sàng, Đã mang tới,
+         fnb-track, fnbLive, fnbTrackFlash, is-updated, refreshStatus
+     THẤY GÌ: 4 chấm nối bằng đường kẻ. Bước hiện tại có chấm đặc + vòng sáng; bước đã qua tô xanh ô-liu và có dấu
+         ✓; dòng chữ gợi ý ở dưới (fnb-track__hint) đổi theo bước.
+     TRANG HIỂN THỊ: /fnb/meals/confirmation (file meal-order-confirmation.jsp, include ở 2 chỗ: món trong gói và
+         món gọi thêm).
+     CÁCH HOẠT ĐỘNG: (1) JSP tính trackStep 1–4 từ order_status (Ordered=1, Preparing=2, Ready for Delivery=3,
+         Delivered/Returned=4) rồi vẽ class is-done / is-current; (2) fnb.js hàm refreshStatus (tìm "function
+         refreshStatus") cứ vài giây tải lại trang ngầm, nếu bếp đã đổi trạng thái thì thay thanh theo dõi, KHÔNG tải
+         lại trang; (3) ô vừa đổi được gắn class is-updated → CSS fnbTrackFlash nháy viền vàng 1,6 giây.
+     CSS: web/css/fnb.css, tìm "fnb-track" (khoảng dòng 2015–2079): chấm .fnb-track__dot, đường nối ::before, vòng
+         sáng bước hiện tại, @keyframes fnbTrackFlash; chấm xanh nhấp nháy "Tình trạng món tự cập nhật" là
+         .fnb-track__pulse (fnbLive).
+     TRẠNG THÁI ĐỔI Ở ĐÂU: bếp bấm nút ở màn Chef → servlet UpdateMealOrderStatusServlet (POST
+         /fnb/chef/order-status) ghi DB → khách thấy bước đổi. --%>
+<c:set var="trackKey" value="${fn:toLowerCase(fn:trim(trackStatus))}"/><%-- Chuẩn hoá trạng thái về chữ thường --%>
+<c:set var="trackStep" value="${trackKey == 'delivered' or trackKey == 'returned' ? 4 : (trackKey == 'ready for delivery' ? 3 : (trackKey == 'preparing' ? 2 : 1))}"/><%-- Tính bước 1–4 từ trạng thái --%>
+<c:set var="trackHint" value="${trackKey == 'cancelled' ? 'cancelled' : (trackKey == 'returned' ? 'returned' : (trackStep == 4 ? 'served' : (trackStep == 3 ? 'ready' : (trackStep == 2 ? 'preparing' : 'ordered'))))}"/><%-- Chọn câu gợi ý theo trạng thái --%>
+<div class="fnb-track ${trackKey == 'cancelled' ? 'is-cancelled' : ''} ${trackKey == 'returned' ? 'is-returned' : ''} ${trackStep == 4 and trackKey != 'returned' ? 'is-complete' : ''}" data-track="${fn:escapeXml(trackCode)}" data-step="${trackKey == 'cancelled' ? 0 : trackStep}" data-state="${fn:escapeXml(trackKey)}">
+<%-- Khung thanh theo dõi trạng thái món; data-track là mã đơn để fnb.js tìm và cập nhật --%>
+  <ol class="fnb-track__steps" aria-label="<fmt:message key='track.label'/>"><%-- Danh sách 4 bước --%>
+    <c:forEach var="trackName" items="ordered,preparing,ready,served" varStatus="ts"><%-- Lặp qua 4 bước --%>
+      <li class="${ts.count < trackStep or trackStep == 4 ? 'is-done' : ''} ${ts.count == trackStep ? 'is-current' : ''}" ${ts.count == trackStep ? 'aria-current="step"' : ''}><%-- Bước đã qua is-done, bước hiện tại is-current --%>
+        <span class="fnb-track__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><%-- Chấm (có dấu ✓) --%>
+        <%-- Món bị trả lại: bước cuối đổi nhãn "Đã mang tới" → "Đã trả lại" để khách thấy đúng trạng thái --%>
+        <span class="fnb-track__label"><fmt:message key="track.${trackName == 'served' and trackKey == 'returned' ? 'returned' : trackName}"/></span><%-- Tên bước đã dịch --%>
+      </li>
+    </c:forEach>
+  </ol>
+  <p class="fnb-track__hint"><fmt:message key="track.hint.${trackHint}"/><%-- VI: Bếp đã nhận đơn và sẽ bắt đầu nấu gần giờ phục vụ. | Bếp đang chuẩn bị món của bạn. | Bếp đã nấu xong, món sắp được mang tới biệt thự của bạn. | Món đã được mang tới biệt thự của bạn. Chúc bạn ngon miệng! | Đơn này đã huỷ. | Món này đã được trả lại. --%></p>
+</div>

@@ -1,0 +1,252 @@
+@startuml WF03_Spa_Therapy_Scheduling
+
+' ============================================================
+' WF03: Spa & Therapy Session Lifecycle
+' Covers: UC11, UC12, UC13, UC14, UC15
+' Level: Requirements Analysis (System & Actors)
+' ============================================================
+
+skinparam backgroundColor #F0F8FF
+skinparam shadowing true
+skinparam roundCorner 12
+
+skinparam activity {
+    BackgroundColor #BBDEFB
+    BorderColor #1565C0
+    FontColor #0D47A1
+    FontSize 12
+    FontName Inter
+}
+
+skinparam arrow {
+    Color #1565C0
+    FontColor #0D47A1
+    FontSize 10
+}
+
+skinparam note {
+    BackgroundColor #E3F2FD
+    BorderColor #42A5F5
+    FontColor #0D47A1
+}
+
+skinparam partition {
+    BackgroundColor #E8EAF6
+    BorderColor #3F51B5
+    FontColor #1A237E
+}
+
+title <size:18><b><color:#0D47A1>WF03: Spa & Therapy Session Lifecycle</color></b></size>\n<size:12><color:#1565C0>Covers: UC11 (Schedule) · UC12 (Auto-Find 2D) · UC13 (Therapist View) · UC14 (Mark Status) · UC15 (Extra Spa)</color></size>
+
+|#E3F2FD| **Guest** |
+|#BBDEFB| **System** |
+|#C8E6C9| **Receptionist** |
+|#FFECB3| **Spa Therapist** |
+
+' === SCHEDULE SPA SESSION (UC11 + UC12) ===
+
+partition "**Đặt lịch Spa / Trị liệu (UC11 + UC12)**" #E8EAF6 {
+
+    |**Guest**|
+    start
+    :1. Truy cập "Đặt lịch Spa"\n(đã checked-in và\ncó gói bao gồm spa);
+
+    |**System**|
+    :2. Hiển thị các loại\ntrị liệu có trong gói\n(Hot Stone, Aromatherapy...);
+
+    |**Guest**|
+    :3. Chọn loại trị liệu;
+
+    |**System**|
+    :4. Hiển thị bộ chọn ngày;
+
+    |**Guest**|
+    :5. Chọn ngày mong muốn;
+
+    |**System**|
+    note right
+      **UC12: Auto-Find 2D**
+      (BR-01: 2D Double-
+      Booking Prevention)
+    end note
+
+    :6. [UC12] Truy vấn tất cả\nTherapist có chứng chỉ\ncho loại trị liệu này;
+
+    :7. [UC12] Lọc Therapist\ntheo lịch trống\n(không bị booked tại time slot);
+
+    :8. [UC12] Truy vấn tất cả\nTreatment Room phù hợp\nvới loại trị liệu;
+
+    :9. [UC12] Lọc Room\ntheo tình trạng trống\n(không bị booked tại time slot);
+
+    :10. [UC12] Cross-match:\nTìm tổ hợp (Therapist, Room)\nCẢ HAI đều trống đồng thời;
+
+    if (Có tổ hợp khả dụng?) then (Không)
+
+        if (Nguyên nhân?) then (Không có Therapist)
+            :EF12-1. "Không có therapist\nkhả dụng cho time slot này";
+        else (Không có Room)
+            :EF12-2. "Không có phòng\ntrị liệu khả dụng";
+        endif
+
+        :AF11-1. Gợi ý các ngày\ncó slot trống tiếp theo;
+        |**Guest**|
+        :Chọn ngày khác;
+        detach
+
+    else (Có)
+    endif
+
+    :11. Hiển thị danh sách\ntime slots khả dụng\nvới tên Therapist;
+
+    |**Guest**|
+    :12. Chọn time slot\nmong muốn;
+
+    :13. Xác nhận đặt lịch;
+
+    |**System**|
+    :14. Thực hiện Database Transaction:\nLock đồng thời\nTherapist + Treatment Room\n(atomic operation);
+
+    if (Race condition —\nSlot vừa bị book?) then (Xung đột)
+        :EF11-1. "Slot vừa được\nđặt. Vui lòng chọn\nslot khác";
+        |**Guest**|
+        :Quay lại bước 5;
+        detach
+    else (Thành công)
+    endif
+
+    if (Còn session credit?) then (Hết)
+        :EF11-2. "Bạn đã dùng hết\nspa sessions trong gói.\nLiên hệ lễ tân để\nđặt thêm";
+        stop
+    else (Còn)
+    endif
+
+    :15. Tạo SPA_SESSION record\n(Status = "Scheduled");
+
+    :16. Thêm vào Itinerary\ncủa khách và lịch\ncủa Therapist;
+
+    note right
+      **UC11 + UC12 hoàn thành**
+      Session đã được đặt
+      Therapist + Room locked
+    end note
+}
+
+' === THERAPIST DAILY SCHEDULE (UC13) ===
+
+partition "**Therapist xem Lịch & Hồ sơ sức khỏe (UC13)**" #E8EAF6 {
+
+    |**Spa Therapist**|
+    :17. Mở "Lịch làm việc\nhôm nay";
+
+    |**System**|
+    :18. Hiển thị danh sách\ncác sessions hôm nay:\n• Thời gian\n• Tên khách\n• Loại trị liệu\n• Số phòng;
+
+    |**Spa Therapist**|
+    :19. Chọn một session\nđể xem chi tiết khách;
+
+    |**System**|
+    :20. Truy xuất hồ sơ\nsức khỏe của khách;
+
+    :21. [BR-03 — RBAC] Lọc:\n✅ Hiển thị: đau lưng,\n   chấn thương, tình trạng\n   thể chất\n❌ Ẩn: dị ứng thực phẩm,\n   chế độ ăn kiêng;
+
+    if (Khách có hồ sơ\nsức khỏe?) then (Chưa điền)
+        :EF13-1. "Khách chưa cung cấp\nthông tin sức khỏe";
+    else (Đã có)
+        :22. Hiển thị health notes\nđã lọc RBAC cho\nTherapist xem trước\nbuổi trị liệu;
+    endif
+
+    note right
+      **UC13 hoàn thành**
+      BR-03: Data Minimization
+      Therapist chỉ xem
+      physical treatment data
+    end note
+}
+
+' === MARK SESSION STATUS (UC14) ===
+
+partition "**Cập nhật trạng thái Session (UC14)**" #E8EAF6 {
+
+    |**Spa Therapist**|
+    :23. Sau buổi trị liệu,\nmở danh sách sessions\n(Status = "Scheduled");
+
+    :24. Chọn session vừa kết thúc;
+
+    |**System**|
+    :25. Hiển thị tùy chọn:\n• "Hoàn thành" (Completed)\n• "Vắng mặt" (No-Show);
+
+    |**Spa Therapist**|
+    if (Khách có đến?) then (Vắng mặt)
+        :26a. Chọn "No-Show";
+        |**System**|
+        :27a. Ghi nhận No-Show\n(session credit không hoàn)\nThông báo cho khách;
+    else (Có đến)
+        :26b. Chọn "Completed";
+        |**System**|
+        :27b. Cập nhật trạng thái\n= "Completed"\nGhi nhận thời gian hoàn thành;
+    endif
+
+    :28. Giải phóng Treatment Room\nvà slot Therapist;
+
+    note right
+      **UC14 hoàn thành**
+      Room + Therapist slot
+      được giải phóng
+    end note
+}
+
+' === EXTRA SPA BOOKING BY RECEPTIONIST (UC15) ===
+
+partition "**Đặt Spa ngoài gói — Receptionist (UC15)**" #E8EAF6 {
+
+    |**Receptionist**|
+    :29. Tìm kiếm khách\nđang checked-in;
+
+    |**System**|
+    :30. Hiển thị chi tiết\nbooking của khách;
+
+    |**Receptionist**|
+    :31. Chọn "Đặt Spa thêm";
+
+    |**System**|
+    :32. Hiển thị danh sách\ndịch vụ spa với giá;
+
+    |**Receptionist**|
+    :33. Chọn dịch vụ,\nngày và giờ;
+
+    |**System**|
+    :34. Chạy UC12 (Auto-Find)\nđể tìm slot khả dụng;
+
+    |**Receptionist**|
+    :35. Xác nhận đặt lịch;
+
+    |**System**|
+    :36. Tạo SPA_SESSION\n(is_extra = 1);
+
+    :37. Thêm chi phí vào\nVilla Folio\n(FOLIO_LINE_ITEM,\ncharge_type =\n"Extra Spa Session");
+
+    :38. Cập nhật Itinerary khách\nvà lịch Therapist;
+
+    note right
+      **UC15 hoàn thành**
+      Extra charge → Folio
+      để tổng hợp khi checkout
+    end note
+}
+
+stop
+
+legend right
+  |= Màu |= Vai trò |
+  | <#E3F2FD> | Guest (Khách hàng) |
+  | <#BBDEFB> | System (Hệ thống) |
+  | <#C8E6C9> | Receptionist (Lễ tân) |
+  | <#FFECB3> | Spa Therapist (Trị liệu viên) |
+  |= BR |= Business Rule |
+  | BR-01 | 2D Double-Booking Prevention |
+  | BR-03 | Data Minimization (RBAC) |
+end legend
+
+footer <size:10><color:#1565C0>WF03 — FA26-ISP392-IS2005-G4 | The Grand Haven | Generated: 2026-09-21</color></size>
+
+@enduml

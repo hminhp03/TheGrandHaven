@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Module 4 · hàm EL hiển thị song ngữ EN/VI (com.grandhaven.util.FnbI18nUtil). Dùng: <%@ taglib prefix="gh" uri="/WEB-INF/fnb.tld" %> -->
+<taglib xmlns="https://jakarta.ee/xml/ns/jakartaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-jsptaglibrary_3_0.xsd"
+        version="3.0">
+  <description>The Grand Haven · Module 4 bilingual display helpers</description>
+  <tlib-version>1.0</tlib-version>
+  <short-name>gh</short-name>
+  <uri>/WEB-INF/fnb.tld</uri>
+
+  <function>
+    <name>longDate</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String longDate(java.time.LocalDate, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>longDateIso</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String longDateIso(java.lang.String, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>dayOfWeek</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String dayOfWeek(java.lang.String, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>stayRange</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String stayRange(com.grandhaven.dto.response.ActiveStay, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>time</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String time(java.time.LocalTime, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>clock</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String clock(java.time.LocalDateTime, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>dateTime</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String dateTime(java.time.LocalDateTime, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>meal</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String meal(java.lang.String, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>status</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String status(java.lang.String, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>blockReason</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String blockReason(com.grandhaven.dto.response.MenuChoice, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>companionReason</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String companionReason(com.grandhaven.dto.response.MenuChoice, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>allergens</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String allergens(java.lang.String, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>category</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String category(java.lang.String, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>mealPlan</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String mealPlan(java.lang.String, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>dish</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String dish(java.lang.String, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>dishDesc</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String dishDesc(java.lang.String, java.lang.String, java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>dishSlug</name>
+    <function-class>com.grandhaven.util.FnbI18nUtil</function-class>
+    <function-signature>java.lang.String dishSlug(java.lang.String)</function-signature>
+  </function>
+  <function>
+    <name>dishImage</name>
+    <function-class>com.grandhaven.util.DishImages</function-class>
+    <function-signature>java.lang.String image(java.util.Map, java.lang.String)</function-signature>
+  </function>
+</taglib>

@@ -1,0 +1,53 @@
+/* Module 5: Guest folio, scoped to preserve shared portal navigation. */
+.folio-page { background: #f8f7f3; }
+.guest-folio { max-width: 1180px; margin: 0 auto; padding: 54px 28px 44px; color: #30392e; font: 400 14px/1.7 'Inter', 'Segoe UI', Arial, sans-serif; }
+.folio-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 38px; }
+.guest-folio .folio-eyebrow { margin: 0 0 10px; font-size: 10px; font-weight: 600; letter-spacing: 2px; color: #8a7955; }
+.guest-folio h1 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 38px; font-weight: 400; line-height: 1.3; letter-spacing: -1px; }
+.guest-folio .folio-intro { margin: 12px 0 0; color: #777b70; font-size: 14px; }
+.folio-page .folio-button { display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 46px; padding: 12px 22px; border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none; transition: background-color .2s, box-shadow .2s; }
+.folio-page .folio-button-primary { color: #fff; background: #414b3b; border: 1px solid #414b3b; }
+.folio-page .folio-button-primary:hover { background: #30392b; box-shadow: 0 4px 14px rgba(65,75,59,.14); }
+.folio-page .folio-button-secondary { color: #4d5744; background: transparent; border: 1px solid #d6d9ce; white-space: nowrap; }
+.folio-page .folio-button-secondary:hover { background: #eeeee5; }
+.guest-folio a:focus-visible { outline: 2px solid #8a7955; outline-offset: 4px; }
+.folio-toolbar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid #e2e2d8; }
+.folio-section-label { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 1.4px; font-weight: 600; }
+.folio-count { display: inline-flex; align-items: center; justify-content: center; min-width: 23px; height: 23px; border-radius: 50%; background: #e9ebdf; font-size: 11px; letter-spacing: 0; }
+.folio-toolbar a { font-size: 12px; color: #737866; }
+.folio-toolbar a:hover { text-decoration: underline; }
+.folio-toolbar a span { margin-left: 8px; }
+.folio-card { margin: 24px 0 0; padding: 30px; background: #fff; border: 1px solid #e4e3d9; border-radius: 12px; box-shadow: 0 3px 16px rgba(48,57,46,.02); }
+.guest-folio .folio-empty { text-align: center; padding: 44px 28px 30px; }
+.folio-empty-icon { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin: 0 auto 23px; color: #788163; background: #f0f2e9; border: 1px solid #e5e9db; border-radius: 50%; }
+.guest-folio h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 27px; font-weight: 400; line-height: 1.4; }
+.guest-folio .folio-empty-description { max-width: 530px; margin: 14px auto 23px; font-size: 13px; line-height: 1.9; color: #818578; }
+.folio-steps { display: flex; justify-content: center; align-items: center; gap: 18px; max-width: 620px; margin: 36px auto 0; padding-top: 26px; border-top: 1px solid #efeee7; color: #7f8476; font-size: 11px; }
+.folio-steps b { font-size: 10px; font-weight: 500; color: #a2987b; margin-right: 7px; }
+.folio-step-line { height: 1px; width: 34px; background: #e2e4d9; }
+.folio-stay-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.folio-status { padding: 5px 13px; color: #4e6546; background: #edf2e8; border-radius: 24px; font-size: 11px; }
+.folio-card > p { color: #7b8074; font-size: 12px; }
+.folio-table-wrap { overflow-x: auto; }
+.guest-folio table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.guest-folio caption { text-align: left; font-weight: 600; font-size: 14px; color: #3c4736; padding: 22px 0 14px; }
+.guest-folio th { color: #7b806f; background: #f6f7f1; font-weight: 500; font-size: 11px; }
+.guest-folio th, .guest-folio td { padding: 14px 16px; border-bottom: 1px solid #eeeee5; text-align: left; }
+.guest-folio th:last-child, .guest-folio td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.folio-totals { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin: 25px 0; padding: 24px; background: #f8f8f2; border: 1px solid #eeeee4; border-radius: 8px; font-size: 13px; }
+.folio-totals dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.folio-totals dt:last-of-type, .folio-totals dd:last-of-type { padding-top: 16px; border-top: 1px solid #dedfd2; font-weight: 600; color: #414d37; }
+.folio-notice { padding: 20px; background: #fff0ed; border-radius: 8px; }
+.folio-footer { max-width: 1124px; margin: 0 auto 30px; padding: 0 28px; color: #989b8e; font: 400 10px/1.8 'Inter', 'Segoe UI', Arial, sans-serif; text-align: center; letter-spacing: .4px; }
+.folio-footer span { margin: 0 10px; }
+@media (max-width: 600px) {
+    .guest-folio { padding: 32px 16px; }
+    .folio-heading { align-items: flex-start; flex-direction: column; gap: 20px; margin-bottom: 28px; }
+    .guest-folio h1 { font-size: 30px; }
+    .guest-folio h2 { font-size: 23px; }
+    .folio-card, .guest-folio .folio-empty { padding: 24px 18px; }
+    .folio-steps { flex-wrap: wrap; gap: 10px; }
+    .folio-step-line { width: 15px; }
+    .folio-stay-heading { align-items: flex-start; flex-direction: column; }
+    .folio-totals { padding: 16px; gap: 10px; font-size: 12px; }
+}

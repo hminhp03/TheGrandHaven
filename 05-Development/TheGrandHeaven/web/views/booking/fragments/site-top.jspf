@@ -1,0 +1,27 @@
+<%-- Header dùng chung cho trang tài khoản khách và lễ tân; sessionScope.role quyết định nhóm liên kết hiển thị. --%>
+<header class="bk-header">
+    <div class="bk-nav">
+        <a class="bk-wordmark" href="${pageContext.request.contextPath}/">
+            <span class="bk-wordmark-name">The Grand Haven</span>
+            <span class="bk-wordmark-sub">Private island retreat</span>
+        </a>
+        <nav class="st-nav" aria-label="Main">
+            <c:choose>
+                <c:when test="${sessionScope.role == 'Receptionist' or sessionScope.role == 'Admin'}">
+                    <a href="${pageContext.request.contextPath}/reception/dashboard">Dashboard</a>
+                    <a href="${pageContext.request.contextPath}/reception/arrivals">Arrivals</a>
+                    <a href="${pageContext.request.contextPath}/reception/arrivals?step=assignment">Villa assignment</a>
+                    <a href="${pageContext.request.contextPath}/reception/villas">Villas</a>
+                    <span class="st-nav-disabled" aria-disabled="true"
+                          title="Checkout and invoicing are handled by Module 5">Checkout &amp; invoice</span>
+                </c:when>
+                <c:otherwise>
+                    <a href="${pageContext.request.contextPath}/dashboard">Dashboard</a>
+                    <a href="${pageContext.request.contextPath}/my-bookings">My bookings</a>
+                    <a href="${pageContext.request.contextPath}/booking/new">Book a stay</a>
+                </c:otherwise>
+            </c:choose>
+            <a href="${pageContext.request.contextPath}/auth/logout">Log out</a>
+        </nav>
+    </div>
+</header>

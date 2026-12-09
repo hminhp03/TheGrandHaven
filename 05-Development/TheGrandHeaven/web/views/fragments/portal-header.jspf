@@ -1,0 +1,61 @@
+<%-- Guest portal header (figma 17): top navigation + the portal tab bar.
+     Set page-scope portalActive (overview|profile|bookings) before including. Needs the JSTL core taglib. --%>
+<c:set var="currentLang" value="${empty sessionScope.lang ? 'en' : sessionScope.lang}" scope="request"/>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/portal.css">
+<%-- All guest pages use the same shared short transition. --%>
+<%@ include file="/views/fragments/site-motion.jspf" %>
+<header class="pt-top">
+    <a class="pt-logo" href="${pageContext.request.contextPath}/">
+        <span class="pt-brand">The Grand Haven</span>
+        <span class="pt-brand-sub">PRIVATE ISLAND RETREAT</span>
+    </a>
+    <ul class="pt-menu">
+        <li><a href="${pageContext.request.contextPath}/" data-i18n="nav.home">Home</a></li>
+        <li><a href="${pageContext.request.contextPath}/villas" data-i18n="nav.villas">Villas</a></li>
+        <li><a href="${pageContext.request.contextPath}/dining" data-i18n="nav.dining">Dining</a></li>
+        <li><a href="${pageContext.request.contextPath}/spa" data-i18n="nav.spa">Spa</a></li>
+        <li><a href="${pageContext.request.contextPath}/packages" data-i18n="nav.experiences">Experiences</a></li>
+    </ul>
+    <div class="pt-user">
+        <c:if test="${sessionScope.role ne 'Guest' and sessionScope.role ne 'GUEST'}"><span class="pt-bell" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#716C50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span></c:if>
+        <div class="pt-profile" tabindex="0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B211D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Hello, <c:out value="${not empty sessionScope.user.fullName ? sessionScope.user.fullName : 'Guest'}"/></span>
+            <div class="pt-dropdown">
+                <a href="${pageContext.request.contextPath}/account/settings"><svg class="pt-settings-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>My Account</span><svg class="pt-account-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+                <a class="pt-logout" href="${pageContext.request.contextPath}/auth/logout"><svg class="pt-logout-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="m13 17 5-5-5-5"/><path d="M18 12H9"/></svg><span>Log Out</span></a>
+            </div>
+        </div>
+        <span class="pt-lang" data-lang-toggle><span data-i18n="nav.lang_toggle">${currentLang == 'vi' ? 'EN' : 'VIE'}</span></span>
+    </div>
+</header>
+<nav class="pt-sub" aria-label="My account">
+    <ul>
+        <c:choose>
+            <c:when test="${sessionScope.role eq 'Receptionist' or sessionScope.user.role eq 'Receptionist'}">
+                <li><a href="${pageContext.request.contextPath}/reception/dashboard">Reception dashboard</a></li>
+                <li><a href="${pageContext.request.contextPath}/reception/arrivals">Arrivals &amp; check-in</a></li>
+                <li><a href="${pageContext.request.contextPath}/reception/bookings">Bookings</a></li>
+                <li><a href="${pageContext.request.contextPath}/reception/villas">Villa status</a></li>
+                <li><a href="${pageContext.request.contextPath}/reception/checkout/invoice">Checkout &amp; invoice</a></li>
+                <li class="${portalActive == 'profile' ? 'is-active' : ''}"><a href="${pageContext.request.contextPath}/account/settings">Profile</a></li>
+            </c:when>
+            <%-- Other staff roles (Admin, Housekeeper, Chef, Spa Therapist): never show the guest menu (My Bookings,
+                 Dining, Folio...); those pages answer 403 for staff. /dashboard redirects to the role's own start page. --%>
+            <c:when test="${not empty sessionScope.role and sessionScope.role ne 'Guest' and sessionScope.role ne 'GUEST' and sessionScope.role ne 'guest'}">
+                <li><a href="${pageContext.request.contextPath}/dashboard">My dashboard</a></li>
+                <li class="${portalActive == 'profile' ? 'is-active' : ''}"><a href="${pageContext.request.contextPath}/account/settings">Profile</a></li>
+            </c:when>
+            <c:otherwise>
+                <li class="${portalActive == 'overview' ? 'is-active' : ''}"><a href="${pageContext.request.contextPath}/dashboard">Overview</a></li>
+                <li class="${portalActive == 'profile' ? 'is-active' : ''}"><a href="${pageContext.request.contextPath}/account/settings">Profile</a></li>
+                <li class="${portalActive == 'bookings' ? 'is-active' : ''}"><a href="${pageContext.request.contextPath}/my-bookings">My Bookings</a></li>
+                <li class="${portalActive == 'itinerary' ? 'is-active' : ''}"><a href="${pageContext.request.contextPath}/itinerary">Itinerary</a></li>
+                <li class="${portalActive == 'spa' ? 'is-active' : ''}"><a href="${pageContext.request.contextPath}/spa-services">Spa &amp; Therapy</a></li>
+                <li class="${portalActive == 'dining' ? 'is-active' : ''}"><a href="${pageContext.request.contextPath}/fnb/meals">Dining</a></li>
+                <li class="${portalActive == 'folio' ? 'is-active' : ''}"><a href="${pageContext.request.contextPath}/guest/folio">Folio</a></li>
+            </c:otherwise>
+        </c:choose>
+
+    </ul>
+</nav>

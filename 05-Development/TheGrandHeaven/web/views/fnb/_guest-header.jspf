@@ -1,0 +1,139 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · thanh điều hướng khách — giống hệt header chung của nhóm (portal-header.jspf + portal.css):
+     top-nav 84px, chuông, menu tài khoản, sub-nav 56px canh giữa, nút đổi ngôn ngữ dạng chữ VI/EN.
+     Trước khi include, trang đặt: fnbStep = select | confirm | alacarte --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/><%-- Biến ctx --%>
+<c:set var="fnbOtherLang" value="${L == 'vi' ? 'en' : 'vi'}"/><%-- Ngôn ngữ còn lại (để làm nút đổi) --%>
+<c:set var="fnbHere" value="${requestScope['jakarta.servlet.forward.servlet_path']}"/><%-- Đường dẫn gốc nếu trang được forward (vd. /fnb/meals) --%>
+<c:url var="fnbLangHref" value="${empty fnbHere ? pageContext.request.servletPath : fnbHere}"><%-- Địa chỉ nút EN/VIE: chính trang này… --%>
+  <c:if test="${not empty param.date}"><c:param name="date" value="${param.date}"/></c:if><%-- …giữ date --%>
+  <c:if test="${not empty param.serveWith}"><c:param name="serveWith" value="${param.serveWith}"/></c:if><%-- …giữ serveWith --%>
+  <c:param name="lang" value="${fnbOtherLang}"/><%-- …thêm lang = ngôn ngữ còn lại --%>
+</c:url><%-- Hết c:url --%>
+<%-- [HÀNH VI JS] LINK ẩn "Bỏ qua, đến nội dung chính" (chỉ hiện khi bấm phím Tab, dành cho người dùng bàn phím)
+     → Đích            : neo #fnb-content trong CÙNG trang = thẻ <main id="fnb-content"> của trang đang xem (vd
+         meal-selection.jsp dòng 31). Không gọi server.
+     → Chứng minh      : bấm nút → giao diện đổi ngay, thanh địa chỉ KHÔNG đổi. F12 > Network: không có request
+         mới. Mở code theo dòng "Xử lý" ở trên. --%>
+<%-- BoQua-1 → #fnb-content --%><a class="fnb-skip" href="#fnb-content"><fmt:message key="nav.skip"/><%-- VI: Bỏ qua, đến nội dung chính --%></a>
+<header class="fnb-topnav"><%-- Thanh menu trên cùng --%>
+  <%-- [ĐIỀU HƯỚNG] LINK menu "logo → Tổng quan" (trang của module khác)
+       → Đích            : GET /dashboard
+       → Servlet xử lý   : dashboard/DashboardServlet.java (forward /views/dashboard.jsp)
+       → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /dashboard ; F12 > Network thấy GET Status 200
+           (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- Logo-1 → DashboardServlet.java dòng 25 --%>  <a class="fnb-logo" href="${ctx}/dashboard"><%-- Logo → /dashboard --%>
+    <span class="fnb-logo__name">The Grand Haven</span><%-- Tên khách sạn --%>
+    <span class="fnb-logo__sub"><fmt:message key="brand.tagline"/><%-- VI: Khu nghỉ dưỡng đảo riêng tư --%></span>
+  </a>
+  <ul class="fnb-menu"><%-- Menu chính --%>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Trang chủ" (trang của module khác)
+         → Đích            : GET /
+         → Servlet xử lý   : không có servlet riêng — trang chủ index.jsp
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành / ; F12 > Network thấy GET Status 200
+             (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TrangChu-1 → index.jsp --%>    <li><a href="${ctx}/"><fmt:message key="nav.home"/><%-- VI: Trang chủ --%></a></li>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Biệt thự" (trang của module khác)
+         → Đích            : GET /villas
+         → Servlet xử lý   : booking/BrowseVillaServlet.java
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /villas ; F12 > Network thấy GET Status 200
+             (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- BietThu-1 → BrowseVillaServlet.java dòng 33 --%>    <li><a href="${ctx}/villas"><fmt:message key="nav.villas"/><%-- VI: Biệt thự --%></a></li>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Ẩm thực (menu công khai)" (trang của module khác)
+         → Đích            : GET /dining
+         → Servlet xử lý   : pages/PublicPagesServlet.java → views/pages/dining.jsp
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /dining ; F12 > Network thấy GET Status 200
+             (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- AmThucMenu-1 → PublicPagesServlet.java dòng 20 --%>    <li><a href="${ctx}/dining"><fmt:message key="nav.dining"/><%-- VI: Ẩm thực --%></a></li>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Spa" (trang của module khác)
+         → Đích            : GET /spa
+         → Servlet xử lý   : spa/SpaIntroServlet.java
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /spa ; F12 > Network thấy GET Status 200
+             (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- Spa-1 → SpaIntroServlet.java dòng 37 --%>    <li><a href="${ctx}/spa"><fmt:message key="nav.spa"/><%-- VI: Spa --%></a></li>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Trải nghiệm" (trang của module khác)
+         → Đích            : GET /packages
+         → Servlet xử lý   : booking/BrowsePackageServlet.java
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /packages ; F12 > Network thấy GET Status 200
+             (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TraiNghiem-1 → BrowsePackageServlet.java dòng 35 --%>    <li><a href="${ctx}/packages"><fmt:message key="nav.experiences"/><%-- VI: Trải nghiệm --%></a></li>
+  </ul>
+  <div class="fnb-user"><%-- Khu người dùng --%>
+    <div class="fnb-profile" tabindex="0"><%-- Nút hồ sơ (rê chuột mở menu) --%>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B211D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><%-- Biểu tượng người --%>
+      <span class="fnb-profile__name"><fmt:message key="nav.hello"/><%-- VI: Xin chào --%>, <c:out value="${empty sessionScope.user.fullName ? 'Guest' : sessionScope.user.fullName}"/></span>
+      <div class="fnb-profile__menu"><%-- Menu tài khoản --%>
+        <%-- [ĐIỀU HƯỚNG] LINK menu "biểu tượng cài đặt tài khoản" (trang của module khác)
+             → Đích            : GET /account/settings
+             → Servlet xử lý   : auth/AccountSettingsServlet.java
+             → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /account/settings ; F12 > Network thấy GET
+                 Status 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TaiKhoan-1 → AccountSettingsServlet.java dòng 26 --%>        <a href="${ctx}/account/settings"><svg class="pt-settings-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span><fmt:message key="nav.account"/><%-- VI: Tài khoản của tôi --%></span><svg class="pt-account-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <%-- [ĐIỀU HƯỚNG] LINK đăng xuất (menu hồ sơ)
+             → Đích            : GET /auth/logout
+             → Servlet xử lý   : auth/LogoutServlet.java doGet() dòng 34 (redirect dòng 69–71)
+             → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /auth/logout ; F12 > Network thấy GET Status
+                 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- DangXuat-1 → LogoutServlet.java dòng 28 --%>        <a class="fnb-profile__logout" href="${ctx}/auth/logout"><svg class="pt-logout-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="m13 17 5-5-5-5"/><path d="M18 12H9"/></svg><span><fmt:message key="nav.logout"/><%-- VI: Đăng xuất --%></span></a>
+      </div>
+    </div>
+    <%-- [ĐIỀU HƯỚNG] NÚT gạt ngôn ngữ EN/VI
+         → Đích            : tải lại CHÍNH trang hiện tại kèm ?lang=<vi|en> (c:url fnbLangHref, dòng 8)
+         → Chứng minh      : bấm nút → URL giữ nguyên trang hiện tại, thêm ?lang=vi hoặc ?lang=en; F12 >
+             Network thấy GET Status 200. --%>
+<%-- NgonNgu-1 → fnb.js dòng 315 --%>    <a class="fnb-langswitch ${L == 'vi' ? 'is-vi' : ''}" href="${fn:escapeXml(fnbLangHref)}" data-lang-switch draggable="false"<%-- Nút trượt EN/VIE; fnb.js dòng 315 chặn cú bấm và đổi ngôn ngữ tại chỗ --%>
+       role="switch" aria-checked="${L == 'vi'}" aria-label="English / Tiếng Việt"<%-- Vai trò công tắc cho trình đọc màn hình --%>
+       title="<fmt:message key='nav.langHint'/>"><%-- Chú thích khi rê chuột --%>
+      <span class="fnb-langswitch__knob" aria-hidden="true"></span><%-- Núm trượt --%>
+      <span class="fnb-langswitch__opt" lang="en">EN</span><%-- Chữ EN --%>
+      <span class="fnb-langswitch__opt" lang="vi">VIE</span><%-- Chữ VIE --%>
+    </a>
+  </div>
+</header>
+<nav class="fnb-subnav" aria-label="<fmt:message key='nav.stay'/>"><%-- Menu phụ của khách --%>
+  <ul><%-- Danh sách mục --%>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Tổng quan" (trang của module khác)
+         → Đích            : GET /dashboard
+         → Servlet xử lý   : dashboard/DashboardServlet.java
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /dashboard ; F12 > Network thấy GET Status 200
+             (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TabTongQuan-1 → DashboardServlet.java dòng 25 --%>    <li><a href="${ctx}/dashboard"><fmt:message key="nav.overview"/><%-- VI: Tổng quan --%></a></li>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Hồ sơ" (trang của module khác)
+         → Đích            : GET /account/settings
+         → Servlet xử lý   : auth/AccountSettingsServlet.java
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /account/settings ; F12 > Network thấy GET
+             Status 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TabHoSo-1 → AccountSettingsServlet.java dòng 26 --%>    <li><a href="${ctx}/account/settings"><fmt:message key="nav.profile"/><%-- VI: Hồ sơ --%></a></li>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Đặt phòng của tôi" (trang của module khác)
+         → Đích            : GET /my-bookings
+         → Servlet xử lý   : booking/ViewBookingServlet.java
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /my-bookings ; F12 > Network thấy GET Status 200
+             (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TabDatPhong-1 → ViewBookingServlet.java dòng 30 --%>    <li><a href="${ctx}/my-bookings"><fmt:message key="nav.bookings"/><%-- VI: Đặt phòng của tôi --%></a></li>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Lịch trình" (trang của module khác)
+         → Đích            : GET /itinerary
+         → Servlet xử lý   : booking/ItineraryServlet.java
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /itinerary ; F12 > Network thấy GET Status 200
+             (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TabLichTrinh-1 → ItineraryServlet.java dòng 40 --%>    <li><a href="${ctx}/itinerary"><fmt:message key="nav.itinerary"/><%-- VI: Lịch trình --%></a></li>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Trị liệu spa" (trang của module khác)
+         → Đích            : GET /spa-services
+         → Servlet xử lý   : spa/SpaCatalogServlet.java
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /spa-services ; F12 > Network thấy GET Status
+             200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TabSpa-1 → SpaCatalogServlet.java dòng 47 --%>    <li><a href="${ctx}/spa-services"><fmt:message key="nav.spaTherapy"/><%-- VI: Spa &amp; Trị liệu --%></a></li>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Ẩm thực" (mục đang chọn của Module 4)
+         → Đích            : GET /fnb/meals
+         → Servlet xử lý   : PreselectMealServlet.java doGet() dòng 108 để mở trang chọn món hoặc trang xác nhận
+         → Trang hiển thị : meal-selection.jsp (VIEW_SELECTION dòng 64, forward dòng 284)
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /fnb/meals ; F12 > Network thấy GET Status 200
+             (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TabAmThuc-1 → fnb.js dòng 1158 --%>    <li class="is-active"><a href="${ctx}/fnb/meals" aria-current="page"><fmt:message key="nav.dining"/><%-- VI: Ẩm thực --%></a></li>
+    <%-- [ĐIỀU HƯỚNG] LINK menu "Hoá đơn" (trang của module khác)
+         → Đích            : GET /guest/folio
+         → Servlet xử lý   : checkout/GuestFolioServlet.java
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /guest/folio ; F12 > Network thấy GET Status 200
+             (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- TabHoaDon-1 → GuestFolioServlet.java dòng 20 --%>    <li><a href="${ctx}/guest/folio"><fmt:message key="nav.folio"/><%-- VI: Hóa đơn & Chi phí --%></a></li>
+  </ul>
+</nav>

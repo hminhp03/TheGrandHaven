@@ -1,0 +1,630 @@
+<mxfile host="Electron">
+  <diagram name="Context Diagram (DFD Level 0)" id="ctx_diagram">
+    <mxGraphModel dx="1707" dy="1374" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1600" background="#fafafa" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#B2DFDB;strokeColor=#00897B;strokeWidth=2;fontSize=11;verticalAlign=middle;fontColor=#000000;align=center;" value="&lt;b style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;THE GRAND HAVEN RETREAT RESORT &amp;amp; SPA&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="430" width="540" x="710" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="guest" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;strokeWidth=2;fontSize=12;fontColor=#000000;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;GUEST&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="250" x="260" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="chef" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;strokeWidth=2;fontSize=12;fontColor=#000000;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;CHEF / F&amp;amp;B STAFF&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="170" x="280" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="housekeeper" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;strokeWidth=2;fontSize=12;fontColor=#000000;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;HOUSEKEEPING&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="170" x="270" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="maintenance" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;strokeWidth=2;fontSize=12;fontColor=#000000;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;MAINTENANCE STAFF&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="190" x="1560" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="receptionist" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;strokeWidth=2;fontSize=12;fontColor=#000000;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;RECEPTIONIST&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="120" width="180" x="1550" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;strokeWidth=2;fontSize=11;fontColor=#000000;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Payment Gateway&lt;br&gt;&lt;/b&gt;&lt;i&gt;VNPay / Stripe Sandbox&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="1560" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="calendar" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;strokeWidth=2;fontSize=11;fontColor=#000000;" value="&lt;b&gt;CALENDAR &amp;amp; NOTIFICATION&lt;br&gt;&lt;/b&gt;&lt;i&gt;Google Calendar / SendGrid&lt;/i&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="1560" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="police" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;strokeWidth=2;fontSize=11;fontColor=#000000;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;PUBLIC SECURITY&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="870" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="g_in_1" edge="1" parent="1" source="guest" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0;exitDx=0;exitDy=0;fontColor=#000000;exitPerimeter=0;" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Registration Info&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3791" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="940" y="70" />
+            </Array>
+            <mxPoint x="940" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_in_2" edge="1" parent="1" source="guest" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1.004;exitY=0.146;exitDx=0;exitDy=0;fontColor=#000000;entryX=0.37;entryY=0.014;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Health Data &amp;amp; Allergies&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3152" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="910" y="90" />
+            </Array>
+            <mxPoint x="870" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_in_3" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.316;entryY=0.045;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Retreat Package Detail&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3643" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="879" y="110" />
+            </Array>
+            <mxPoint x="510" y="110" as="sourcePoint" />
+            <mxPoint x="880" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_in_4" edge="1" parent="1" source="guest" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.259;entryY=0.07;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1.006;exitY=0.425;exitDx=0;exitDy=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Confirmed Spa &amp;amp; Treatment Schedule&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3493" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="850" y="130" />
+            </Array>
+            <mxPoint x="510" y="60" as="sourcePoint" />
+            <mxPoint x="850" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_in_5" edge="1" parent="1" source="guest" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.167;entryY=0.116;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.721;exitDx=0;exitDy=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Nutritional Menu Request&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3332" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="800" y="170" />
+            </Array>
+            <mxPoint x="510" y="105" as="sourcePoint" />
+            <mxPoint x="800" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_in_6" edge="1" parent="1" source="guest" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.204;entryY=0.093;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1.008;exitY=0.571;exitDx=0;exitDy=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Request for consolidated invoices&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.2992" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="820" y="150" />
+            </Array>
+            <mxPoint x="510" y="80" as="sourcePoint" />
+            <mxPoint x="820" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_in_7" edge="1" parent="1" source="guest" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=1.002;exitY=0.854;exitDx=0;exitDy=0;exitPerimeter=0;" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Request to Confirm Data Deletion&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3392" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="780" y="190" />
+            </Array>
+            <mxPoint x="380" y="110" as="sourcePoint" />
+            <mxPoint x="780" y="373" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_in_8" edge="1" parent="1" source="guest" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=1;exitDx=0;exitDy=0;fontColor=#000000;" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Request to delete data&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3488" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="760" y="210" />
+            </Array>
+            <mxPoint x="760" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_out_1" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.882;entryY=1.013;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.089;exitY=0.209;exitDx=0;exitDy=0;exitPerimeter=0;" target="guest" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Confirm registration&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3198" y="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="670" y="399" />
+              <mxPoint x="480.5" y="399" />
+            </Array>
+            <mxPoint x="760" y="390" as="sourcePoint" />
+            <mxPoint x="360" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_out_2" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.059;exitY=0.26;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.795;entryY=1.003;entryDx=0;entryDy=0;entryPerimeter=0;" target="guest" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Retreat Package Search Results&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3429" y="-1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="458.75" y="420" />
+            </Array>
+            <mxPoint x="270" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_out_3" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.08;exitY=0.32;exitDx=0;exitDy=0;fontColor=#000000;entryX=0.723;entryY=1.008;entryDx=0;entryDy=0;entryPerimeter=0;" target="guest" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Booking Information &amp;amp; Itinerary&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.4162" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="440.75" y="440" />
+            </Array>
+            <mxPoint x="248" y="134" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_out_4" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0.651;entryY=1.008;entryDx=0;entryDy=0;entryPerimeter=0;fontColor=#000000;" target="guest" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Menu filtered by allergy profile&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.2786" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="420" y="460" />
+            </Array>
+            <mxPoint x="720" y="460" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_out_5" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.011;exitY=0.393;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.569;entryY=0.997;entryDx=0;entryDy=0;entryPerimeter=0;" target="guest" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Consolidated invoice&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3529" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="402.25" y="480" />
+            </Array>
+            <mxPoint x="726" y="460" as="sourcePoint" />
+            <mxPoint x="260" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_out_6" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.004;exitY=0.442;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.479;entryY=1.003;entryDx=0;entryDy=0;entryPerimeter=0;" target="guest" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Confirm payment&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3952" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="380" y="500" />
+            </Array>
+            <mxPoint x="190" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_in_1" edge="1" parent="1" source="therapist" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitDx=0;exitDy=0;fontColor=#000000;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Update therapy session status&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="518.25" as="sourcePoint" />
+            <mxPoint x="700" y="525" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_in_2" edge="1" parent="1" source="therapist" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0;entryY=0.547;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Record treatment results&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="529.25" as="sourcePoint" />
+            <mxPoint x="710" y="538" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_in_3" edge="1" parent="1" source="therapist" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.587;entryDx=0;entryDy=0;fontColor=#000000;entryPerimeter=0;startArrow=none;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Update availability (for therapist)&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="560" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_out_1" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.031;exitY=0.674;exitDx=0;exitDy=0;exitPerimeter=0;" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Assigned therapy schedule&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0566" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="600" />
+            </Array>
+            <mxPoint x="700" y="580" as="sourcePoint" />
+            <mxPoint x="380" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_out_2" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.05;exitY=0.719;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.526;entryY=0.986;entryDx=0;entryDy=0;entryPerimeter=0;" target="therapist" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Physical health notes&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0594" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="359.42" y="620" />
+            </Array>
+            <mxPoint x="690" y="620" as="sourcePoint" />
+            <mxPoint x="360" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_out_3" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.389;entryY=0.993;entryDx=0;entryDy=0;entryPerimeter=0;" target="therapist" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Treatment room information&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.0245" as="geometry">
+            <Array as="points">
+              <mxPoint x="336.13" y="640" />
+            </Array>
+            <mxPoint x="750" y="640" as="sourcePoint" />
+            <mxPoint x="50" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_in_1" edge="1" parent="1" source="chef" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=1;exitY=0.364;exitDx=0;exitDy=0;exitPerimeter=0;" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Update dish status&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="780" />
+              <mxPoint x="830" y="740" />
+            </Array>
+            <mxPoint x="200" y="850" as="sourcePoint" />
+            <mxPoint x="830" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_in_2" edge="1" parent="1" source="chef" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0;exitDx=0;exitDy=0;fontColor=#000000;entryX=0.204;entryY=0.907;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Nutritional menu update&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.0303" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="820" y="760" />
+            </Array>
+            <mxPoint x="850" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_in_3" edge="1" parent="1" source="chef" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.241;entryY=0.93;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Confirm meal completion&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="801" />
+            </Array>
+            <mxPoint x="200" y="890" as="sourcePoint" />
+            <mxPoint x="840" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_out_1" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.148;exitY=0.86;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.471;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="chef" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;List of food allergies&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.1018" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="680" />
+            </Array>
+            <mxPoint x="760" y="680" as="sourcePoint" />
+            <mxPoint x="109" y="790" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_out_2" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.317;entryY=0.013;entryDx=0;entryDy=0;exitX=0.113;exitY=0.817;exitDx=0;exitDy=0;exitPerimeter=0;entryPerimeter=0;" target="chef" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Nutritious Meal Order Form&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0369" as="geometry">
+            <Array as="points">
+              <mxPoint x="333.89" y="660" />
+            </Array>
+            <mxPoint x="760" y="660" as="sourcePoint" />
+            <mxPoint x="87" y="790" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_out_3" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.194;exitY=0.905;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.64;entryY=0.013;entryDx=0;entryDy=0;entryPerimeter=0;" target="chef" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;A-La-Carte Order Form&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0113" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="390" y="700" />
+            </Array>
+            <mxPoint x="810" y="700" as="sourcePoint" />
+            <mxPoint x="138" y="790" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_in_1" edge="1" parent="1" source="housekeeper" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.257;entryY=0.943;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.232;exitY=-0.027;exitDx=0;exitDy=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Update housekeeping status&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.1012" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="310" y="850" />
+              <mxPoint x="849" y="850" />
+            </Array>
+            <mxPoint x="60" y="1070" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_in_2" edge="1" parent="1" source="housekeeper" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.277;entryY=0.955;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.354;exitY=-0.011;exitDx=0;exitDy=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Facility Damage Report&amp;nbsp;&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.1545" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="330" y="870" />
+              <mxPoint x="860" y="870" />
+            </Array>
+            <mxPoint x="80" y="1070" as="sourcePoint" />
+            <mxPoint x="890" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_in_3" edge="1" parent="1" source="housekeeper" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;fontColor=#000000;entryX=0.297;entryY=0.959;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Minibar &amp;amp; amenities notes&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.1873" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="355" y="890" />
+              <mxPoint x="870" y="890" />
+            </Array>
+            <mxPoint x="870" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_in_4" edge="1" parent="1" source="housekeeper" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.314;entryY=0.968;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.664;exitY=-0.052;exitDx=0;exitDy=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Laundry service record&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.2092" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="382.88" y="900" />
+              <mxPoint x="879.56" y="900" />
+            </Array>
+            <mxPoint x="520" y="980" as="sourcePoint" />
+            <mxPoint x="880" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_out_1" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0.998;entryY=0.2;entryDx=0;entryDy=0;fontColor=#000000;exitX=0.333;exitY=0.977;exitDx=0;exitDy=0;exitPerimeter=0;entryPerimeter=0;" target="housekeeper" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;List of rooms to be cleaned&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.4179" y="-1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="890" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_out_2" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.354;exitY=0.984;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="housekeeper" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Housekeeping Task Assignment&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.4172" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="900" y="961" />
+            </Array>
+            <mxPoint x="900" y="750" as="sourcePoint" />
+            <mxPoint x="550" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_in_1" edge="1" parent="1" source="maintenance" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.8421;exitY=0;exitDx=0;exitDy=0;entryX=0.6519;entryY=1;entryDx=0;entryDy=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Repair status update / Resolve maintenance report&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.1342" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1720" y="890" />
+              <mxPoint x="1058.46" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_in_2" edge="1" parent="1" source="maintenance" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.4211;exitY=0;exitDx=0;exitDy=0;entryX=0.598;entryY=0.992;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Estimated repair time&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3467" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1640" y="930" />
+              <mxPoint x="1032.38" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_out_1" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.6333;exitY=1;exitDx=0;exitDy=0;entryX=0.6316;entryY=0;entryDx=0;entryDy=0;" target="maintenance" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Maintenance request / Repair task&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.2364" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1050" y="908" />
+              <mxPoint x="1680" y="910" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_out_2" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.573;exitY=0.994;exitDx=0;exitDy=0;entryX=0.2105;entryY=0;entryDx=0;entryDy=0;exitPerimeter=0;" target="maintenance" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Villa lock status&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.7039" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1020" y="840" />
+              <mxPoint x="1020" y="950" />
+              <mxPoint x="1600" y="954" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_in_1" edge="1" parent="1" source="receptionist" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0;exitDx=0;exitDy=0;fontColor=#000000;entryX=0.463;entryY=0.005;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Booking List / Retreat Packages&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3065" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="960" y="70" />
+            </Array>
+            <mxPoint x="970" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_in_2" edge="1" parent="1" source="receptionist" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=-0.018;exitY=0.155;exitDx=0;exitDy=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Check-in Details (Villa assignment, encrypted ID card data)&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0677" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="980" y="90" />
+            </Array>
+            <mxPoint x="1410" y="90" as="sourcePoint" />
+            <mxPoint x="1160" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_in_3" edge="1" parent="1" source="receptionist" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.34;exitDx=0;exitDy=0;fontColor=#000000;entryX=0.537;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Villa status&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.2118" y="-1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1000" y="111" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_in_4" edge="1" parent="1" source="receptionist" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.572;entryY=0.003;entryDx=0;entryDy=0;fontColor=#000000;entryPerimeter=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Folio invoice&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.1598" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1020" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_in_5" edge="1" parent="1" source="receptionist" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.611;entryY=0.002;entryDx=0;entryDy=0;entryPerimeter=0;exitX=-0.009;exitY=0.667;exitDx=0;exitDy=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Accommodation details for police&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.1368" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1040" y="150" />
+            </Array>
+            <mxPoint x="1410" y="80" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_in_6" edge="1" parent="1" source="receptionist" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.647;entryY=0.019;entryDx=0;entryDy=0;entryPerimeter=0;exitX=-0.012;exitY=0.842;exitDx=0;exitDy=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Change room status upon check-out&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0792" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1060" y="171" />
+            </Array>
+            <mxPoint x="1600" y="100" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_out_1" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.167;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="receptionist" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;List of expected guests&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.2159" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1580" y="320" />
+            </Array>
+            <mxPoint x="1080" y="320" as="sourcePoint" />
+            <mxPoint x="1710" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_out_2" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.763;exitY=0.067;exitDx=0;exitDy=0;fontColor=#000000;exitPerimeter=0;entryX=0.282;entryY=1.007;entryDx=0;entryDy=0;entryPerimeter=0;" target="receptionist" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Villa availability&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.2888" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1600" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_out_3" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.826;exitY=0.114;exitDx=0;exitDy=0;fontColor=#000000;exitPerimeter=0;entryX=0.412;entryY=1.017;entryDx=0;entryDy=0;entryPerimeter=0;" target="receptionist" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Consolidated invoice&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3177" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1624.16" y="360" />
+            </Array>
+            <mxPoint x="1750" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_out_4" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.532;entryY=1.021;entryDx=0;entryDy=0;entryPerimeter=0;" target="receptionist" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Payment report&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.4091" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1645.76" y="380" />
+            </Array>
+            <mxPoint x="1180" y="380" as="sourcePoint" />
+            <mxPoint x="1740" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_out_5" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.644;entryY=1.004;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.913;exitY=0.209;exitDx=0;exitDy=0;exitPerimeter=0;" target="receptionist" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Update notification&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.4289" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1665.92" y="400" />
+            </Array>
+            <mxPoint x="1210" y="400" as="sourcePoint" />
+            <mxPoint x="1790" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_in_1" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.958;entryY=0.307;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;System Configuration&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1570" y="440" as="sourcePoint" />
+            <mxPoint x="1240" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_in_2" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.972;entryY=0.347;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;User Account Management (CRUD)&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1570" y="460.90999999999997" as="sourcePoint" />
+            <mxPoint x="1249.9999999999998" y="459.9999999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_in_3" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;startArrow=none;entryX=0.988;entryY=0.394;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Retreat Package / Spa Service Management&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1570" y="481.56" as="sourcePoint" />
+            <mxPoint x="1250" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_in_4" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Villa &amp;amp; Treatment Room Management&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1570" y="500" as="sourcePoint" />
+            <mxPoint x="1250" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_out_1" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.988;exitY=0.603;exitDx=0;exitDy=0;fontColor=#000000;exitPerimeter=0;entryX=0.31;entryY=0.987;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Consolidated revenue report&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0401" as="geometry">
+            <Array as="points">
+              <mxPoint x="1622.7" y="569.29" />
+            </Array>
+            <mxPoint x="1870" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_out_2" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.456;entryY=0.979;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Residence Report&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.1214" as="geometry">
+            <Array as="points">
+              <mxPoint x="1647.52" y="590" />
+            </Array>
+            <mxPoint x="1240" y="590" as="sourcePoint" />
+            <mxPoint x="1900" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_out_3" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.965;exitY=0.698;exitDx=0;exitDy=0;fontColor=#000000;exitPerimeter=0;entryX=0.615;entryY=0.987;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Audit Log&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0636" as="geometry">
+            <Array as="points">
+              <mxPoint x="1674.55" y="610" />
+            </Array>
+            <mxPoint x="1920" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_out_4" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="admin" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Resort Operations Statistics&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0326" as="geometry">
+            <Array as="points">
+              <mxPoint x="1697.5" y="630" />
+            </Array>
+            <mxPoint x="1220" y="630" as="sourcePoint" />
+            <mxPoint x="2010" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cal_out_1" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;exitX=0.911;exitY=0.793;exitDx=0;exitDy=0;exitPerimeter=0;" target="calendar" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Spa/Yoga schedules need to be synchronized.&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1220" y="650" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cal_out_2" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.333;entryDx=0;entryDy=0;fontColor=#000000;entryPerimeter=0;exitX=0.874;exitY=0.837;exitDx=0;exitDy=0;exitPerimeter=0;" target="calendar" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Request to receive email reminders.&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1290" y="700" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cal_in_1" edge="1" parent="1" source="calendar" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0;exitY=0.667;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.83;entryY=0.883;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Confirm calendar synchronization&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.0005" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1520" y="690" />
+              <mxPoint x="1200" y="690" />
+            </Array>
+            <mxPoint x="1900" y="730" as="sourcePoint" />
+            <mxPoint x="1270" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cal_in_2" edge="1" parent="1" source="calendar" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0;exitY=1;exitDx=0;exitDy=0;fontColor=#000000;" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Email sending status&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="710" />
+            </Array>
+            <mxPoint x="1130" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pay_out_1" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;fontColor=#000000;exitX=0.721;exitY=0.953;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="payment" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Request for deposit payment&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.3681" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1100" y="730" />
+              <mxPoint x="1695" y="730" />
+            </Array>
+            <mxPoint x="1100" y="730" as="sourcePoint" />
+            <mxPoint x="1470" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pay_out_2" edge="1" parent="1" source="system" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0.44;entryY=-0.033;entryDx=0;entryDy=0;fontColor=#000000;exitX=0.703;exitY=0.957;exitDx=0;exitDy=0;exitPerimeter=0;entryPerimeter=0;" target="payment" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Check-out Settlement Request (Consolidated Invoice)&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0734" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1090" y="750" />
+              <mxPoint x="1640" y="750" />
+            </Array>
+            <mxPoint x="1080" y="790" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pay_in_1" edge="1" parent="1" source="payment" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.65;exitDx=0;exitDy=0;fontColor=#000000;entryX=0.667;entryY=0.977;entryDx=0;entryDy=0;entryPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Transaction result&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.2776" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1070.18" y="820" />
+              <mxPoint x="1070" y="810" />
+            </Array>
+            <mxPoint x="1090" y="780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pay_in_2" edge="1" parent="1" source="payment" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=-0.003;exitY=0.325;exitDx=0;exitDy=0;fontColor=#000000;entryX=0.685;entryY=0.969;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;" target="system" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Transaction ID&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.2221" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1079.9" y="800" />
+            </Array>
+            <mxPoint x="1100" y="780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pol_out_1" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.407;exitY=1;exitDx=0;exitDy=0;fontColor=#000000;exitPerimeter=0;entryX=0.407;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;connectable=1;" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Report on temporary residence&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.7776" y="-20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="940.22" y="990" />
+            </Array>
+            <mxPoint x="940" y="740" as="sourcePoint" />
+            <mxPoint x="940.22" y="1010" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pol_out_2" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.55;entryY=-0.017;entryDx=0;entryDy=0;fontColor=#000000;entryPerimeter=0;labelPosition=center;verticalLabelPosition=middle;align=center;verticalAlign=middle;" value="Confirm receipt">
+          <mxGeometry relative="1" x="-0.1821" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="970" y="920" />
+            </Array>
+            <mxPoint x="970" y="740" as="sourcePoint" />
+            <mxPoint x="970" y="1008.98" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pol_in_1" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#E65100;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;exitDx=0;exitDy=0;fontColor=#000000;entryX=0.576;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" value="Accommodation report">
+          <mxGeometry relative="1" x="-0.0365" y="-19" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+            <mxPoint x="1000" y="1010" as="sourcePoint" />
+            <mxPoint x="1001.04" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;strokeWidth=2;fontSize=12;fontColor=#000000;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;ADMIN&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="90" width="170" x="1570" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="therapist" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;strokeWidth=2;fontSize=12;fontColor=#000000;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;THERAPIST&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="170" x="270" y="510" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,28 @@
+<%-- Khung đầu dùng chung cho wizard booking: tiêu đề và tiến trình 3 giai đoạn; nhận bookingStep từ Controller. --%>
+<c:if test="${empty bookingStep}"><c:set var="bookingStep" value="1"/></c:if>
+<header class="bk-header">
+    <div class="bk-nav">
+        <a class="bk-wordmark" href="${pageContext.request.contextPath}/">
+            <span class="bk-wordmark-name">The Grand Haven</span>
+            <span class="bk-wordmark-sub">Private island retreat</span>
+        </a>
+        <div class="bk-actions">
+            <span>Need help? +1 (888) 472-6836</span>
+            <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+            <c:set var="bkLang" value="${empty sessionScope.lang ? 'en' : sessionScope.lang}"/>
+            <span class="pt-lang" data-lang-toggle
+                  data-ctx="${pageContext.request.contextPath}"
+                  title="Switch language / Đổi ngôn ngữ"
+                  style="cursor:pointer;user-select:none;font-size:13px;font-weight:700;color:#716c50;letter-spacing:0.5px;">
+              <span data-i18n="nav.lang_toggle">${bkLang == 'vi' ? 'EN' : 'VIE'}</span>
+            </span>
+        </div>
+    </div>
+    <%-- Gom 5 bước kỹ thuật thành 3 giai đoạn hiển thị: lưu trú, thông tin/thanh toán và xác nhận. --%>
+    <c:set var="stage" value="${bookingStep <= 2 ? 1 : (bookingStep <= 4 ? 2 : 3)}"/>
+    <ol class="bk-progress" aria-label="Booking progress">
+        <li class="${stage == 1 ? 'is-current' : 'is-complete'}"${stage == 1 ? ' aria-current="step"' : ''}><i>${stage > 1 ? '&#10003;' : ''}</i><span>1&nbsp; Your stay</span></li>
+        <li class="${stage == 2 ? 'is-current' : (stage > 2 ? 'is-complete' : '')}"${stage == 2 ? ' aria-current="step"' : ''}><i>${stage > 2 ? '&#10003;' : ''}</i><span>2&nbsp; Details and payment</span></li>
+        <li class="${stage == 3 ? 'is-current' : ''}"${stage == 3 ? ' aria-current="step"' : ''}><i></i><span>3&nbsp; Confirmation</span></li>
+    </ol>
+</header>

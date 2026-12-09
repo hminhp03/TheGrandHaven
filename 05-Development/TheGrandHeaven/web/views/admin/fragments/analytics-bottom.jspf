@@ -1,0 +1,25 @@
+<%@ page pageEncoding="UTF-8" %>
+        </main>
+    </div>
+</div>
+<script src="${pageContext.request.contextPath}/assets/js/checkout-reception.js?v=20261103"></script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n-reception.js?v=20261030-utf8-all"></script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n-workspaces.js?v=20261102-admin-health-1"></script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n-admin.js?v=20261102-admin-health-1"></script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n.js?v=20261102-admin-health-1"></script>
+<script>
+    (function () {
+        function renderAnalyticsDate() {
+            var locale = document.documentElement.lang === 'vi' ? 'vi-VN' : 'en-GB';
+            var now = new Date();
+            document.querySelectorAll('[data-today]').forEach(function (element) {
+                element.textContent = now.toLocaleDateString(locale, {day: 'numeric', month: 'long', year: 'numeric'});
+            });
+            document.querySelectorAll('[data-today-short]').forEach(function (element) {
+                element.textContent = now.toLocaleDateString(locale, {day: 'numeric', month: 'short', year: 'numeric'});
+            });
+        }
+        renderAnalyticsDate();
+        document.addEventListener('gh:langchange', renderAnalyticsDate);
+    })();
+</script>

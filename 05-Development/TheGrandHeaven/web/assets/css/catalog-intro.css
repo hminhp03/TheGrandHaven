@@ -1,0 +1,26 @@
+/* A shared centred text column for Villas and Packages. */
+.vl-intro, .pk-intro {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+  padding: 64px 24px 40px;
+  text-align: center;
+}
+.vl-intro h1, .pk-intro h1 { text-wrap: balance; }
+.vl-intro > p:not(.vl-eyebrow), .pk-intro > p:not(.pk-eyebrow) {
+  width: 100%;
+  margin: 0 auto 24px;
+  text-align: justify;
+  text-align-last: center;
+  text-indent: 0;
+  line-height: 1.8;
+}
+.vl-intro > p:last-child, .pk-intro > p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .vl-intro, .pk-intro { padding: 40px 20px 32px; }
+  .vl-intro > p:not(.vl-eyebrow), .pk-intro > p:not(.pk-eyebrow) {
+    text-align: left;
+    text-align-last: left;
+  }
+}

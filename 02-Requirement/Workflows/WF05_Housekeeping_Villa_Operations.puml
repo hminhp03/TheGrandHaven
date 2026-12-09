@@ -1,0 +1,204 @@
+@startuml WF05_Housekeeping_Villa_Operations
+
+' ============================================================
+' WF05: Housekeeping & Villa Operations
+' Covers: UC26, UC27, UC28, UC29, UC30
+' Level: Requirements Analysis (System & Actors)
+' Updated: Aligned with Architecture Decisions & RBAC (BR-03, BR-08, BR-09, BR-10)
+' ============================================================
+
+skinparam backgroundColor #F0F8FF
+skinparam shadowing true
+skinparam roundCorner 12
+
+skinparam activity {
+    BackgroundColor #BBDEFB
+    BorderColor #1565C0
+    FontColor #0D47A1
+    FontSize 12
+    FontName Inter
+}
+
+skinparam arrow {
+    Color #1565C0
+    FontColor #0D47A1
+    FontSize 10
+}
+
+skinparam note {
+    BackgroundColor #E3F2FD
+    BorderColor #42A5F5
+    FontColor #0D47A1
+}
+
+skinparam partition {
+    BackgroundColor #E8EAF6
+    BorderColor #3F51B5
+    FontColor #1A237E
+}
+
+title <size:18><b><color:#0D47A1>WF05: Housekeeping & Villa Operations</color></b></size>\n<size:12><color:#1565C0>Covers: UC26 (Cleaning Dashboard) · UC27 (Update Villa) · UC28 (Minibar) · UC29 (Maintenance) · UC30 (Laundry)</color></size>
+
+|#E3F2FD| **Housekeeper** |
+|#BBDEFB| **System** |
+|#FFF9C4| **Maintenance Staff** |
+
+' === PRIORITIZED CLEANING DASHBOARD (UC26) ===
+
+partition "**Dashboard dọn dẹp ưu tiên (UC26)**" #E8EAF6 {
+
+    |**Housekeeper**|
+    start
+    :1. Mở Dashboard dọn dẹp\ntheo thời gian thực;
+
+    |**System**|
+    :2. Truy xuất danh sách:\n• Villa cần dọn dẹp\n  (Housekeeping_Status = "Dirty");
+
+    :3. Truy xuất danh sách\nkhách expected arrivals\ntừ Receptionist\n(Today's Arrivals);
+
+    :4. Tự động sắp xếp\nưu tiên CLEANING_TASK:\n• HIGH (P1) — Villa có khách\n  sắp check-in hôm nay\n• MEDIUM (P2) — Villa khách trả\n  cần dọn chuyển giao\n• LOW (P3) — Villa đang ở\n  (Stayover service);
+
+    :5. Hiển thị Dashboard:\n• Danh sách tasks\n  theo mức ưu tiên (P1, P2, P3)\n• Vị trí (số villa, khu vực)\n• Bộ lọc Zone & Trạng thái;
+
+    note right
+      **UC26 hoàn thành**
+      Tasks tự động ưu tiên
+      dựa trên expected arrivals
+    end note
+}
+
+' === COMPLETE CLEANING & UPDATE VILLA (UC27) ===
+
+partition "**Hoàn thành dọn dẹp & Cập nhật trạng thái Villa (UC27)**" #E8EAF6 {
+
+    |**Housekeeper**|
+    :6. Bấm "Nhận việc" (Claim),\ntiến hành dọn dẹp\nvà kiểm tra checklist AHLA;
+
+    :7. Hoàn tất 100% checklist\nvà bấm "Xác nhận phòng Sạch"\n(Task = "Completed");
+
+    |**System**|
+    :8. Ghi nhận thời gian\nhoàn thành (Completed_At)\nvà Staff ID thực hiện;
+
+    :9. Tự động chuyển trạng thái:\n• Housekeeping_Status: "Dirty" → "Clean"\n• Front_Desk_Status: "Vacant" (Available);
+
+    :10. Receptionist lập tức có thể\ngán khách vào villa này\nkhi check-in;
+
+    note right
+      **UC27 hoàn thành**
+      Villa sẵn sàng cho
+      khách mới check-in
+    end note
+}
+
+' === RECORD MINIBAR CONSUMPTION (UC28) ===
+
+partition "**Ghi nhận tiêu thụ Minibar (UC28)**" #E8EAF6 {
+
+    |**Housekeeper**|
+    :11. Trong quá trình dọn phòng,\nkiểm tra minibar & tiện ích;
+
+    if (Có sản phẩm bị tiêu thụ?) then (Không)
+        :Bỏ qua;
+    else (Có)
+        :12. Nhập số lượng sản phẩm\ntiêu dùng thực tế vào ứng dụng\n(Không nhập giá tiền - BR-10);
+
+        |**System**|
+        :13. Tra bảng giá resort (Ancillary_Item)\nvà tính tổng tiền server-side\n(Quantity × Unit_Price);
+
+        :14. Tạo MINIBAR_CONSUMPTION\nrecord liên kết với\nBooking hiện tại;
+
+        :15. Tự động push charge\nvào FOLIO_LINE_ITEM:\n• Source_Module = "M6"\n• Charge_Type = "Minibar Consumption"\n• Cập nhật số dư nợ Folio;
+
+        note right
+          **UC28 hoàn thành**
+          Minibar charge → Folio
+          Auto-charge cho checkout
+        end note
+    endif
+}
+
+' === REPORT MAINTENANCE ISSUES & RESOLUTION (UC29) ===
+
+partition "**Báo cáo sự cố bảo trì & Khóa phòng (UC29)**" #E8EAF6 {
+
+    |**Housekeeper**|
+    :16. Phát hiện thiết bị\như hỏng trong villa\n(VD: điều hòa, rò rỉ, khóa cửa);
+
+    :17. Tạo báo cáo sự cố:\n• Tên thiết bị & mô tả hư hại\n• Mức nghiêm trọng\n  (Critical / Major / Minor);
+
+    |**System**|
+    :18. Tạo MAINTENANCE_REPORT\nrecord trong hệ thống;
+
+    if (Khách đang ở trong Villa?) then (Có - Occupied)
+        :19a. Áp dụng Khóa hoãn (Deferred Lock):\nGiữ nguyên trạng thái để không gián đoạn khách;\nKhóa chính thức khi khách Checkout;
+    else (Không - Vacant)
+        :19b. **Tức thì** khóa căn Villa:\nFront_Desk_Status → "Out of Order" (OOO)\nhoặc "Out of Service" (OOS);
+    endif
+
+    :20. Receptionist KHÔNG THỂ\ngán khách vào villa này\ncho đến khi sửa xong;
+
+    :21. Định tuyến thông báo sự cố\nđến Đội ngũ Kỹ thuật Bảo trì;
+
+    note right
+      **UC29 Báo cáo hoàn tất**
+      Villa bị khóa an toàn
+      Ngăn Receptionist gán
+      khách vào villa hỏng
+    end note
+
+    ' === MAINTENANCE RESOLUTION BY TECHNICIAN ===
+
+    |**Maintenance Staff**|
+    :22. Tiếp nhận sửa chữa (In-Progress),\ntiến hành khắc phục sự cố và\nbấm "Xác nhận đã sửa xong" (Resolved);
+
+    |**System**|
+    :23. Tự động mở khóa phòng:\n• Phục hồi Front_Desk_Status\n• Chuyển Housekeeping_Status → "Dirty"\n  (Post-Maintenance Clean để dọn dẹp);
+
+    note right
+      **Khắc phục hoàn tất**
+      Phòng chuyển về cần dọn
+      trước khi sẵn sàng đón khách
+    end note
+}
+
+' === RECORD LAUNDRY SERVICES (UC30) ===
+
+partition "**Ghi nhận dịch vụ giặt ủi (UC30)**" #E8EAF6 {
+
+    |**Housekeeper**|
+    :24. Tiếp nhận yêu cầu\ngiặt ủi từ khách\ntrong quá trình dọn phòng;
+
+    :25. Đếm số lượng món đồ\nvà chọn loại dịch vụ (Giặt/Ủi/Express)\n(Không nhập giá tiền - BR-10);
+
+    |**System**|
+    :26. Tính chi phí giặt ủi server-side\ntheo bảng giá resort (Laundry_Pricing)\nvà số lượng thực tế;
+
+    :27. Tạo LAUNDRY_REQUEST & Item\nrecord liên kết\nvới Booking hiện tại;
+
+    :28. Tự động push charge\nvào FOLIO_LINE_ITEM:\n• Source_Module = "M6"\n• Charge_Type = "Laundry Service"\n• Cập nhật số dư nợ Folio;
+
+    |**Housekeeper**|
+    :29. Sau khi giặt xong,\ngiao đồ sạch cho khách và\nbấm xác nhận "Delivered";
+
+    note right
+      **UC30 hoàn thành**
+      Laundry charge → Folio
+      Auto-charge cho checkout
+    end note
+}
+
+stop
+
+legend right
+  |= Màu |= Vai trò |
+  | <#E3F2FD> | Housekeeper (Nhân viên buồng phòng) |
+  | <#FFF9C4> | Maintenance Staff (Nhân viên kỹ thuật) |
+  | <#BBDEFB> | System (Hệ thống The Grand Haven) |
+  |= Cross-Module |= Impact |
+  | FOLIO_LINE_ITEM | Minibar + Laundry → Folio (Module 5) |
+  | VILLA (Status) | Housekeeping_Status & Front_Desk_Status → Receptionist (Module 2) |
+end legend
+
+footer <size:10><color:#1565C0>WF05 — FA26-ISP392-IS2005-G4 | The Grand Haven | Aligned with Implementation: 2026-11-01</color></size>
+
+@enduml

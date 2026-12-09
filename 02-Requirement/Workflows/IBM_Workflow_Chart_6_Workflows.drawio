@@ -1,0 +1,693 @@
+<mxfile host="Electron" modified="2026-09-21T12:00:00.000Z" agent="Antigravity/1.0" version="21.0.0" type="device">
+  <!-- ==================================================================== -->
+  <!-- PAGE 1: WORKFLOW 1 - AUTH, HEALTH PROFILE &amp; RIGHT TO DELETION        -->
+  <!-- ==================================================================== -->
+  <diagram id="page-wf01" name="WF01 - Auth &amp; Sensitive Health">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1600" background="#FFFFFF" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Header Banner -->
+        <mxCell id="wf1-title" value="&lt;b style='font-size:16px;color:#FFFFFF'&gt;IBM WORKFLOW CHART — WF01: XÁC THỰC, HỒ SƠ SỨC KHỎE NHẠY CẢM &amp;amp; QUYỀN XÓA DỮ LIỆU&lt;/b&gt;&lt;br&gt;&lt;i style='font-size:11px;color:#EBF5FB'&gt;Tuân thủ Nghị định 356/2025/NĐ-CP &amp;amp; Nguyên tắc Data Minimization (RBAC) | Project: SWP391-HOS-03&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B4F72;strokeColor=#154360;align=left;spacingLeft=20;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="1420" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlanes -->
+        <mxCell id="wf1-lane-guest" value="Guest (Khách hàng)" style="swimlane;startSize=35;html=1;fillColor=#EBF5FB;strokeColor=#2E86C1;swimlaneFillColor=#F9FCFE;fontStyle=1;fontSize=13;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="40" y="85" width="450" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-lane-sys" value="System (Hệ thống The Grand Haven)" style="swimlane;startSize=35;html=1;fillColor=#DAE8FC;strokeColor=#4A90E2;swimlaneFillColor=#F2F7FD;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="490" y="85" width="520" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-lane-ext" value="Configured Email Service" style="swimlane;startSize=35;html=1;fillColor=#D4E6F1;strokeColor=#2980B9;swimlaneFillColor=#F5FAFC;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="1010" y="85" width="450" height="1480" as="geometry" />
+        </mxCell>
+
+        <!-- Start Node -->
+        <mxCell id="wf1-start" value="Bắt đầu" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#2E86C1;strokeColor=#1B4F72;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="235" y="140" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- WF01-S01 -->
+        <mxCell id="wf1-s01" value="Mở trang đăng ký bằng email / mật khẩu" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="160" y="220" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: Auth Method -->
+
+
+        <!-- Email registration flow -->
+
+
+
+        <!-- Normal Registration Branch -->
+        <mxCell id="wf1-s02c" value="&lt;b&gt;[WF01-S02c]&lt;/b&gt;&lt;br&gt;Nhập Họ tên, Email, Mật khẩu" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="160" y="420" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-s03" value="Kiểm tra dữ liệu; tạo account chưa xác minh; mật khẩu hiện lưu dạng chữ" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="640" y="415" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-s04" value="Gửi liên kết xác minh email; hiệu lực 16 phút" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1135" y="415" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-s05a" value="&lt;b&gt;[WF01-S05a]&lt;/b&gt;&lt;br&gt;Mở email, nhấp link kích hoạt" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="160" y="520" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-s05b" value="Đánh dấu email đã xác minh; chuyển Login; cấp Session sau khi đăng nhập" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="640" y="515" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Health Profile &amp; Consent Section -->
+        <mxCell id="wf1-s06" value="&lt;b&gt;[WF01-S06]&lt;/b&gt;&lt;br&gt;Hiển thị biểu mẫu &quot;Dietary &amp;amp; Health Profile&quot;&lt;br&gt;&lt;b style='color:#C0392B'&gt;Checkbox ĐỒNG Ý CHƯA CHỌN SẴN&lt;/b&gt;&lt;br&gt;(Điều 6 Nghị định 356/2025/NĐ-CP)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1B4F72;fontColor=#154360;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="630" y="620" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-s07" value="&lt;b&gt;[WF01-S07]&lt;/b&gt;&lt;br&gt;Nhập thể chất (đau lưng, vai gáy)&lt;br&gt;&amp;amp; Dị ứng thức ăn (đậu phộng, hải sản)&lt;br&gt;và chủ động tích chọn Đồng ý" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="150" y="620" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: Consent Checked? -->
+        <mxCell id="wf1-dec2" value="Đã tích chọn&lt;br&gt;Đồng ý?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="685" y="730" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-err1" value="Từ chối lưu dữ liệu nhạy cảm&lt;br&gt;&amp;amp; Yêu cầu chấp thuận" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FDEDEC;strokeColor=#E74C3C;fontColor=#C0392B;" parent="1" vertex="1">
+          <mxGeometry x="495" y="830" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- WF01-S08 -->
+        <mxCell id="wf1-s08" value="Lưu consent_record và health_profile; mã hóa notes_encrypted, tên và mức độ hiện chưa mã hóa" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="630" y="830" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Milestone: End of Retreat -->
+        <mxCell id="wf1-sep" value="... KHÁCH HOÀN TẤT KỲ NGHỈ DƯỠNG &amp;amp; CHECK-OUT XONG ..." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=2;fontColor=#7F8C8D;" parent="1" vertex="1">
+          <mxGeometry x="500" y="930" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Right to Deletion Section -->
+        <mxCell id="wf1-s09" value="&lt;b&gt;[WF01-S09]&lt;/b&gt;&lt;br&gt;Gửi yêu cầu thực hiện&lt;br&gt;&lt;b&gt;&quot;Quyền được Xóa Dữ liệu&quot;&lt;/b&gt;&lt;br&gt;(Right to Deletion)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="160" y="980" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-dec3" value="Còn đơn Booking&lt;br&gt;active hoặc nợ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="685" y="980" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-err2" value="Từ chối xóa dữ liệu&lt;br&gt;(Còn nghĩa vụ lưu trú/kế toán)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FDEDEC;strokeColor=#E74C3C;fontColor=#C0392B;" parent="1" vertex="1">
+          <mxGeometry x="495" y="1080" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wf1-s10" value="Xóa health_profile; ghi rút lại đồng ý và audit không chứa dữ liệu sức khỏe" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="630" y="1080" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- End Node -->
+        <mxCell id="wf1-end" value="Kết thúc" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1B4F72;strokeColor=#154360;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="725" y="1190" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="c1" edge="1" parent="1" source="wf1-start" target="wf1-s01" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2" edge="1" parent="1" source="wf1-s01" target="wf1-s02c" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+
+
+
+        <mxCell id="c6" edge="1" parent="1" source="wf1-s02c" target="wf1-s03" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c7" edge="1" parent="1" source="wf1-s03" target="wf1-s04" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c8" edge="1" parent="1" source="wf1-s04" target="wf1-s05a" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c9" edge="1" parent="1" source="wf1-s05a" target="wf1-s05b" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c10" edge="1" parent="1" source="wf1-s05b" target="wf1-s06" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+
+        <mxCell id="c11" edge="1" parent="1" source="wf1-s06" target="wf1-s07" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c12" edge="1" parent="1" source="wf1-s07" target="wf1-dec2" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c13" edge="1" parent="1" source="wf1-dec2" target="wf1-err1" style="endArrow=classic;html=1;strokeColor=#E74C3C;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Chưa đồng ý]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="wf1-dec2" target="wf1-s08" style="endArrow=classic;html=1;strokeColor=#27AE60;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Đã đồng ý]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="wf1-s08" target="wf1-s09" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;dashed=1;" />
+        <mxCell id="c16" edge="1" parent="1" source="wf1-s09" target="wf1-dec3" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c17" edge="1" parent="1" source="wf1-dec3" target="wf1-err2" style="endArrow=classic;html=1;strokeColor=#E74C3C;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Còn nợ/Active]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" source="wf1-dec3" target="wf1-s10" style="endArrow=classic;html=1;strokeColor=#27AE60;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Hợp lệ]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" source="wf1-s10" target="wf1-end" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================================================================== -->
+  <!-- PAGE 2: WORKFLOW 2 - BOOKING, DEPOSIT &amp; CHECK-IN DECLARATION         -->
+  <!-- ==================================================================== -->
+  <diagram id="page-wf02" name="WF02 - Booking &amp; Check-in">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1600" background="#FFFFFF" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="wf2-title" value="&lt;b style='font-size:16px;color:#FFFFFF'&gt;IBM WORKFLOW CHART — WF02: ĐẶT GÓI NGHỈ DƯỠNG, ĐẶT CỌC TRỰC TUYẾN &amp;amp; CHECK-IN TẠM TRÚ&lt;/b&gt;&lt;br&gt;&lt;i style='font-size:11px;color:#EBF5FB'&gt;Tuân thủ Luật Cư trú 2020 &amp;amp; Quản lý Trạng thái Villa | Project: SWP391-HOS-03&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B4F72;strokeColor=#154360;align=left;spacingLeft=20;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="1420" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf2-lane-guest" value="Guest (Khách hàng)" style="swimlane;startSize=35;html=1;fillColor=#EBF5FB;strokeColor=#2E86C1;swimlaneFillColor=#F9FCFE;fontStyle=1;fontSize=13;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="40" y="85" width="360" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf2-lane-sys" value="System (Hệ thống The Grand Haven)" style="swimlane;startSize=35;html=1;fillColor=#DAE8FC;strokeColor=#4A90E2;swimlaneFillColor=#F2F7FD;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="400" y="85" width="400" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf2-lane-pay" value="Payment Gateway (VNPay / Stripe)" style="swimlane;startSize=35;html=1;fillColor=#D4E6F1;strokeColor=#2980B9;swimlaneFillColor=#F5FAFC;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="800" y="85" width="330" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf2-lane-rec" value="Receptionist (Lễ tân)" style="swimlane;startSize=35;html=1;fillColor=#EBF5FB;strokeColor=#2E86C1;swimlaneFillColor=#F9FCFE;fontStyle=1;fontSize=13;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="85" width="330" height="1480" as="geometry" />
+        </mxCell>
+
+        <!-- Start Node -->
+        <mxCell id="wf2-start" value="Bắt đầu" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#2E86C1;strokeColor=#1B4F72;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="195" y="140" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf2-s01" value="&lt;b&gt;[WF02-S01]&lt;/b&gt;&lt;br&gt;Xem danh mục Gói theo mục tiêu&lt;br&gt;(Detox, Stress, Yoga, Weight Loss)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="120" y="220" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf2-s02" value="&lt;b&gt;[WF02-S02]&lt;/b&gt;&lt;br&gt;Chọn Gói, Ngày nhận/trả phòng&lt;br&gt;&amp;amp; Hạng Villa mong muốn" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="120" y="310" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf2-dec1" value="Còn Villa trống&lt;br&gt;theo hạng?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="535" y="305" width="130" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf2-s03" value="&lt;b&gt;[WF02-S03]&lt;/b&gt;&lt;br&gt;Tính tổng chi phí gói&lt;br&gt;&amp;amp; Số tiền cọc tối thiểu" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="500" y="415" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf2-s04" value="&lt;b&gt;[WF02-S04]&lt;/b&gt;&lt;br&gt;Xác nhận đặt &amp;amp; Chuyển tiếp&lt;br&gt;sang cổng thanh toán trực tuyến" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="120" y="415" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf2-s05" value="&lt;b&gt;[WF02-S05]&lt;/b&gt;&lt;br&gt;Xử lý giao dịch thanh toán cọc&lt;br&gt;(Thẻ quốc tế / QR VNPay)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="865" y="415" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf2-dec2" value="Thanh toán&lt;br&gt;thành công?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;fontColor=#154360;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="900" y="515" width="130" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf2-s06" value="&lt;b&gt;[WF02-S06]&lt;/b&gt;&lt;br&gt;Tạo Booking (Confirmed),&lt;br&gt;Mở tài khoản GuestFolio&lt;br&gt;&amp;amp; Gửi email xác nhận lịch trình" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="495" y="620" width="210" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf2-sep" value="... VÀO NGÀY KHÁCH ĐẾN RESORT (ARRIVAL DAY) ..." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=2;fontColor=#7F8C8D;" parent="1" vertex="1">
+          <mxGeometry x="500" y="730" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf2-s08" value="&lt;b&gt;[WF02-S08]&lt;/b&gt;&lt;br&gt;Mở Today's Arrivals Dashboard&lt;br&gt;tra cứu danh sách khách đến" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1195" y="790" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf2-s09" value="&lt;b&gt;[WF02-S09]&lt;/b&gt;&lt;br&gt;Tiếp đón khách &amp;amp; Thu thập&lt;br&gt;CCCD/Hộ chiếu bản gốc" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1195" y="880" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf2-s10" value="&lt;b&gt;[WF02-S10]&lt;/b&gt;&lt;br&gt;Mã hóa &amp;amp; Lưu ResidenceDeclaration&lt;br&gt;&lt;b style='color:#1B4F72'&gt;Báo cáo Công an (Luật Cư trú 2020)&lt;/b&gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1B4F72;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="495" y="880" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf2-s11" value="&lt;b&gt;[WF02-S11]&lt;/b&gt;&lt;br&gt;Gán căn Villa vật lý cụ thể&lt;br&gt;(Chỉ chọn căn Available)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1195" y="970" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf2-s12" value="&lt;b&gt;[WF02-S12]&lt;/b&gt;&lt;br&gt;1. Booking.status = Checked-In&lt;br&gt;2. Villa.status = Occupied&lt;br&gt;3. Bàn giao chìa khóa cho khách" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="495" y="970" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- End Node -->
+        <mxCell id="wf2-end" value="Hoàn tất" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1B4F72;strokeColor=#154360;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="575" y="1070" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="c2-1" edge="1" parent="1" source="wf2-start" target="wf2-s01" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2-2" edge="1" parent="1" source="wf2-s01" target="wf2-s02" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2-3" edge="1" parent="1" source="wf2-s02" target="wf2-dec1" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2-4" edge="1" parent="1" source="wf2-dec1" target="wf2-s03" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Còn phòng]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c2-5" edge="1" parent="1" source="wf2-s03" target="wf2-s04" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2-6" edge="1" parent="1" source="wf2-s04" target="wf2-s05" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2-7" edge="1" parent="1" source="wf2-s05" target="wf2-dec2" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2-8" edge="1" parent="1" source="wf2-dec2" target="wf2-s06" style="endArrow=classic;html=1;strokeColor=#27AE60;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Thành công]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c2-9" edge="1" parent="1" source="wf2-s06" target="wf2-s08" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;dashed=1;" />
+        <mxCell id="c2-10" edge="1" parent="1" source="wf2-s08" target="wf2-s09" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2-11" edge="1" parent="1" source="wf2-s09" target="wf2-s10" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2-12" edge="1" parent="1" source="wf2-s10" target="wf2-s11" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2-13" edge="1" parent="1" source="wf2-s11" target="wf2-s12" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c2-14" edge="1" parent="1" source="wf2-s12" target="wf2-end" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================================================================== -->
+  <!-- PAGE 3: WORKFLOW 3 - 2D SPA SCHEDULING ENGINE                        -->
+  <!-- ==================================================================== -->
+  <diagram id="page-wf03" name="WF03 - 2D Spa Scheduling">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1600" background="#FFFFFF" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="wf3-title" value="&lt;b style='font-size:16px;color:#FFFFFF'&gt;IBM WORKFLOW CHART — WF03: ĐỘNG CƠ XẾP LỊCH SPA 2 CHIỀU &amp;amp; THỰC HIỆN TRỊ LIỆU&lt;/b&gt;&lt;br&gt;&lt;i style='font-size:11px;color:#EBF5FB'&gt;Ràng buộc Chống Đặt trùng 2D (Therapist + Room) &amp;amp; RBAC Data Minimization | Project: SWP391-HOS-03&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B4F72;strokeColor=#154360;align=left;spacingLeft=20;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="1110" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf3-lane-req" value="Guest / Receptionist" style="swimlane;startSize=35;html=1;fillColor=#EBF5FB;strokeColor=#2E86C1;swimlaneFillColor=#F9FCFE;fontStyle=1;fontSize=13;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="40" y="85" width="350" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf3-lane-sys" value="System (2D Spa Scheduling Engine)" style="swimlane;startSize=35;html=1;fillColor=#DAE8FC;strokeColor=#4A90E2;swimlaneFillColor=#F2F7FD;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="390" y="85" width="440" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf3-lane-the" value="Therapist (Chuyên viên Spa)" style="swimlane;startSize=35;html=1;fillColor=#EBF5FB;strokeColor=#2E86C1;swimlaneFillColor=#F9FCFE;fontStyle=1;fontSize=13;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="830" y="85" width="320" height="1480" as="geometry" />
+        </mxCell>
+
+        <!-- Start -->
+        <mxCell id="wf3-start" value="Bắt đầu" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#2E86C1;strokeColor=#1B4F72;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="190" y="140" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf3-s01" value="&lt;b&gt;[WF03-S01]&lt;/b&gt;&lt;br&gt;Chọn liệu trình Spa/Yoga&lt;br&gt;&amp;amp; Khung giờ mong muốn" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="115" y="220" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf3-s02" value="&lt;b&gt;[WF03-S02]&lt;/b&gt;&lt;br&gt;Thực thi thuật toán Khóa 2 Chiều:&lt;br&gt;1. Therapist có kỹ năng &amp;amp; Đang RẢNH&lt;br&gt;2. Phòng Spa tương thích &amp;amp; Đang TRỐNG" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1B4F72;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="490" y="215" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf3-dec1" value="Cả 2 tài nguyên&lt;br&gt;cùng Rảnh?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="545" y="325" width="130" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf3-err1" value="Báo xung đột lịch 2D&lt;br&gt;&amp;amp; Gợi ý khung giờ lân cận" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FDEDEC;strokeColor=#E74C3C;fontColor=#C0392B;" parent="1" vertex="1">
+          <mxGeometry x="395" y="425" width="170" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf3-s03" value="&lt;b&gt;[WF03-S03]&lt;/b&gt;&lt;br&gt;Khóa cả 2 tài nguyên &amp;amp;&lt;br&gt;Tạo SpaSession (Scheduled)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="610" y="425" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf3-s04" value="&lt;b&gt;[WF03-S04]&lt;/b&gt;&lt;br&gt;Nếu ca Spa ngoài gói:&lt;br&gt;Ghi 1 dòng folio_line_item&lt;br&gt;(Extra Spa Session) vào folio" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="610" y="505" width="200" height="60" as="geometry" />
+        </mxCell>
+
+
+        <mxCell id="wf3-sep" value="... ĐẾN THỜI ĐIỂM BẮT ĐẦU CA TRỊ LIỆU ..." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=2;fontColor=#7F8C8D;" parent="1" vertex="1">
+          <mxGeometry x="500" y="610" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf3-s06" value="&lt;b&gt;[WF03-S05]&lt;/b&gt;&lt;br&gt;Mở Daily Working Schedule&lt;br&gt;xem danh sách ca trị liệu" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="890" y="665" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf3-s07" value="&lt;b&gt;[WF03-S06]&lt;/b&gt;&lt;br&gt;Xem ghi chú bệnh lý thể chất&lt;br&gt;&lt;b style='color:#C0392B'&gt;(RBAC: Ẩn dị ứng &amp;amp; thanh toán)&lt;/b&gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1B4F72;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="890" y="755" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf3-s08" value="&lt;b&gt;[WF03-S07]&lt;/b&gt;&lt;br&gt;Thực hiện bài trị liệu thực tế" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="890" y="845" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wf3-s09" value="&lt;b&gt;[WF03-S08]&lt;/b&gt;&lt;br&gt;Cập nhật trạng thái ca Spa&lt;br&gt;(Completed hoặc No-Show)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="890" y="925" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf3-s10" value="&lt;b&gt;[WF03-S09]&lt;/b&gt;&lt;br&gt;1. SpaSession.status = Completed&lt;br&gt;2. Giải phóng Phòng Spa (Available)&lt;br&gt;3. Giải phóng Therapist (Available)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="510" y="925" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- End -->
+        <mxCell id="wf3-end" value="Hoàn tất" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1B4F72;strokeColor=#154360;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="1035" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="c3-1" edge="1" parent="1" source="wf3-start" target="wf3-s01" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c3-2" edge="1" parent="1" source="wf3-s01" target="wf3-s02" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c3-3" edge="1" parent="1" source="wf3-s02" target="wf3-dec1" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c3-4" edge="1" parent="1" source="wf3-dec1" target="wf3-err1" style="endArrow=classic;html=1;strokeColor=#E74C3C;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Xung đột]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c3-5" edge="1" parent="1" source="wf3-dec1" target="wf3-s03" style="endArrow=classic;html=1;strokeColor=#27AE60;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Khả dụng]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c3-6" edge="1" parent="1" source="wf3-s03" target="wf3-s04" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c3-8" edge="1" parent="1" source="wf3-s04" target="wf3-s06" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;dashed=1;" />
+        <mxCell id="c3-9" edge="1" parent="1" source="wf3-s06" target="wf3-s07" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c3-10" edge="1" parent="1" source="wf3-s07" target="wf3-s08" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c3-11" edge="1" parent="1" source="wf3-s08" target="wf3-s09" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c3-12" edge="1" parent="1" source="wf3-s09" target="wf3-s10" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c3-13" edge="1" parent="1" source="wf3-s10" target="wf3-end" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================================================================== -->
+  <!-- PAGE 4: WORKFLOW 4 - DIETARY F&amp;B MANAGEMENT                          -->
+  <!-- ==================================================================== -->
+  <diagram id="page-wf04" name="WF04 - Dietary F&amp;B Management">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1600" background="#FFFFFF" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="wf4-title" value="&lt;b style='font-size:16px;color:#FFFFFF'&gt;IBM WORKFLOW CHART — WF04: QUẢN LÝ CHẾ ĐỘ ĂN UỐNG CÁ NHÂN HÓA (F&amp;amp;B) &amp;amp; BẾP PHỤC VỤ SUẤT ĂN&lt;/b&gt;&lt;br&gt;&lt;i style='font-size:11px;color:#EBF5FB'&gt;Bộ lọc Dị ứng Thực phẩm &amp;amp; Daily Meal Prep Dashboard | Project: SWP391-HOS-03&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B4F72;strokeColor=#154360;align=left;spacingLeft=20;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="1420" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf4-lane-guest" value="Guest (Khách hàng)" style="swimlane;startSize=35;html=1;fillColor=#EBF5FB;strokeColor=#2E86C1;swimlaneFillColor=#F9FCFE;fontStyle=1;fontSize=13;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="40" y="85" width="450" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf4-lane-sys" value="System (Dietary Filter &amp; Folio Engine)" style="swimlane;startSize=35;html=1;fillColor=#DAE8FC;strokeColor=#4A90E2;swimlaneFillColor=#F2F7FD;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="490" y="85" width="520" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf4-lane-chef" value="Chef / F&amp;B Staff (Bếp trưởng &amp; Phục vụ)" style="swimlane;startSize=35;html=1;fillColor=#D4E6F1;strokeColor=#2980B9;swimlaneFillColor=#F5FAFC;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="1010" y="85" width="450" height="1480" as="geometry" />
+        </mxCell>
+
+        <!-- Start -->
+        <mxCell id="wf4-start" value="Bắt đầu" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#2E86C1;strokeColor=#1B4F72;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="140" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf4-s01" value="&lt;b&gt;[WF04-S01]&lt;/b&gt;&lt;br&gt;Mở thực đơn đặt bữa ăn hàng ngày" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="165" y="220" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wf4-s02" value="&lt;b&gt;[WF04-S02]&lt;/b&gt;&lt;br&gt;Kích hoạt Bộ lọc Dị ứng (Dietary Filter):&lt;br&gt;Ẩn các món chứa thành phần dị ứng&lt;br&gt;&amp;amp; Ưu tiên món ăn phù hợp chế độ (Vegan/Keto)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1B4F72;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="625" y="210" width="250" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf4-s03" value="&lt;b&gt;[WF04-S03]&lt;/b&gt;&lt;br&gt;Chọn món trong gói / Gọi thêm a-la-carte&lt;br&gt;&amp;amp; Nhập ghi chú khẩu vị" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="165" y="320" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf4-s04" value="&lt;b&gt;[WF04-S04]&lt;/b&gt;&lt;br&gt;Tạo MealOrder (Pending)&lt;br&gt;&amp;amp; Danh sách món MealOrderItem" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="645" y="320" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf4-dec1" value="Có món gọi thêm&lt;br&gt;ngoài gói?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="685" y="420" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="wf4-s05" value="&lt;b&gt;[WF04-S05]&lt;/b&gt;&lt;br&gt;Tạo FolioTransaction (ExtraFB)&lt;br&gt;và ghi nợ vào GuestFolio" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="840" y="425" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf4-s06" value="&lt;b&gt;[WF04-S06]&lt;/b&gt;&lt;br&gt;Đẩy dữ liệu thời gian thực lên&lt;br&gt;&lt;b&gt;Daily Meal Prep Dashboard&lt;/b&gt; của Bếp" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="645" y="530" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf4-s07" value="&lt;b&gt;[WF04-S07]&lt;/b&gt;&lt;br&gt;Xem Dashboard &amp;amp; Cảnh báo Dị ứng đỏ&lt;br&gt;&lt;b style='color:#C0392B'&gt;(RBAC: Ẩn thông tin bệnh lý khác)&lt;/b&gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1B4F72;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1135" y="530" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf4-s08" value="&lt;b&gt;[WF04-S08]&lt;/b&gt;&lt;br&gt;Bắt đầu nấu &amp;amp; Đổi status = Preparing" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1135" y="625" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wf4-s09" value="&lt;b&gt;[WF04-S09]&lt;/b&gt;&lt;br&gt;Nấu xong món an toàn, dán nhãn&lt;br&gt;&amp;amp; Đổi status = Ready for Delivery" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1135" y="710" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf4-s10" value="&lt;b&gt;[WF04-S10]&lt;/b&gt;&lt;br&gt;Giao món đến Villa/Bàn ăn&lt;br&gt;&amp;amp; Xác nhận status = Delivered" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="1135" y="805" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- End -->
+        <mxCell id="wf4-end" value="Hoàn tất" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1B4F72;strokeColor=#154360;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="905" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="c4-1" edge="1" parent="1" source="wf4-start" target="wf4-s01" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c4-2" edge="1" parent="1" source="wf4-s01" target="wf4-s02" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c4-3" edge="1" parent="1" source="wf4-s02" target="wf4-s03" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c4-4" edge="1" parent="1" source="wf4-s03" target="wf4-s04" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c4-5" edge="1" parent="1" source="wf4-s04" target="wf4-dec1" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c4-6" edge="1" parent="1" source="wf4-dec1" target="wf4-s05" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Có phí phụ thu]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4-7" edge="1" parent="1" source="wf4-dec1" target="wf4-s06" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Trong gói]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4-7b" edge="1" parent="1" source="wf4-s05" target="wf4-s06" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c4-8" edge="1" parent="1" source="wf4-s06" target="wf4-s07" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c4-9" edge="1" parent="1" source="wf4-s07" target="wf4-s08" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c4-10" edge="1" parent="1" source="wf4-s08" target="wf4-s09" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c4-11" edge="1" parent="1" source="wf4-s09" target="wf4-s10" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c4-12" edge="1" parent="1" source="wf4-s10" target="wf4-end" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================================================================== -->
+  <!-- PAGE 5: WORKFLOW 5 - HOUSEKEEPING &amp; VILLA OPERATIONS                 -->
+  <!-- ==================================================================== -->
+  <diagram id="page-wf05" name="WF05 - Housekeeping &amp; Operations">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1600" background="#FFFFFF" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="wf5-title" value="&lt;b style='font-size:16px;color:#FFFFFF'&gt;IBM WORKFLOW CHART — WF05: TÁC NGHIỆP BUỒNG PHÒNG, QUẢN LÝ TIỆN ÍCH &amp;amp; BÁO CÁO SỰ CỐ VILLA&lt;/b&gt;&lt;br&gt;&lt;i style='font-size:11px;color:#EBF5FB'&gt;Ưu tiên dọn theo Check-in, Tự động hạch toán Folio &amp;amp; Khóa phòng bảo trì | Project: SWP391-HOS-03&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B4F72;strokeColor=#154360;align=left;spacingLeft=20;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="1420" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf5-lane-sys" value="System (Task Allocation &amp; Folio Engine)" style="swimlane;startSize=35;html=1;fillColor=#DAE8FC;strokeColor=#4A90E2;swimlaneFillColor=#F2F7FD;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="40" y="85" width="460" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf5-lane-hk" value="Housekeeper (Nhân viên Buồng phòng)" style="swimlane;startSize=35;html=1;fillColor=#EBF5FB;strokeColor=#2E86C1;swimlaneFillColor=#F9FCFE;fontStyle=1;fontSize=13;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="500" y="85" width="500" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf5-lane-rec" value="Receptionist &amp; Technical Team (Lễ tân &amp; Kỹ thuật)" style="swimlane;startSize=35;html=1;fillColor=#D4E6F1;strokeColor=#2980B9;swimlaneFillColor=#F5FAFC;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="1000" y="85" width="460" height="1480" as="geometry" />
+        </mxCell>
+
+        <!-- Start -->
+        <mxCell id="wf5-start" value="Bắt đầu" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#2E86C1;strokeColor=#1B4F72;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="245" y="140" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf5-s01" value="&lt;b&gt;[WF05-S01]&lt;/b&gt;&lt;br&gt;Quét danh sách Villa Needs Cleaning&lt;br&gt;&amp;amp; Gán ưu tiên High Priority theo Check-in" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="155" y="220" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf5-s02" value="&lt;b&gt;[WF05-S02]&lt;/b&gt;&lt;br&gt;Mở Task Dashboard trên di động,&lt;br&gt;nhận danh sách phân công theo ưu tiên" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="640" y="220" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf5-s03" value="&lt;b&gt;[WF05-S03]&lt;/b&gt;&lt;br&gt;Bắt đầu dọn Villa&lt;br&gt;(status = In-Progress)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="640" y="315" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf5-s04" value="&lt;b&gt;[WF05-S04]&lt;/b&gt;&lt;br&gt;Kiểm tra Minibar &amp;amp; Đồ giặt ủi" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="640" y="395" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf5-dec1" value="Có tiêu dùng&lt;br&gt;tiện ích phòng?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="685" y="475" width="130" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf5-s05" value="&lt;b&gt;[WF05-S05]&lt;/b&gt;&lt;br&gt;Nhập số lượng Minibar / Giặt ủi;&lt;br&gt;Hệ thống tự tạo FolioTransaction&lt;br&gt;&amp;amp; Cộng dồn nợ vào GuestFolio" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="155" y="475" width="230" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf5-dec2" value="Phát hiện sự cố&lt;br&gt;hư hại thiết bị?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="685" y="585" width="130" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Maintenance Branch -->
+        <mxCell id="wf5-s07" value="&lt;b&gt;[WF05-S07]&lt;/b&gt;&lt;br&gt;Chụp ảnh hiện trường &amp;amp;&lt;br&gt;Gửi báo cáo MaintenanceReport" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FDEDEC;strokeColor=#E74C3C;fontColor=#C0392B;" parent="1" vertex="1">
+          <mxGeometry x="640" y="695" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf5-s08" value="&lt;b&gt;[WF05-S08]&lt;/b&gt;&lt;br&gt;1. Đổi Villa.status = Maintenance&lt;br&gt;2. Khóa chặn Lễ tân gán khách&lt;br&gt;3. Bắn thông báo đến Đội Kỹ thuật" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FDEDEC;strokeColor=#E74C3C;fontColor=#C0392B;" parent="1" vertex="1">
+          <mxGeometry x="155" y="695" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf5-tech" value="Tiếp nhận bảo trì khẩn cấp&lt;br&gt;&amp;amp; Lên lịch sửa chữa thiết bị" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="695" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Normal Branch -->
+        <mxCell id="wf5-s09" value="&lt;b&gt;[WF05-S09]&lt;/b&gt;&lt;br&gt;Hoàn tất vệ sinh phòng,&lt;br&gt;bấm xác nhận Task Completed" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="640" y="800" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wf5-s10" value="&lt;b&gt;[WF05-S10]&lt;/b&gt;&lt;br&gt;Cập nhật Villa.status = Available&lt;br&gt;(Phòng xanh sạch sẵn sàng)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="155" y="795" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf5-rec" value="Màn hình Lễ tân cập nhật&lt;br&gt;Villa sẵn sàng để Check-in" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="795" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- End -->
+        <mxCell id="wf5-end" value="Hoàn tất" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1B4F72;strokeColor=#154360;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1205" y="895" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="c5-1" edge="1" parent="1" source="wf5-start" target="wf5-s01" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c5-2" edge="1" parent="1" source="wf5-s01" target="wf5-s02" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c5-3" edge="1" parent="1" source="wf5-s02" target="wf5-s03" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c5-4" edge="1" parent="1" source="wf5-s03" target="wf5-s04" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c5-5" edge="1" parent="1" source="wf5-s04" target="wf5-dec1" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c5-6" edge="1" parent="1" source="wf5-dec1" target="wf5-s05" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Có tiêu dùng]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5-7" edge="1" parent="1" source="wf5-dec1" target="wf5-dec2" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Không dùng]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5-7b" edge="1" parent="1" source="wf5-s05" target="wf5-dec2" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c5-8" edge="1" parent="1" source="wf5-dec2" target="wf5-s07" style="endArrow=classic;html=1;strokeColor=#E74C3C;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Có hư hại]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5-9" edge="1" parent="1" source="wf5-s07" target="wf5-s08" style="endArrow=classic;html=1;strokeColor=#E74C3C;strokeWidth=2;" />
+        <mxCell id="c5-10" edge="1" parent="1" source="wf5-s08" target="wf5-tech" style="endArrow=classic;html=1;strokeColor=#E74C3C;strokeWidth=2;" />
+        <mxCell id="c5-11" edge="1" parent="1" source="wf5-dec2" target="wf5-s09" style="endArrow=classic;html=1;strokeColor=#27AE60;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Bình thường]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5-12" edge="1" parent="1" source="wf5-s09" target="wf5-s10" style="endArrow=classic;html=1;strokeColor=#27AE60;strokeWidth=2;" />
+        <mxCell id="c5-13" edge="1" parent="1" source="wf5-s10" target="wf5-rec" style="endArrow=classic;html=1;strokeColor=#27AE60;strokeWidth=2;" />
+        <mxCell id="c5-14" edge="1" parent="1" source="wf5-rec" target="wf5-end" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================================================================== -->
+  <!-- PAGE 6: WORKFLOW 6 - CONSOLIDATED CHECKOUT &amp; BILLING                 -->
+  <!-- ==================================================================== -->
+  <diagram id="page-wf06" name="WF06 - Consolidated Checkout">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1600" background="#FFFFFF" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="wf6-title" value="&lt;b style='font-size:16px;color:#FFFFFF'&gt;IBM WORKFLOW CHART — WF06: QUYẾT TOÁN TÀI KHOẢN TRUNG TÂM (FOLIO), HÓA ĐƠN HỢP NHẤT &amp;amp; ĐÁNH GIÁ&lt;/b&gt;&lt;br&gt;&lt;i style='font-size:11px;color:#EBF5FB'&gt;Ràng buộc Consolidated Billing &amp;amp; Phân rã Doanh thu thời gian thực | Project: SWP391-HOS-03&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B4F72;strokeColor=#154360;align=left;spacingLeft=20;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="1420" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-lane-guest" value="Guest (Khách hàng)" style="swimlane;startSize=35;html=1;fillColor=#EBF5FB;strokeColor=#2E86C1;swimlaneFillColor=#F9FCFE;fontStyle=1;fontSize=13;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="40" y="85" width="300" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf6-lane-rec" value="Receptionist (Lễ tân)" style="swimlane;startSize=35;html=1;fillColor=#DAE8FC;strokeColor=#4A90E2;swimlaneFillColor=#F2F7FD;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="340" y="85" width="300" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf6-lane-sys" value="System (Consolidated Billing Engine)" style="swimlane;startSize=35;html=1;fillColor=#D4E6F1;strokeColor=#2980B9;swimlaneFillColor=#F5FAFC;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="640" y="85" width="400" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf6-lane-pay" value="Payment Gateway / POS" style="swimlane;startSize=35;html=1;fillColor=#EBF5FB;strokeColor=#2E86C1;swimlaneFillColor=#F9FCFE;fontStyle=1;fontSize=13;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1040" y="85" width="220" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="wf6-lane-mgr" value="Manager (Quản lý)" style="swimlane;startSize=35;html=1;fillColor=#DAE8FC;strokeColor=#4A90E2;swimlaneFillColor=#F2F7FD;fontStyle=1;fontSize=13;fontColor=#1B4F72;" parent="1" vertex="1">
+          <mxGeometry x="1260" y="85" width="200" height="1480" as="geometry" />
+        </mxCell>
+
+        <!-- Start -->
+        <mxCell id="wf6-start" value="Bắt đầu" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#2E86C1;strokeColor=#1B4F72;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="165" y="140" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-s01" value="&lt;b&gt;[WF06-S01]&lt;/b&gt;&lt;br&gt;Yêu cầu trả phòng (Check-out)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="100" y="220" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wf6-rec1" value="Tra cứu Booking &amp;amp; Chọn Check-out" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="400" y="220" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-s02" value="&lt;b&gt;[WF06-S02]&lt;/b&gt;&lt;br&gt;Quét kiểm tra Consolidated Billing:&lt;br&gt;1. Còn ca Spa nào chưa kết thúc?&lt;br&gt;2. Còn món F&amp;amp;B nào đang nấu dở?&lt;br&gt;3. Còn chi phí Minibar chưa đẩy?" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1B4F72;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="725" y="210" width="230" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-dec1" value="Còn dịch vụ&lt;br&gt;chưa hạch toán?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;fontColor=#154360;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="775" y="315" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="wf6-err1" value="Cảnh báo dịch vụ chưa xong&lt;br&gt;&amp;amp; Chặn xuất hóa đơn" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FDEDEC;strokeColor=#E74C3C;fontColor=#C0392B;" parent="1" vertex="1">
+          <mxGeometry x="645" y="415" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-s03" value="&lt;b&gt;[WF06-S03]&lt;/b&gt;&lt;br&gt;Tính tổng thanh toán hợp nhất:&lt;br&gt;[Gói còn lại] + [Spa ngoài] + [F&amp;amp;B ngoài]&lt;br&gt;+ [Minibar] + [Giặt] + [VAT] - [Cọc] - [Voucher]" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="725" y="495" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="wf6-s04" value="&lt;b&gt;[WF06-S04]&lt;/b&gt;&lt;br&gt;Tạo bản ghi Invoice (Pending)&lt;br&gt;&amp;amp; Xuất bảng kê đối soát" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="740" y="595" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-s05" value="&lt;b&gt;[WF06-S05]&lt;/b&gt;&lt;br&gt;Đối soát bảng kê &amp;amp; Chọn&lt;br&gt;phương thức thanh toán (Thẻ/QR/Tiền)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="100" y="595" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-s06" value="&lt;b&gt;[WF06-S06]&lt;/b&gt;&lt;br&gt;Xử lý giao dịch thanh toán" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1060" y="595" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-s07" value="&lt;b&gt;[WF06-S07]&lt;/b&gt;&lt;br&gt;1. Invoice.status = Paid&lt;br&gt;2. Khóa GuestFolio = Closed&lt;br&gt;3. Booking.status = Checked-Out&lt;br&gt;4. Villa.status = Needs Cleaning" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#27AE60;fontColor=#117A65;" parent="1" vertex="1">
+          <mxGeometry x="725" y="695" width="230" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-s09" value="&lt;b&gt;[WF06-S09]&lt;/b&gt;&lt;br&gt;Gửi đánh giá Review&lt;br&gt;(1-5 sao &amp;amp; Cảm nhận)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E86C1;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="100" y="795" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-s10" value="&lt;b&gt;[WF06-S10]&lt;/b&gt;&lt;br&gt;Phân rã doanh thu tự động&lt;br&gt;(Packages, Spa, F&amp;amp;B, Ops)&lt;br&gt;Cập nhật Analytics Dashboard" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1B4F72;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="725" y="795" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wf6-mgr" value="Xem báo cáo doanh thu &amp;amp;&lt;br&gt;Xuất báo cáo công suất (Excel)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontColor=#154360;" parent="1" vertex="1">
+          <mxGeometry x="1270" y="795" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- End -->
+        <mxCell id="wf6-end" value="Hoàn tất" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1B4F72;strokeColor=#154360;fontColor=#FFFFFF;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1335" y="895" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="c6-1" edge="1" parent="1" source="wf6-start" target="wf6-s01" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-2" edge="1" parent="1" source="wf6-s01" target="wf6-rec1" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-3" edge="1" parent="1" source="wf6-rec1" target="wf6-s02" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-4" edge="1" parent="1" source="wf6-s02" target="wf6-dec1" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-5" edge="1" parent="1" source="wf6-dec1" target="wf6-err1" style="endArrow=classic;html=1;strokeColor=#E74C3C;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Còn dịch vụ dở dang]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c6-6" edge="1" parent="1" source="wf6-dec1" target="wf6-s03" style="endArrow=classic;html=1;strokeColor=#27AE60;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" value="[Sẵn sàng]" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c6-7" edge="1" parent="1" source="wf6-s03" target="wf6-s04" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-8" edge="1" parent="1" source="wf6-s04" target="wf6-s05" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-9" edge="1" parent="1" source="wf6-s05" target="wf6-s06" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-10" edge="1" parent="1" source="wf6-s06" target="wf6-s07" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-11" edge="1" parent="1" source="wf6-s07" target="wf6-s09" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-12" edge="1" parent="1" source="wf6-s07" target="wf6-s10" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-13" edge="1" parent="1" source="wf6-s10" target="wf6-mgr" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+        <mxCell id="c6-14" edge="1" parent="1" source="wf6-mgr" target="wf6-end" style="endArrow=classic;html=1;strokeColor=#2E86C1;strokeWidth=2;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

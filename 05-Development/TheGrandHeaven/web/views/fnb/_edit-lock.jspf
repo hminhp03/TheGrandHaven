@@ -1,0 +1,37 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%--
+  _edit-lock.jspf — Dòng "Đặt lúc 15:40 · Sau 15:45 sẽ không thể chỉnh sửa món ăn" của một bữa đã đặt.
+  Module 4 · UC16 · Actor: Guest · Nguyễn Đức Cảnh
+  Đầu vào: "meal" (MealSection đã có đơn, lockedByWindow), "fnbServerNow", "lockBtn" = true để hiện nút "Chỉnh sửa món".
+  fnb-lock.js: tới đúng giờ khoá thì đổi dòng chữ sang "đã khoá" và làm mờ nút, không cần tải lại trang.
+  Server vẫn chặn thật (KitchenCutoffUtil.canChange → M4-017).
+--%>
+<div class="fnb-lockline${meal.editable ? '' : ' is-locked'}" data-fnb-lock="${meal.editable ? meal.lockEpochMillis : ''}" data-server-now="${fnbServerNow}">
+<%-- Thanh khoá: data-fnb-lock là mốc khoá, data-server-now là giờ server
+     fnb-lock.js dòng 45 đọc hai mốc này để đếm ngược 5 phút --%>
+  <svg class="fnb-lockline__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><%-- Biểu tượng ổ khoá --%>
+  <p class="fnb-lockline__text" aria-live="polite"><%-- Dòng chữ (trình đọc màn hình đọc khi đổi) --%>
+    <span class="fnb-lockline__open"><fmt:message key="lock.open"><fmt:param value="${meal.servingsSelected}"/><fmt:param value="${fn:escapeXml(gh:clock(meal.orderedAt, L))}"/><fmt:param value="${fn:escapeXml(gh:clock(meal.lockAt, L))}"/></fmt:message></span><%-- Chữ khi còn sửa được: "Đặt lúc … · Sau … sẽ không thể chỉnh sửa" --%>
+    <span class="fnb-lockline__closed"><fmt:message key="lock.closed"><fmt:param value="${meal.servingsSelected}"/><fmt:param value="${fn:escapeXml(gh:clock(meal.orderedAt, L))}"/><fmt:param value="${fn:escapeXml(gh:clock(meal.lockAt, L))}"/></fmt:message></span><%-- Chữ khi đã khoá (CSS hiện khi có is-locked) --%>
+  </p>
+  <c:if test="${lockBtn}"><%-- Chỉ in nút khi lockBtn = true (trang xác nhận đặt ở dòng 104) --%>
+    <c:choose><%-- Chọn: --%>
+      <c:when test="${meal.editable}"><%-- Bữa còn sửa được (MealSection.isEditable dòng 112) → link dòng 27 để mở lại trang sửa món --%>
+        <%-- [ĐIỀU HƯỚNG] NÚT "Sửa món" (lock.edit) trong thanh khóa giờ chốt
+             → Đích            : GET /fnb/meals?date=<ngày>&edit=1
+             → Servlet xử lý   : PreselectMealServlet.java doGet() dòng 108 để mở trang chọn món hoặc trang xác nhận
+             → Trang hiển thị : meal-selection.jsp (VIEW_SELECTION dòng 64, forward dòng 284)
+             → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /fnb/meals?date=<ngày>&edit=1 ; F12 >
+                 Network thấy GET Status 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet
+                 xử lý" ở trên. --%>
+<%-- ChinhSuaMon-1 → fnb.js dòng 1158 --%>        <a class="fnb-lockline__btn" data-fnb-lock-btn href="${ctx}/fnb/meals?date=${fn:escapeXml(plan.isoDate)}&amp;edit=1"><fmt:message key="lock.edit"/><%-- VI: Chỉnh sửa món --%></a>
+        <%-- Nút "Chỉnh sửa món", chỉ hiện khi còn trong 5 phút
+             fnb.js dòng 1158 bắt click, tải trang ở nền; hết giờ thì fnb-lock.js dòng 13 khoá nút
+             → PreselectMealServlet.java dòng 67 để Tomcat chọn đúng servlet nhận /fnb/meals, doGet dòng 108 --%>
+      </c:when>
+      <c:otherwise><%-- Hết hạn → span xám dòng 33 để hiện nút xám khi hết giờ --%>
+        <span class="fnb-lockline__btn" aria-disabled="true"><fmt:message key="lock.edit"/><%-- VI: Chỉnh sửa món --%></span>
+      </c:otherwise>
+    </c:choose>
+  </c:if>
+</div>

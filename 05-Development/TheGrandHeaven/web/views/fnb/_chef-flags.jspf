@@ -1,0 +1,43 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 cho file con --%>
+<%-- Module 4 · cờ dị ứng và chế độ ăn của một đơn cho bếp (UC17, BR-03: không tên khách, không bệnh lý thể chất).
+     Trước khi include: fnbCard = KitchenOrderCard. Nhãn dị ứng từ Service có dạng "Peanut allergy: severe". --%>
+<c:choose><%-- Chọn: --%>
+  <%-- BR-03: F&B Staff không được xem dị ứng / chế độ ăn (Service cũng không đọc health_profile) --%>
+  <c:when test="${not seesHealth}"><%-- Vai trò không được xem sức khoẻ (F&B Staff) → không hiện gì (UC20 che hồ sơ) --%>
+    <p class="fnb-noallergy is-locked"><span aria-hidden="true">🔒</span> <fmt:message key="chef.health.hidden"/><%-- VI: Dị ứng: chỉ Chef xem --%></p>
+  </c:when>
+  <c:otherwise><%-- Được xem (Chef, Admin): --%>
+<c:choose><%-- Chọn: --%>
+  <c:when test="${not empty fnbCard.foodAllergies}"><%-- Phiếu có dị ứng thực phẩm thì… --%>
+    <div class="fnb-allergy" role="note"><%-- …khung cảnh báo dị ứng --%>
+      <span class="fnb-allergy__title"><span aria-hidden="true">⚠</span> <fmt:message key="chef.allergy"/><%-- VI: Dị ứng thực phẩm — làm riêng --%></span>
+      <ul class="fnb-allergy__list"><%-- …danh sách --%>
+        <c:forEach var="flag" items="${fnbCard.foodAllergies}"><%-- …lặp qua từng dị ứng (dạng "Peanut allergy: severe") --%>
+          <c:set var="flagName" value="${fn:contains(flag, ' allergy') ? fn:substringBefore(flag, ' allergy') : flag}"/><%-- …tách tên chất (phần trước " allergy") --%>
+          <c:set var="flagSev" value="${fn:contains(flag, ': ') ? fn:toLowerCase(fn:trim(fn:substringAfter(flag, ': '))) : ''}"/><%-- …tách mức độ (phần sau ": ") --%>
+          <fmt:message var="flagSevText" key="chef.sev.${fn:replace(flagSev, ' ', '-')}"/><%-- …dịch mức độ (khoá chef.sev.*) --%>
+          <li><%-- …một dòng --%>
+            <b><c:out value="${L == 'vi' ? gh:allergens(fn:toLowerCase(flagName), L) : flagName}"/></b><%-- …tên chất (tiếng Việt thì dịch) --%>
+            <c:if test="${not empty flagSev}"><%-- …có mức độ thì… --%>
+              <span class="fnb-allergy__sev ${flagSev == 'severe' or flagSev == 'life-threatening' ? 'is-high' : ''}"><c:out value="${fn:startsWith(flagSevText, '???') ? flagSev : flagSevText}"/></span><%-- …nhãn mức độ; nặng/đe doạ tính mạng thì màu đỏ --%>
+            </c:if>
+          </li>
+        </c:forEach>
+      </ul>
+    </div>
+  </c:when>
+  <c:otherwise><%-- Không có dị ứng: --%>
+    <p class="fnb-noallergy"><span aria-hidden="true">✓</span> <fmt:message key="chef.noAllergy"/><%-- VI: Không ghi nhận dị ứng thực phẩm --%></p>
+  </c:otherwise>
+</c:choose>
+<c:if test="${not empty fnbCard.dietaryPreferences}"><%-- Có chế độ ăn (chay, halal…) thì… --%>
+  <div class="fnb-diets"><%-- …khung chế độ ăn --%>
+    <span class="fnb-diets__label"><fmt:message key="chef.diet"/><%-- VI: Chế độ ăn --%></span>
+    <c:forEach var="pref" items="${fnbCard.dietaryPreferences}"><%-- …lặp qua từng chế độ --%>
+      <fmt:message var="prefText" key="chef.diet.${fn:toLowerCase(fn:replace(fn:trim(pref), ' ', '-'))}"/><%-- …dịch tên (khoá chef.diet.*) --%>
+      <span class="fnb-diet"><c:out value="${fn:startsWith(prefText, '???') ? pref : prefText}"/></span><%-- …nhãn; không có bản dịch thì giữ nguyên --%>
+    </c:forEach>
+  </div>
+</c:if>
+  </c:otherwise>
+</c:choose>

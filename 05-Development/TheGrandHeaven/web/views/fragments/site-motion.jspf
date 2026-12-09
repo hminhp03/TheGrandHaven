@@ -1,0 +1,26 @@
+<%-- Shared guest navigation: native document transitions preserve forms, auth and browser history. --%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<c:if test="${not requestScope.siteMotionIncluded}">
+  <c:set var="siteMotionIncluded" value="${true}" scope="request"/>
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/site-motion.css?v=20261103-unified-2">
+  <script src="${pageContext.request.contextPath}/assets/js/site-motion.js?v=20261104-first-reveal"></script>
+  <%-- Load dictionaries before first reveal, rather than after the visible page/footer. --%>
+  <c:set var="siteMotionPath" value="${empty requestScope['jakarta.servlet.forward.request_uri'] ? pageContext.request.requestURI : requestScope['jakarta.servlet.forward.request_uri']}"/>
+  <script src="${pageContext.request.contextPath}/assets/js/i18n-workspaces.js?v=20261102-admin-health-1"></script>
+  <script src="${pageContext.request.contextPath}/assets/js/i18n-public.js?v=20261030-utf8-all"></script>
+  <c:if test="${siteMotionPath.contains('/packages')}">
+    <script src="${pageContext.request.contextPath}/assets/js/i18n-packages.js?v=20261030-utf8-all"></script>
+  </c:if>
+  <c:if test="${siteMotionPath.contains('/booking') or siteMotionPath.contains('/my-bookings')}">
+    <script src="${pageContext.request.contextPath}/assets/js/i18n-booking.js?v=20261030-utf8-all"></script>
+  </c:if>
+  <c:if test="${siteMotionPath.contains('/health')}">
+    <script src="${pageContext.request.contextPath}/assets/js/i18n-health.js?v=20261102-health-2"></script>
+  </c:if>
+  <c:if test="${siteMotionPath.contains('/auth') or siteMotionPath.contains('/account')}">
+    <script src="${pageContext.request.contextPath}/assets/js/i18n-auth.js?v=20261103-auth-1"></script>
+    <script src="${pageContext.request.contextPath}/assets/js/i18n-register.js?v=20261103-register-1"></script>
+    <script src="${pageContext.request.contextPath}/assets/js/i18n-account.js?v=20261103-account-pdf-1"></script>
+  </c:if>
+  <script src="${pageContext.request.contextPath}/assets/js/i18n.js?v=20261104-first-reveal"></script>
+</c:if>

@@ -1,0 +1,473 @@
+' ==============================================================================
+' THE GRAND HAVEN - WELLNESS RESORT & SPA MANAGEMENT SYSTEM
+' SWP391-HOS-03 | FA26-ISP392-IS2005-G4
+' ACTIVITY DIAGRAMS FOR 6 CORE BUSINESS WORKFLOWS (PLANTUML SPECIFICATION)
+' Styling: Blue Theme (#EBF5FB, #2E86C1, #1B4F72), Shadowing: True
+' ==============================================================================
+
+' ------------------------------------------------------------------------------
+' WORKFLOW 1: AUTHENTICATION, SENSITIVE HEALTH PROFILE & RIGHT TO DELETION
+' ------------------------------------------------------------------------------
+@startuml WF01_Auth_Health_RightToDeletion
+title Activity Diagram — WF01: Xác thực, Hồ sơ Sức khỏe Nhạy cảm & Quyền Xóa Dữ liệu\n(Nghị định 356/2025/NĐ-CP & RBAC Data Minimization)
+
+skinparam shadowing true
+skinparam backgroundColor #FFFFFF
+skinparam ActivityBackgroundColor #EBF5FB
+skinparam ActivityBorderColor #1B4F72
+skinparam ActivityFontColor #154360
+skinparam DiamondBackgroundColor #FFFFFF
+skinparam DiamondBorderColor #1B4F72
+skinparam DiamondFontColor #154360
+skinparam ArrowColor #2980B9
+skinparam NoteBackgroundColor #E8F8F5
+skinparam NoteBorderColor #117A65
+skinparam NoteFontColor #0E6251
+
+|#EBF5FB|Guest (Khách hàng)|
+|#D4E6F1|System (Hệ thống The Grand Haven)|
+|#E8F4F8|Configured Email Service|
+
+|Guest (Khách hàng)|
+start
+:WF01-S01: Truy cập trang đăng ký bằng email/mật khẩu;
+
+
+  |Guest (Khách hàng)|
+  :WF01-S02c: Nhập Họ tên, Email, Mật khẩu;
+  |System (Hệ thống The Grand Haven)|
+  :WF01-S03: Kiểm tra định dạng, lưu mật khẩu (hiện dạng chữ),
+  Tạo bản ghi Account với status = Pending;
+  |Configured Email Service|
+  :WF01-S04: Gửi email kèm Token xác thực có hạn 16 phút;
+  |Guest (Khách hàng)|
+  :WF01-S05a: Mở hộp thư, nhấp vào liên kết xác thực;
+  |System (Hệ thống The Grand Haven)|
+  :WF01-S05b: Xác thực Token, đánh dấu email đã xác minh;\nchuyển Login; tạo phiên sau khi đăng nhập;
+
+|System (Hệ thống The Grand Haven)|
+:WF01-S06: Hiển thị biểu mẫu "Dietary & Health Profile"
+với các ô Checkbox đồng ý **CHƯA ĐƯỢC CHỌN MẶC ĐỊNH**;
+note right
+  **Tuân thủ Điều 6 Nghị định 356/2025/NĐ-CP:**
+  Không được sử dụng pre-checked box cho
+  dữ liệu sức khỏe/chế độ ăn nhạy cảm.
+end note
+
+|Guest (Khách hàng)|
+:WF01-S07: Nhập triệu chứng thể chất (đau lưng, cơ)
+và chế độ ăn/dị ứng (chay, dị ứng đậu phộng);
+
+if (Khách có chủ động tích chọn ô đồng ý?) then (Không)
+  |System (Hệ thống The Grand Haven)|
+  :Chặn gửi form, hiển thị thông báo yêu cầu
+  chấp thuận rõ ràng để xử lý dữ liệu y tế;
+  detach
+else (Có)
+  |System (Hệ thống The Grand Haven)|
+  :WF01-S08a: Ghi nhận bản ghi ConsentLog (timestamp, loại đồng ý);
+  :WF01-S08b: Mã hóa ghi chú notes_encrypted (AES-256);
+  :WF01-S08c: Lưu các nhóm dữ liệu vào health_profile; mã hóa ghi chú;
+  :Thông báo lưu hồ sơ bảo mật thành công;
+endif
+
+-[#999999,dashed]-> Khách hoàn thành kỳ nghỉ và đã thanh toán xong (Check-out);
+
+|Guest (Khách hàng)|
+:WF01-S09: Gửi yêu cầu thực hiện "Quyền được Xóa Dữ liệu" (Right to Deletion);
+
+|System (Hệ thống The Grand Haven)|
+if (Còn đơn đặt chỗ active hoặc chưa hoàn tất thanh toán?) then (Có)
+  :Từ chối xóa dữ liệu, yêu cầu hoàn tất lưu trú trước;
+  stop
+else (Không)
+  :WF01-S10a: Xóa vĩnh viễn các nhóm dữ liệu trong health_profile;
+  :WF01-S10b: Ghi nhận Audit Log sự kiện xóa (chỉ lưu guest_id và timestamp);
+  :Thông báo dữ liệu y tế đã được xóa vĩnh viễn;
+  stop
+endif
+
+@enduml
+
+' ------------------------------------------------------------------------------
+' WORKFLOW 2: RETREAT BOOKING, ONLINE DEPOSIT & CHECK-IN DECLARATION
+' ------------------------------------------------------------------------------
+@startuml WF02_Booking_Deposit_CheckIn
+title Activity Diagram — WF02: Đặt Gói Nghỉ Dưỡng, Đặt Cọc Trực Tuyến & Check-in Tạm Trú\n(Luật Cư trú 2020 & Quản lý Trạng thái Villa)
+
+skinparam shadowing true
+skinparam backgroundColor #FFFFFF
+skinparam ActivityBackgroundColor #EBF5FB
+skinparam ActivityBorderColor #1B4F72
+skinparam ActivityFontColor #154360
+skinparam DiamondBackgroundColor #FFFFFF
+skinparam DiamondBorderColor #1B4F72
+skinparam ArrowColor #2980B9
+
+|#EBF5FB|Guest (Khách hàng)|
+|#D4E6F1|System (Hệ thống The Grand Haven)|
+|#E8F4F8|Payment Gateway API (VNPay / Stripe)|
+|#D4E6F1|Receptionist (Lễ tân)|
+
+|Guest (Khách hàng)|
+start
+:WF02-S01: Xem danh mục Gói nghỉ dưỡng theo mục tiêu (GWI Standards);
+:WF02-S02: Chọn Gói, khoảng ngày Check-in/Check-out và Hạng Villa;
+
+|System (Hệ thống The Grand Haven)|
+:Kiểm tra tính khả dụng của số lượng Villa thuộc hạng đã chọn;
+if (Còn Villa trống trong khoảng ngày?) then (Hết phòng)
+  :Gợi ý ngày khác hoặc hạng Villa khác;
+  detach
+else (Còn phòng)
+  :WF02-S03: Tính tổng tiền Booking và số tiền đặt cọc tối thiểu;
+  :Hiển thị trang tóm tắt đơn đặt chỗ;
+endif
+
+|Guest (Khách hàng)|
+:WF02-S04: Bấm "Thanh toán Đặt cọc";
+
+|System (Hệ thống The Grand Haven)|
+:Khởi tạo giao dịch cọc và chuyển hướng sang cổng thanh toán;
+
+|Payment Gateway API (VNPay / Stripe)|
+:WF02-S05: Tiếp nhận thông tin thẻ/tài khoản và xử lý thanh toán cọc;
+if (Giao dịch thành công?) then (Thất bại / Hết hạn)
+  :Trả mã lỗi thanh toán;
+  |System (Hệ thống The Grand Haven)|
+  :Hủy giữ chỗ tạm thời và thông báo cho khách;
+  detach
+else (Thành công)
+  :WF02-S06: Gửi tín hiệu Webhook/IPN xác nhận thanh toán thành công;
+endif
+
+|System (Hệ thống The Grand Haven)|
+:Tạo bản ghi Booking trạng thái Confirmed;
+:Tự động mở tài khoản trung tâm GuestFolio;
+:Gửi email xác nhận kèm mã Booking và lịch trình tổng quan;
+
+-[#999999,dashed]-> Vào ngày khách đến khu nghỉ dưỡng (Arrival Day);
+
+|Receptionist (Lễ tân)|
+:WF02-S08: Mở Dashboard "Today's Arrivals" kiểm tra danh sách khách;
+:WF02-S09: Tiếp đón khách và đối chiếu giấy tờ tùy thân (CCCD/Passport);
+
+|System (Hệ thống The Grand Haven)|
+:WF02-S10: Lưu bản ghi ResidenceDeclaration (Mã hóa số định danh)
+phục vụ báo cáo Công an địa phương theo **Luật Cư trú 2020**;
+
+|Receptionist (Lễ tân)|
+:WF02-S11: Chọn một căn Villa vật lý cụ thể để bàn giao;
+
+|System (Hệ thống The Grand Haven)|
+if (Căn Villa có trạng thái Available?) then (Không - Bận/Đang dọn)
+  :Cảnh báo Villa chưa sẵn sàng, yêu cầu chọn căn khác;
+  detach
+else (Có - Sẵn sàng)
+  :WF02-S12a: Cập nhật Booking.status = Checked-In;
+  :WF02-S12b: Chuyển Villa.status = Occupied;
+  :WF02-S12c: Kích hoạt quyền truy cập dịch vụ cho Guest;
+  |Receptionist (Lễ tân)|
+  :Bàn giao chìa khóa Villa cho khách;
+  stop
+endif
+
+@enduml
+
+' ------------------------------------------------------------------------------
+' WORKFLOW 3: 2D SPA SCHEDULING ENGINE & THERAPY EXECUTION
+' ------------------------------------------------------------------------------
+@startuml WF03_Spa_Scheduling_Engine
+title Activity Diagram — WF03: Động cơ Xếp lịch Trị liệu Spa 2 Chiều (Therapist + Room) & Trị liệu\n(2-Dimensional Double-Booking Prevention & Data Minimization)
+
+skinparam shadowing true
+skinparam backgroundColor #FFFFFF
+skinparam ActivityBackgroundColor #EBF5FB
+skinparam ActivityBorderColor #1B4F72
+skinparam ActivityFontColor #154360
+skinparam DiamondBackgroundColor #FFFFFF
+skinparam DiamondBorderColor #1B4F72
+skinparam ArrowColor #2980B9
+
+|#EBF5FB|Guest / Receptionist|
+|#D4E6F1|System (Hệ thống The Grand Haven)|
+|#D4E6F1|Therapist (Chuyên viên Spa)|
+
+|Guest / Receptionist|
+start
+:WF03-S01: Chọn dịch vụ Spa/Yoga và chọn ngày, khung giờ mong muốn;
+
+|System (Hệ thống The Grand Haven)|
+:WF03-S02: Kích hoạt Động cơ kiểm tra khả dụng 2 Chiều (2D Locking);
+note right
+  **Ràng buộc Chống Trùng Lịch 2D:**
+  Phải thỏa mãn ĐỒNG THỜI trong 1 Transaction:
+  1. Chuyên viên (Therapist) có kỹ năng & Đang Rảnh
+  2. Phòng Trị liệu (TreatmentRoom) tương thích & Đang Trống
+end note
+
+if (Cả Chuyên viên VÀ Phòng cùng khả dụng?) then (1 trong 2 Bận)
+  :Báo lỗi xung đột lịch và hiển thị các khung giờ trống lân cận;
+  detach
+else (Cả 2 cùng Rảnh)
+  :WF03-S03: Khóa tài nguyên và tạo SpaSession với status = Scheduled;
+  if (Dịch vụ nằm ngoài tiêu chuẩn gói?) then (Có - Tính phí phụ thu)
+    :WF03-S04: Tự động ghi folio_line_item (charge_type = "Extra Spa Session")
+    cộng dồn chi phí vào folio của khách;
+  else (Đã bao gồm trong gói)
+    :Trừ số lượt Spa còn lại trong gói tiêu chuẩn;
+  endif
+endif
+
+-[#999999,dashed]-> Đến khung giờ ca trị liệu;
+
+|Therapist (Chuyên viên Spa)|
+:WF03-S05: Mở Daily Working Schedule trên thiết bị làm việc;
+:WF03-S06: Xem ghi chú sức khỏe thể chất của khách;
+|System (Hệ thống The Grand Haven)|
+note right
+  **RBAC Data Minimization:**
+  Chỉ hiển thị ghi chú chấn thương thể chất (HealthProfile).
+  Ẩn hoàn toàn thông tin dị ứng thức ăn hoặc chi phí.
+end note
+
+|Therapist (Chuyên viên Spa)|
+:WF03-S07: Thực hiện bài trị liệu chuyên sâu cho khách;
+:WF03-S08: Cập nhật trạng thái ca trị liệu;
+
+|System (Hệ thống The Grand Haven)|
+if (Khách có tham dự?) then (Không - No Show)
+  :Cập nhật SpaSession.status = No-Show;
+else (Có)
+  :WF03-S09a: Cập nhật SpaSession.status = Completed;
+  :WF03-S09b: Giải phóng phòng Spa (treatment_room.status = Available);
+  :WF03-S09c: Giải phóng lịch làm việc của Therapist (status = Available);
+endif
+stop
+
+@enduml
+
+' ------------------------------------------------------------------------------
+' WORKFLOW 4: DIETARY F&B MANAGEMENT & MEAL PREPARATION
+' ------------------------------------------------------------------------------
+@startuml WF04_Dietary_FB_Management
+title Activity Diagram — WF04: Quản lý Chế độ Ăn uống Cá nhân hóa & Bếp Phục vụ Suất ăn\n(Dietary Filter & Daily Meal Prep Dashboard)
+
+skinparam shadowing true
+skinparam backgroundColor #FFFFFF
+skinparam ActivityBackgroundColor #EBF5FB
+skinparam ActivityBorderColor #1B4F72
+skinparam ActivityFontColor #154360
+skinparam DiamondBackgroundColor #FFFFFF
+skinparam DiamondBorderColor #1B4F72
+skinparam ArrowColor #2980B9
+
+|#EBF5FB|Guest (Khách hàng)|
+|#D4E6F1|System (Hệ thống The Grand Haven)|
+|#D4E6F1|Chef / F&B Staff (Nhà bếp & Phục vụ)|
+
+|Guest (Khách hàng)|
+start
+:WF04-S01: Mở menu đặt bữa ăn hàng ngày trên ứng dụng;
+
+|System (Hệ thống The Grand Haven)|
+:WF04-S02: Truy xuất DietaryProfile của khách (thông tin dị ứng & ăn kiêng);
+:Kích hoạt Bộ lọc Dị ứng (Dietary Filter);
+note right
+  **Bảo vệ An toàn Thực phẩm:**
+  Tự động ẩn/làm mờ các món chứa thành phần
+  dị ứng (đậu phộng, hải sản, sữa, gluten)
+  và ưu tiên món phù hợp chế độ (Vegan, Keto).
+end note
+:Hiển thị thực đơn cá nhân hóa an toàn;
+
+|Guest (Khách hàng)|
+:WF04-S03: Chọn món ăn trong gói hoặc chọn thêm món a-la-carte ngoài gói;
+:Nhập ghi chú khẩu vị riêng (nếu có);
+:WF04-S04: Bấm xác nhận gửi đơn đặt bữa (MealOrder);
+
+|System (Hệ thống The Grand Haven)|
+:Tạo MealOrder (status = Pending) và danh sách MealOrderItem;
+if (Đơn có chứa món gọi thêm ngoài gói?) then (Có - Tính phí)
+  :WF04-S05: Tự động tạo FolioTransaction (loại ExtraFB)
+  và ghi nợ vào GuestFolio của khách;
+else (Nằm trong tiêu chuẩn gói)
+  :Ghi nhận đơn ăn theo quyền lợi gói;
+endif
+:WF04-S06: Đẩy đơn theo thời gian thực lên Daily Meal Prep Dashboard của Bếp;
+
+|Chef / F&B Staff (Nhà bếp & Phục vụ)|
+:WF04-S07: Xem danh sách món ăn cần chuẩn bị;
+note right
+  **RBAC Data Minimization:**
+  Chef thấy **Cảnh báo Dị ứng nổi bật (Màu đỏ)**.
+  Không nhìn thấy bệnh án cơ xương khớp hay thông tin thẻ.
+end note
+:WF04-S08: Bắt đầu chế biến, chuyển status đơn sang Preparing;
+:WF04-S09: Nấu xong món ăn an toàn, dán nhãn Villa/Bàn,
+chuyển status đơn sang Ready for Delivery;
+:WF04-S10: Giao thức ăn đến tận Villa/Bàn ăn và xác nhận Delivered;
+
+|System (Hệ thống The Grand Haven)|
+:Cập nhật trạng thái hoàn thành đơn hàng;
+stop
+
+@enduml
+
+' ------------------------------------------------------------------------------
+' WORKFLOW 5: HOUSEKEEPING OPERATIONS & VILLA MAINTENANCE
+' ------------------------------------------------------------------------------
+@startuml WF05_Housekeeping_Operations
+title Activity Diagram — WF05: Tác nghiệp Buồng phòng, Quản lý Tiện ích & Báo cáo Sự cố Villa\n(Ưu tiên dọn dẹp theo Check-in, Tự động hạch toán Folio & Khóa phòng Bảo trì)
+
+skinparam shadowing true
+skinparam backgroundColor #FFFFFF
+skinparam ActivityBackgroundColor #EBF5FB
+skinparam ActivityBorderColor #1B4F72
+skinparam ActivityFontColor #154360
+skinparam DiamondBackgroundColor #FFFFFF
+skinparam DiamondBorderColor #1B4F72
+skinparam ArrowColor #2980B9
+
+|#BBDEFB|System (Hệ thống The Grand Haven)|
+|#E3F2FD|Housekeeper (Nhân viên Buồng phòng)|
+|#FFF9C4|Maintenance Staff (Kỹ thuật viên)|
+
+|System (Hệ thống The Grand Haven)|
+start
+:WF05-S01: Quét danh sách Villa cần dọn (housekeeping_status = "Dirty")
+và đối chiếu danh sách khách dự kiến Check-in hôm nay;
+:Tự động phân loại ưu tiên Cleaning Task:
+• P1 (High): Villa khách sắp Check-in
+• P2 (Medium): Villa vừa Checkout
+• P3 (Low): Villa khách đang lưu trú (Stayover);
+
+|Housekeeper (Nhân viên Buồng phòng)|
+:WF05-S02: Mở bảng phân công công việc trên thiết bị di động;
+:WF05-S03: Tiếp nhận Villa ưu tiên P1, bấm "Bắt đầu dọn" (status = In-Progress);
+:WF05-S04: Kiểm tra Minibar và thu nhận đồ giặt ủi của khách (nếu có);
+
+if (Có tiêu dùng Minibar hoặc đồ Giặt ủi?) then (Có)
+  :WF05-S05: Nhập số lượng đồ Minibar / món đồ giặt vào ứng dụng
+  (BR-10: Nhân viên không nhập giá tiền);
+  |System (Hệ thống The Grand Haven)|
+  :Tra cứu bảng giá niêm yết (Ancillary_Item / Laundry_Pricing) server-side;
+  :Tự động tạo bản ghi và đẩy chi phí vào GuestFolio (folio_line_item);
+endif
+
+|Housekeeper (Nhân viên Buồng phòng)|
+:Kiểm tra trang thiết bị và cơ sở vật chất trong Villa;
+
+if (Phát hiện thiết bị hỏng hóc (Điều hòa, Khóa từ, Nước)?) then (Có sự cố)
+  :WF05-S07: Mở "Báo cáo sự cố", chọn thiết bị, mức độ nghiêm trọng
+  (Critical / Major / Minor), đính kèm ảnh và gửi MaintenanceReport;
+  |System (Hệ thống The Grand Haven)|
+  if (Villa hiện đang có khách lưu trú?) then (Đang có khách)
+    :WF05-S08: Áp dụng Khóa hoãn (Deferred Lock - DEFER_GUEST_IN_VILLA);
+    :Chờ đến khi khách Checkout mới khóa chính thức;
+  else (Phòng trống)
+    :WF05-S08: Chuyển front_desk_status = "Out of Order" (OOO);
+    :Khóa phòng tức thời, chặn Lễ tân Check-in;
+  endif
+  :Gửi thông báo khẩn cấp đến Đội ngũ Kỹ thuật Bảo trì;
+  |Maintenance Staff (Kỹ thuật viên)|
+  :WF05-S08b: Tiếp nhận phiếu bảo trì (status = In-Progress),
+  tiến hành kiểm tra và sửa chữa thiết bị;
+  :Xác nhận sửa chữa hoàn tất (status = Resolved);
+  |System (Hệ thống The Grand Haven)|
+  :Tự động mở khóa phòng, phục hồi front_desk_status = "Vacant"
+  và chuyển housekeeping_status = "Dirty" (Post-Maintenance Clean);
+  |Housekeeper (Nhân viên Buồng phòng)|
+  :Dọn dẹp vệ sinh lại sau bảo trì;
+else (Villa hoàn toàn bình thường)
+endif
+
+|Housekeeper (Nhân viên Buồng phòng)|
+:WF05-S09: Thực hiện vệ sinh theo checklist tiêu chuẩn AHLA (100%),
+bấm "Xác nhận dọn xong" (Completed);
+
+|System (Hệ thống The Grand Haven)|
+:WF05-S10: Cập nhật Villa.housekeeping_status = "Clean"
+và Villa.front_desk_status = "Vacant";
+:Đồng bộ thời gian thực sang màn hình Lễ tân
+(Villa màu xanh, sẵn sàng đón khách mới);
+stop
+
+@enduml
+
+' ------------------------------------------------------------------------------
+' WORKFLOW 6: CONSOLIDATED CHECKOUT, BILLING & EXPERIENCE REVIEW
+' ------------------------------------------------------------------------------
+@startuml WF06_Consolidated_Billing_Checkout
+title Activity Diagram — WF06: Quyết toán Folio Trung tâm, Hóa đơn Hợp nhất & Đánh giá Trải nghiệm\n(Consolidated Billing Constraint & Phân rã Doanh thu)
+
+skinparam shadowing true
+skinparam backgroundColor #FFFFFF
+skinparam ActivityBackgroundColor #EBF5FB
+skinparam ActivityBorderColor #1B4F72
+skinparam ActivityFontColor #154360
+skinparam DiamondBackgroundColor #FFFFFF
+skinparam DiamondBorderColor #1B4F72
+skinparam ArrowColor #2980B9
+
+|#EBF5FB|Guest (Khách hàng)|
+|#D4E6F1|Receptionist (Lễ tân)|
+|#D4E6F1|System (Hệ thống The Grand Haven)|
+|#E8F4F8|Payment Gateway / POS|
+|#D4E6F1|Manager (Quản lý Resort)|
+
+|Guest (Khách hàng)|
+start
+:WF06-S01: Đến quầy Lễ tân yêu cầu trả phòng (Check-out);
+
+|Receptionist (Lễ tân)|
+:Tìm kiếm Booking của khách và chọn tính năng Check-out;
+
+|System (Hệ thống The Grand Haven)|
+:WF06-S02: Thực thi Kiểm tra Ràng buộc Hóa đơn Hợp nhất (Consolidated Billing Check);
+note right
+  **Ràng buộc Thanh toán Hợp nhất:**
+  Khách KHÔNG THỂ check-out nếu:
+  - Còn ca Spa phát sinh chưa kết thúc
+  - Còn đơn ăn F&B đang chế biến dở dang
+  - Các giao dịch Folio chưa được đối soát
+end note
+
+if (Còn dịch vụ đang xử lý dở dang chưa hạch toán?) then (Còn vướng mắc)
+  :Cảnh báo dịch vụ chưa hoàn tất, ngăn chặn xuất hóa đơn;
+  detach
+else (Đã sẵn sàng quyết toán)
+  :WF06-S03: Tính tổng thanh toán hợp nhất:
+  [Gói còn lại] + [Spa ngoài gói] + [F&B ngoài gói] + [Minibar] + [Giặt ủi] + [VAT] - [Tiền cọc] - [Voucher];
+  :WF06-S04: Tạo bản ghi Hóa đơn tổng hợp (Invoice);
+endif
+
+|Receptionist (Lễ tân)|
+:WF06-S05: Trình chiếu bảng kê chi tiết cho khách đối soát;
+
+|Guest (Khách hàng)|
+:Xác nhận bảng kê chi phí và chọn hình thức thanh toán (Thẻ/QR/Tiền mặt);
+
+|Payment Gateway / POS|
+:WF06-S06: Xử lý giao dịch thanh toán khoản dư nợ còn lại;
+
+|System (Hệ thống The Grand Haven)|
+:WF06-S07a: Cập nhật Invoice.payment_status = Paid;
+:WF06-S07b: Khóa tài khoản trung tâm GuestFolio.status = Closed;
+:WF06-S07c: Đổi Booking.status = Checked-Out;
+:WF06-S07d: Chuyển Villa.status = Needs Cleaning (kích hoạt WF05);
+:Gửi hóa đơn điện tử E-Invoice và thư cảm ơn vào email của khách;
+
+|Guest (Khách hàng)|
+:WF06-S09: Đánh giá kỳ nghỉ (chấm 1-5 sao và viết cảm nhận trải nghiệm);
+
+|System (Hệ thống The Grand Haven)|
+:Lưu đánh giá vào bảng Review;
+:WF06-S10: Phân rã doanh thu tự động (Packages, Spa, F&B, Operations)
+và cập nhật theo thời gian thực lên Revenue & Occupancy Analytics Dashboard;
+
+|Manager (Quản lý Resort)|
+:Xem biểu đồ doanh thu trực quan và xuất báo cáo hiệu suất kinh doanh (Excel);
+stop
+
+@enduml

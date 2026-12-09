@@ -1,0 +1,72 @@
+<%-- Bảng tóm tắt booking dùng ở trang thanh toán/xác nhận; nhận DTO từ Controller/Service, không đọc DB ở JSP.
+     Mỗi booking tương ứng một room_booking; package/category và số đã trả được ghép từ booking,
+     retreat_package, villa_category và booking_payment. Tổng/phí/số dư là giá trị server đã tính. --%>
+<aside class="booking-your-stay bkp-summary" aria-label="Summary of your booking">
+                <h2>Summary of your booking</h2>
+                <h3 class="bkp-resort">The Grand Haven</h3>
+                <p class="bkp-resort-sub">A secluded tropical retreat</p>
+
+                <%-- Lặp từng booking để hiện loại villa, package, khoảng ngày và tổng tiền riêng của suất đó. --%>
+                <c:forEach var="booking" items="${summaryBookings}">
+                    <section class="bkp-room">
+                        <h4><c:out value="${booking.categoryName}"/></h4>
+                        <dl class="bkp-rows">
+                            <dt>Check-in:</dt><dd><fmt:parseDate value="${booking.checkIn}" pattern="yyyy-MM-dd" var="inDate" type="date"/><fmt:formatDate value="${inDate}" pattern="dd/MM/yyyy"/></dd>
+                            <dt>Check-out:</dt><dd><fmt:parseDate value="${booking.checkOut}" pattern="yyyy-MM-dd" var="outDate" type="date"/><fmt:formatDate value="${outDate}" pattern="dd/MM/yyyy"/></dd>
+                            <dt>Hosting plan:</dt><dd><c:out value="${booking.packageName}"/></dd>
+                            <dt>Occupancy:</dt>
+                            <dd><c:out value="${booking.adultCount}"/>&#32;<c:out value="${booking.adultCount == 1 ? 'Adult' : 'Adults'}"/><c:if test="${booking.childCount > 0}">, <c:out value="${booking.childCount}"/>&#32;<c:out value="${booking.childCount == 1 ? 'Child' : 'Children'}"/></c:if></dd>
+                        </dl>
+                        <p class="bkp-price"><fmt:formatNumber value="${booking.total}" pattern="#,##0"/> VNĐ</p>
+                        <p class="bkp-code">Booking reference <c:out value="${booking.bookingCode}"/> &middot; <c:out value="${booking.nights}"/>&#32;<c:out value="${booking.nights == 1 ? 'night' : 'nights'}"/></p>
+                    </section>
+                </c:forEach>
+
+                <%-- Các tổng cộng đã tách subtotal, thuế và service charge theo PricingPolicy ở Service. --%>
+                <dl class="bkp-totals">
+                    <dt class="bkp-subtotal">Subtotal</dt><dd class="bkp-subtotal"><fmt:formatNumber value="${summarySubtotal}" pattern="#,##0"/> VNĐ</dd>
+                    <dt>Tax (<c:out value="${summaryTaxLabel}"/>%)</dt><dd><fmt:formatNumber value="${summaryTax}" pattern="#,##0"/> VNĐ</dd>
+                    <dt>Service charge (<c:out value="${summaryServiceLabel}"/>%)</dt><dd><fmt:formatNumber value="${summaryService}" pattern="#,##0"/> VNĐ</dd>
+                </dl>
+
+                <h3 class="bkp-total-title">Total amount</h3>
+                <p class="bkp-total"><fmt:formatNumber value="${summaryTotal}" pattern="#,##0"/> VNĐ</p>
+                <p class="bkp-total-note">Tax included, <c:out value="${summaryTaxLabel}"/>% tax and <c:out value="${summaryServiceLabel}"/>% service charge.</p>
+
+                <%-- Paid và balance lấy từ các booking_payment Completed; phần còn lại thu tại quầy/check-in. --%>
+                <dl class="bkp-split">
+                    <dt><c:out value="${summaryPaidLabel}"/></dt><dd id="sidePayNow"><fmt:formatNumber value="${summaryPaid}" pattern="#,##0"/> VNĐ</dd>
+                    <dt>Pay at check-in</dt><dd id="sideBalance"><fmt:formatNumber value="${summaryBalance}" pattern="#,##0"/> VNĐ</dd>
+                </dl>
+
+                <h3 class="bkp-section">Booking conditions</h3>
+                <c:forEach var="booking" items="${summaryBookings}">
+                    <div class="bkp-condition">
+                        <strong><span><c:out value="${booking.categoryName}"/></span> (<span><c:out value="${booking.packageName}"/></span>)</strong>
+                        <c:choose>
+                            <c:when test="${not empty booking.cancellationPolicy}"><p><c:out value="${booking.cancellationPolicy}"/></p></c:when>
+                            <c:otherwise><p>This rate is non-refundable. If the booking is cancelled or the guest does not arrive, the full booking amount is charged and is non-refundable.</p></c:otherwise>
+                        </c:choose>
+                        <p>Tax included, <c:out value="${summaryTaxLabel}"/>% tax and <c:out value="${summaryServiceLabel}"/>% service charge.</p>
+                    </div>
+                </c:forEach>
+                <div class="bkp-condition"><p>Every package is non-refundable: payments and deposits are not returned if you cancel. The remaining 50% after a deposit is paid at check-in.</p></div>
+
+                <details class="bkp-rates" open>
+                    <summary>View rates details</summary>
+                    <c:forEach var="booking" items="${summaryBookings}">
+                        <dl class="bkp-rows">
+                            <dt>Room:</dt><dd><c:out value="${booking.categoryName}"/></dd>
+                            <dt>Rate:</dt><dd><c:out value="${booking.packageName}"/></dd>
+                            <dt>Day:</dt>
+                            <dd>
+                                <c:forEach var="label" items="${booking.nightLabels}" varStatus="ns">
+                                    <span class="bkp-day"><c:out value="${label}"/></span>
+                                </c:forEach>
+                            </dd>
+                            <dt>Price:</dt>
+                            <dd><fmt:formatNumber value="${booking.averagePerNight}" pattern="#,##0"/> VNĐ <small>per night, tax included</small></dd>
+                        </dl>
+                    </c:forEach>
+                </details>
+            </aside>

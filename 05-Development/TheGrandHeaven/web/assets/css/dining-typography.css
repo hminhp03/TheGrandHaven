@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Rethink+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
+
+/* Match the Account Settings reference: Raleway headings, Rethink Sans copy. */
+.lx, .mb, body.fnb-guest {
+  --fnb-font-body: 'Rethink Sans', 'Inter', Arial, sans-serif;
+  --fnb-font-head: 'Raleway', 'Rethink Sans', Arial, sans-serif;
+  --fnb-font-serif: 'Raleway', 'Rethink Sans', Arial, sans-serif;
+  font-family: 'Rethink Sans', 'Inter', Arial, sans-serif;
+}
+.lx :is(p,span,li,a,button,label,input,select,textarea),
+.mb :is(p,span,li,a,button,label,input,select,textarea,i),
+body.fnb-guest :is(p,label,input,select,textarea,button) {
+  font-family: 'Rethink Sans', 'Inter', Arial, sans-serif !important;
+}
+.lx :is(h1,h2,h3,h4,figcaption,summary,.lx-moment__time,.lx-step__n),
+.mb :is(h1,h2,h3,h4,.mb-cover__title,.mb-cover__sub),
+.mb-dish__body b, .mb-line__name b,
+body.fnb-guest :is(h1,h2,h3,h4) {
+  font-family: 'Raleway', 'Rethink Sans', Arial, sans-serif !important;
+  font-weight: 700;
+  font-style: normal;
+}
+.lx :is(h1,h2,h3,h4,figcaption,summary) span,
+.mb :is(h1,h2,h3,h4,.mb-cover__title,.mb-cover__sub,b) span,
+body.fnb-guest :is(h1,h2,h3,h4) :is(span,em,strong) {
+  font-family: 'Raleway', 'Rethink Sans', Arial, sans-serif !important;
+}
+
+/* Only actual headings are bold; descriptions, prices, tags and controls stay regular. */
+.lx, .lx *, .mb, .mb *,
+body.fnb-guest .fnb-main, body.fnb-guest .fnb-main *,
+body.fnb-guest .fnb-dialog, body.fnb-guest .fnb-dialog * {
+  font-weight: 400 !important;
+}
+.lx :is(h1,h2,h3,h4,h5,h6,figcaption,summary),
+.lx :is(h1,h2,h3,h4,h5,h6,figcaption,summary) *,
+.mb :is(h1,h2,h3,h4,h5,h6,.mb-cover__title),
+.mb :is(h1,h2,h3,h4,h5,h6,.mb-cover__title) *,
+.mb-dish__body b, .mb-dish__body b *, .mb-line__name b, .mb-line__name b *,
+body.fnb-guest :is(.fnb-main,.fnb-dialog) :is(h1,h2,h3,h4,h5,h6),
+body.fnb-guest :is(.fnb-main,.fnb-dialog) :is(h1,h2,h3,h4,h5,h6) * {
+  font-weight: 700 !important;
+}
+
+/* Same type scale as Account Settings and the other guest pages. */
+.lx { font-size: 14px; }
+.lx h1, .mb .mb-cover__title { font-size: 40px; line-height: 1.2; }
+.lx h2, .mb .mb-page__head h3 { font-size: 22px; line-height: 1.35; }
+.lx h3 { font-size: 20px; line-height: 1.35; }
+.lx p { font-size: 14px; line-height: 1.6; }
+.lx .lx-hero__lead, .lx .lx-intro p, .mb .mb-cover__sub { font-size: 15px; line-height: 1.6; }
+.lx .lx-moment__time { font-size: 20px; }
+.lx .lx-dish figcaption, .lx .lx-faq__item summary { font-size: 18px; line-height: 1.4; }
+.lx .lx-care__list li { font-size: 14px; line-height: 1.6; }
+.mb .mb-dish__body b, .mb .mb-line__name b { font-size: 18px; line-height: 1.4; }
+body.fnb-guest .fnb-main h1 { font-size: 40px; line-height: 1.2; }
+body.fnb-guest :is(.fnb-main,.fnb-dialog) h2 { font-size: 22px; line-height: 1.35; }
+body.fnb-guest :is(.fnb-main,.fnb-dialog) h3 { font-size: 20px; line-height: 1.35; }
+@media (max-width: 600px) {
+  .lx h1, .mb .mb-cover__title, body.fnb-guest .fnb-main h1 { font-size: 32px; }
+}

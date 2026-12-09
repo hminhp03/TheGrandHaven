@@ -1,0 +1,79 @@
+.vietqr-page {
+    box-sizing: border-box;
+    margin: 36px auto;
+    max-width: 680px;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.vietqr-image {
+    display: block;
+    height: 360px;
+    margin: 24px auto;
+    max-width: 100%;
+    width: 360px;
+}
+
+.transfer-details {
+    display: grid;
+    gap: 8px 16px;
+    grid-template-columns: 1fr 1fr;
+    margin: 24px auto;
+    max-width: 520px;
+    text-align: left;
+}
+
+.transfer-details dt {
+    font-weight: 700;
+}
+
+.transfer-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.vietqr-page form {
+    display: grid;
+    gap: 10px;
+    margin: 24px auto;
+    max-width: 420px;
+    text-align: left;
+}
+
+.vietqr-page input,
+.vietqr-page button {
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 8px 12px;
+}
+
+.vietqr-page button {
+    cursor: pointer;
+}
+
+.vietqr-status {
+    background: #f7f6f0;
+    border: 1px solid #dedbd0;
+    border-radius: 10px;
+    margin: 24px 0;
+    padding: 16px;
+}
+
+#vietQrStatus {
+    font-weight: 700;
+}
+
+#vietQrHelp {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#vietQrLogin {
+    margin-left: 12px;
+}
+
+.vietqr-page button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}

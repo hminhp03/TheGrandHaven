@@ -1,0 +1,91 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 3: header dùng chung cho các trang Spa. Cấu trúc và CSS giống hệt header chung của cả web
+     (views/fragments/portal-header.jspf + assets/css/portal.css) để các trang Spa nhìn đồng nhất với các module khác.
+     Đọc spaUser (request attribute do SpaAccessFilter / SpaCatalogServlet đặt) và navActive (trang hiện tại).
+     Chuỗi hiển thị lấy từ L (SpaLocaleFilter).
+     Hàng 1 (.pt-top): thương hiệu · menu chính (trỏ tới các trang GIỚI THIỆU) · thông báo / tài khoản / ngôn ngữ.
+     Hàng 2 (.pt-sub): menu khu vực tài khoản (trỏ tới CHỨC NĂNG của từng module; khách: "Spa & Trị liệu" -> danh sách liệu trình;
+     nhân viên: các màn hình Module 3). --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<link rel="stylesheet" href="${ctx}/assets/css/portal.css">
+<c:if test="${spaDevLogin}">
+  <div class="gh-devbar">${L['header.devbar']} ·
+    <a href="${ctx}/spa-dev/login">${L['header.switchAccount']}</a></div>
+</c:if>
+<a class="gh-skip" href="#main">${L['header.skip']}</a>
+<header class="pt-top">
+  <a class="pt-logo" href="${ctx}/">
+    <span class="pt-brand">The Grand Haven</span>
+    <span class="pt-brand-sub">${L['header.tagline']}</span>
+  </a>
+  <ul class="pt-menu" aria-label="${L['header.mainNavAria']}">
+    <li><a href="${ctx}/">${L['nav.home']}</a></li>
+    <li><a href="${ctx}/villas">${L['nav.villas']}</a></li>
+    <li><a href="${ctx}/dining">${L['nav.dining']}</a></li>
+    <li><a href="${ctx}/spa">${L['nav.spa']}</a></li>
+    <li><a href="${ctx}/packages">${L['nav.experiences']}</a></li>
+  </ul>
+  <div class="pt-user">
+    <c:choose>
+      <c:when test="${not empty spaUser}">
+        <c:if test="${not spaUser.guest}"><span class="pt-bell" role="img" aria-label="${L['header.notifications']}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#716C50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span></c:if>
+        <div class="pt-profile" tabindex="0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B211D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>${L.f('header.hello', spaUser.fullName)}</span>
+          <div class="pt-dropdown">
+            <c:if test="${spaUser.guest}">
+              <a href="${ctx}/account/settings"><svg class="pt-settings-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>${L['header.myAccount']}</span><svg class="pt-account-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+            </c:if>
+            <a class="pt-logout" href="${ctx}${spaDevLogin ? '/spa-dev/logout' : '/auth/logout'}"><svg class="pt-logout-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="m13 17 5-5-5-5"/><path d="M18 12H9"/></svg><span>${L['header.logout']}</span></a>
+          </div>
+        </div>
+      </c:when>
+      <c:otherwise>
+        <span class="pt-signin-text">
+          <a class="pt-signin-link" href="${ctx}${spaDevLogin ? '/spa-dev/login' : '/auth/login'}" data-i18n="nav.signin">Sign in</a>
+          <span class="pt-signin-separator" aria-hidden="true"> / </span>
+          <a class="pt-signin-link" href="${ctx}/auth/register" data-i18n="nav.join">Join us now</a>
+        </span>
+        <a class="pt-book-btn" href="${ctx}/booking/new" data-i18n="nav.check_availability">BOOK NOW</a>
+      </c:otherwise>
+    </c:choose>
+    <%-- Chuyển ngôn ngữ: hiển thị mã của ngôn ngữ sẽ chuyển sang (giống header chung). gh-spa.js ghi lại vị trí cuộn
+         trước khi chuyển để trang mới mở đúng chỗ cũ. --%>
+    <a class="pt-lang" data-lang-switch data-lang="${spaLang == 'en' ? 'en' : 'vi'}"
+       href="<c:out value="${spaLang == 'en' ? spaLangViHref : spaLangEnHref}"/>"
+       hreflang="${spaLang == 'en' ? 'vi' : 'en'}" aria-label="${L['lang.toggleAria']}" title="${L['lang.toggleAria']}">${spaLang == 'en' ? 'VIE' : 'EN'}</a>
+  </div>
+</header>
+<%-- Menu khu vực tài khoản (hàng 2) --%>
+<c:if test="${not empty spaUser}">
+  <nav class="pt-sub" aria-label="${L['portal.aria']}">
+    <ul>
+      <c:choose>
+        <c:when test="${spaUser.guest}">
+          <li><a href="${ctx}/dashboard">${L['portal.overview']}</a></li>
+          <li><a href="${ctx}/account/settings">${L['portal.profile']}</a></li>
+          <li><a href="${ctx}/my-bookings">${L['portal.bookings']}</a></li>
+          <li><a href="${ctx}/itinerary">${L['portal.itinerary']}</a></li>
+          <li class="is-active"><a href="${ctx}/spa-services" aria-current="page">${L['portal.spa']}</a></li>
+          <li><a href="${ctx}/fnb/meals">${L['portal.dining']}</a></li>
+          <li><a href="${ctx}/guest/folio">${L['portal.folio']}</a></li>
+        </c:when>
+        <c:otherwise>
+          <c:if test="${spaUser.manager}">
+            <li class="${navActive == 'booking' ? 'is-active' : ''}"><a href="${ctx}/spa/schedule" <c:if test="${navActive == 'booking'}">aria-current="page"</c:if>>${L['nav.booking']}</a></li>
+          </c:if>
+          <c:if test="${spaUser.therapist}">
+            <li class="${navActive == 'therapist' ? 'is-active' : ''}"><a href="${ctx}/spa/therapist/schedule" <c:if test="${navActive == 'therapist'}">aria-current="page"</c:if>>${L['nav.therapist']}</a></li>
+          </c:if>
+          <c:if test="${spaUser.receptionist}">
+            <li><a href="${ctx}/reception/dashboard">${L['nav.receptionHome']}</a></li>
+          </c:if>
+          <c:if test="${spaUser.receptionist || spaUser.manager}">
+            <li class="${navActive == 'reception' ? 'is-active' : ''}"><a href="${ctx}/spa/reception" <c:if test="${navActive == 'reception'}">aria-current="page"</c:if>>${L['nav.reception']}</a></li>
+          </c:if>
+          <li class="${navActive == 'services' ? 'is-active' : ''}"><a href="${ctx}/spa-services" <c:if test="${navActive == 'services'}">aria-current="page"</c:if>>${L['nav.services']}</a></li>
+        </c:otherwise>
+      </c:choose>
+    </ul>
+  </nav>
+</c:if>

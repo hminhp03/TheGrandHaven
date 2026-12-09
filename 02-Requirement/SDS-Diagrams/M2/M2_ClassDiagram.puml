@@ -1,0 +1,188 @@
+@startuml M2_ClassDiagram
+' Figure 2.1: Class diagram - Book Retreat Package, Pay Deposit & Check-in (Module 2)
+' Style follows the Template2 sample: plain black-and-white boxes, no icons.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 60
+hide circle
+set separator none
+hide empty members
+
+package "controller.booking" {
+  class CreateBookingServlet {
+    +doGet()
+    +doPost()
+    -confirmBooking()
+  }
+  class BookingPaymentServlet {
+    +doGet()
+    +doPost()
+    -processPayment()
+  }
+  class BookingVnpayReturnServlet {
+    +doGet()
+  }
+  class CheckInServlet {
+    +doGet()
+    +doPost()
+  }
+}
+
+package "dto" {
+  class CreateBookingRequest
+  class BookingRoomRequest
+  class PaymentRequest
+  class CheckInRequest
+  class BookingConfirmationResponse
+  class CheckInResultResponse
+}
+
+package "service" {
+  interface BookingService {
+    +createBookings(accountId, request)
+    +getConfirmations(accountId, bookingIds)
+  }
+  interface PaymentService {
+    +getPaymentPage(accountId, bookingIds)
+    +startVnpayPayment(accountId, request, clientIp)
+    +handleVnpayCallback(parameters)
+  }
+  interface CheckInService {
+    +addDeclaration(actorId, request)
+    +checkIn(actorId, request)
+  }
+  class BookingServiceImpl
+  class PaymentServiceImpl
+  class CheckInServiceImpl
+}
+
+package "dao" {
+  interface BookingDao {
+    +insert(conn, booking)
+    +cancelExpiredPending(minutes)
+    +compareAndSetStatus(conn, id, from, to)
+    +findArrival(bookingId)
+  }
+  interface RoomBookingDao {
+    +insert(conn, bookingId, categoryId)
+    +markCheckedIn(conn, id, villaId, number, time)
+  }
+  interface BookingPaymentDao {
+    +insert(conn, payment)
+    +findByTransactionReferenceForUpdate(conn, ref)
+    +updatePendingByTransactionReference(conn, ref, status, reason)
+  }
+  interface VillaDao {
+    +lockCategory(conn, categoryId)
+    +countFreeSlots(conn, categoryId, checkIn, checkOut)
+    +hasOverlap(conn, villaId, ...)
+    +occupy(conn, villaId)
+  }
+  interface GuestProfileDao {
+    +findIdByAccountId(conn, accountId)
+    +insert(conn, accountId)
+  }
+  interface ResidenceDeclarationDao
+  interface FolioDao {
+    +openIfAbsent(conn, roomBookingId, ...)
+  }
+  interface PaymentDao
+  interface AuditLogDao
+}
+
+package "util" {
+  class DbContext {
+    +getConnection()
+  }
+  class VnpayGateway {
+    +createPaymentUrl(ref, amount, ip, ...)
+    +verify(parameters)
+  }
+  class BookingPriceCalculator {
+    +quote(netRate, perStay, nights, policy)
+  }
+  class VillaStatusPolicy {
+    +canCheckIn(frontDesk, housekeeping)
+  }
+  class EncryptionUtil
+}
+
+package "model" {
+  class Booking
+  class RoomBooking
+  class BookingPayment
+  class Villa
+  class ResidenceDeclaration
+  class Folio
+  class Payment
+}
+
+' ---- Controller -> Service (HAS-A) ----
+CreateBookingServlet o--> BookingService
+BookingPaymentServlet o--> PaymentService
+BookingVnpayReturnServlet o--> PaymentService
+CheckInServlet o--> CheckInService
+
+' ---- Controller uses DTOs ----
+CreateBookingServlet ..> CreateBookingRequest
+CreateBookingRequest "1" *-- "1..5" BookingRoomRequest
+BookingPaymentServlet ..> PaymentRequest
+CheckInServlet ..> CheckInRequest
+CheckInServlet ..> CheckInResultResponse
+BookingService ..> BookingConfirmationResponse
+
+' ---- IS-A: implementations ----
+BookingService <|.. BookingServiceImpl
+PaymentService <|.. PaymentServiceImpl
+CheckInService <|.. CheckInServiceImpl
+
+' ---- Service -> DAO / Service ----
+PaymentServiceImpl --> BookingService
+BookingServiceImpl --> BookingDao
+BookingServiceImpl --> RoomBookingDao
+BookingServiceImpl --> VillaDao
+BookingServiceImpl --> GuestProfileDao
+PaymentServiceImpl --> BookingDao
+PaymentServiceImpl --> BookingPaymentDao
+CheckInServiceImpl --> BookingDao
+CheckInServiceImpl --> RoomBookingDao
+CheckInServiceImpl --> VillaDao
+CheckInServiceImpl --> ResidenceDeclarationDao
+CheckInServiceImpl --> FolioDao
+CheckInServiceImpl --> PaymentDao
+CheckInServiceImpl --> AuditLogDao
+
+' ---- Service -> utilities ----
+BookingServiceImpl ..> BookingPriceCalculator
+BookingServiceImpl ..> DbContext
+PaymentServiceImpl ..> VnpayGateway
+PaymentServiceImpl ..> DbContext
+CheckInServiceImpl ..> VillaStatusPolicy
+CheckInServiceImpl ..> EncryptionUtil
+CheckInServiceImpl ..> DbContext
+
+' ---- DAO -> model ----
+BookingDao ..> Booking
+RoomBookingDao ..> RoomBooking
+BookingPaymentDao ..> BookingPayment
+VillaDao ..> Villa
+ResidenceDeclarationDao ..> ResidenceDeclaration
+FolioDao ..> Folio
+PaymentDao ..> Payment
+
+' ---- Associations between entities ----
+Booking "1" -- "1..*" RoomBooking
+Booking "1" -- "0..*" BookingPayment
+RoomBooking "0..*" -- "0..1" Villa : assigned at check-in >
+RoomBooking "1" -- "0..*" ResidenceDeclaration
+RoomBooking "1" -- "0..1" Folio
+Folio "1" -- "0..*" Payment
+
+note "Every DAO interface has a *DaoImpl\n(JDBC, PreparedStatement only)." as N1
+N1 .. BookingDao
+@enduml

@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
+/* Shared typography for the Admin shell and its embedded workspaces. */
+
+html body,
+html body p:not([class*="icon"]):not([class^="fa"]),
+html body div:not([class*="icon"]):not([class^="fa"]),
+html body span:not([class*="icon"]):not([class^="fa"]),
+html body a:not([class*="icon"]):not([class^="fa"]),
+html body button:not([class*="icon"]):not([class^="fa"]),
+html body input:not([class*="icon"]):not([class^="fa"]),
+html body select:not([class*="icon"]):not([class^="fa"]),
+html body textarea:not([class*="icon"]):not([class^="fa"]),
+html body label:not([class*="icon"]):not([class^="fa"]),
+html body td:not([class*="icon"]):not([class^="fa"]),
+html body th:not([class*="icon"]):not([class^="fa"]),
+html body li:not([class*="icon"]):not([class^="fa"]),
+html body dt:not([class*="icon"]):not([class^="fa"]),
+html body dd:not([class*="icon"]):not([class^="fa"]),
+html body small:not([class*="icon"]):not([class^="fa"]),
+html body b:not([class*="icon"]):not([class^="fa"]),
+html body strong:not([class*="icon"]):not([class^="fa"]),
+html body em:not([class*="icon"]):not([class^="fa"]) {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif !important;
+}
+
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body h5,
+html body h6 {
+  font-family: 'Lora', 'Playfair Display', 'Times New Roman', Georgia, serif !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: normal !important;
+}
+
+html body h1 span,
+html body h1 em,
+html body h1 strong,
+html body h2 span,
+html body h2 em,
+html body h2 strong,
+html body h3 span,
+html body h3 em,
+html body h3 strong,
+html body h4 span,
+html body h4 em,
+html body h4 strong,
+html body h5 span,
+html body h5 em,
+html body h5 strong,
+html body h6 span,
+html body h6 em,
+html body h6 strong {
+  font-family: 'Lora', 'Playfair Display', 'Times New Roman', Georgia, serif !important;
+}
+
+/* Legacy housekeeping layouts render page titles as paragraphs with nested spans. */
+
+html.spa-admin-embed body.spa-admin-embed .text-4143,
+html.spa-admin-embed body.spa-admin-embed .text-47,
+html.spa-admin-embed body.spa-admin-embed .text-3308,
+html.spa-admin-embed body.spa-admin-embed .text-3554,
+html.spa-admin-embed body.spa-admin-embed .text-3798,
+html.spa-admin-embed body.spa-admin-embed .hk-title,
+html.spa-admin-embed body.spa-admin-embed .text-4143 span,
+html.spa-admin-embed body.spa-admin-embed .text-4143 em,
+html.spa-admin-embed body.spa-admin-embed .text-4143 strong,
+html.spa-admin-embed body.spa-admin-embed .text-47 span,
+html.spa-admin-embed body.spa-admin-embed .text-47 em,
+html.spa-admin-embed body.spa-admin-embed .text-47 strong,
+html.spa-admin-embed body.spa-admin-embed .text-3308 span,
+html.spa-admin-embed body.spa-admin-embed .text-3308 em,
+html.spa-admin-embed body.spa-admin-embed .text-3308 strong,
+html.spa-admin-embed body.spa-admin-embed .text-3554 span,
+html.spa-admin-embed body.spa-admin-embed .text-3554 em,
+html.spa-admin-embed body.spa-admin-embed .text-3554 strong,
+html.spa-admin-embed body.spa-admin-embed .text-3798 span,
+html.spa-admin-embed body.spa-admin-embed .text-3798 em,
+html.spa-admin-embed body.spa-admin-embed .text-3798 strong,
+html.spa-admin-embed body.spa-admin-embed .hk-title span,
+html.spa-admin-embed body.spa-admin-embed .hk-title em,
+html.spa-admin-embed body.spa-admin-embed .hk-title strong {
+  font-family: 'Lora', 'Playfair Display', 'Times New Roman', Georgia, serif !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: normal !important;
+}
+
+
+/* Match the Admin Dashboard page title across all Admin workspaces. */
+
+html body h1,
+html body.admin-operations-page .page-title,
+html.spa-admin-embed body.spa-admin-embed h1:nth-child(n),
+html.spa-admin-embed body.spa-admin-embed .text-4143,
+html.spa-admin-embed body.spa-admin-embed .text-47,
+html.spa-admin-embed body.spa-admin-embed .text-3308,
+html.spa-admin-embed body.spa-admin-embed .text-3554,
+html.spa-admin-embed body.spa-admin-embed .text-3798,
+html.spa-admin-embed body.spa-admin-embed .hk-title {
+  font-size: 40px !important;
+  line-height: 1.3 !important;
+}
+
+html body h1 span,
+html body h1 em,
+html body h1 strong,
+html.spa-admin-embed body.spa-admin-embed .text-4143 span,
+html.spa-admin-embed body.spa-admin-embed .text-4143 em,
+html.spa-admin-embed body.spa-admin-embed .text-4143 strong,
+html.spa-admin-embed body.spa-admin-embed .text-47 span,
+html.spa-admin-embed body.spa-admin-embed .text-47 em,
+html.spa-admin-embed body.spa-admin-embed .text-47 strong,
+html.spa-admin-embed body.spa-admin-embed .text-3308 span,
+html.spa-admin-embed body.spa-admin-embed .text-3308 em,
+html.spa-admin-embed body.spa-admin-embed .text-3308 strong,
+html.spa-admin-embed body.spa-admin-embed .text-3554 span,
+html.spa-admin-embed body.spa-admin-embed .text-3554 em,
+html.spa-admin-embed body.spa-admin-embed .text-3554 strong,
+html.spa-admin-embed body.spa-admin-embed .text-3798 span,
+html.spa-admin-embed body.spa-admin-embed .text-3798 em,
+html.spa-admin-embed body.spa-admin-embed .text-3798 strong,
+html.spa-admin-embed body.spa-admin-embed .hk-title span,
+html.spa-admin-embed body.spa-admin-embed .hk-title em,
+html.spa-admin-embed body.spa-admin-embed .hk-title strong {
+  font-size: inherit !important;
+}
+
+
+/* Same content gutters as the Admin Dashboard, inside the persistent right pane. */
+
+html.spa-admin-embed body.spa-admin-embed.reception-experience .rc-shell.rc-embedded .rc-content,
+html.spa-admin-embed body.spa-admin-embed .rc-content,
+html.spa-admin-embed body.spa-admin-embed .content-4140,
+html.spa-admin-embed body.spa-admin-embed .content-3795,
+html.spa-admin-embed body.spa-admin-embed .content-36,
+html.spa-admin-embed body.spa-admin-embed .content-3304,
+html.spa-admin-embed body.spa-admin-embed .content-3551,
+html.spa-admin-embed body.spa-admin-embed .hk-content,
+html.spa-admin-embed body.spa-admin-embed .fnb-content,
+html.spa-admin-embed body.spa-admin-embed .gh-staff-main {
+  box-sizing: border-box !important;
+  padding: 32px 36px 60px !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+html.spa-admin-embed body.spa-admin-embed .gh-staff-main .gh-container {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html.spa-admin-embed body.spa-admin-embed .gh-staff-main .gh-hero__inner {
+  padding-top: 0 !important;
+}
+
+html.spa-admin-embed body.spa-admin-embed > .container {
+  box-sizing: border-box !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 32px 36px 60px !important;
+}
+
+html.spa-admin-embed body.spa-admin-embed.has-content-container { padding: 0 !important; }
+
+
+/* Use true black for headings in both the Admin shell and all embedded modules. */
+
+html body.admin-operations-page h1:nth-child(n),
+html body.admin-operations-page h2:nth-child(n),
+html body.admin-operations-page h3:nth-child(n),
+html body.admin-operations-page h4:nth-child(n),
+html body.admin-operations-page h5:nth-child(n),
+html body.admin-operations-page h6:nth-child(n),
+html body.admin-operations-page .page-title,
+html.spa-admin-embed body.spa-admin-embed h1:nth-child(n),
+html.spa-admin-embed body.spa-admin-embed h2:nth-child(n),
+html.spa-admin-embed body.spa-admin-embed h3:nth-child(n),
+html.spa-admin-embed body.spa-admin-embed h4:nth-child(n),
+html.spa-admin-embed body.spa-admin-embed h5:nth-child(n),
+html.spa-admin-embed body.spa-admin-embed h6:nth-child(n),
+html.spa-admin-embed body.spa-admin-embed .text-4143,
+html.spa-admin-embed body.spa-admin-embed .text-47,
+html.spa-admin-embed body.spa-admin-embed .text-3308,
+html.spa-admin-embed body.spa-admin-embed .text-3554,
+html.spa-admin-embed body.spa-admin-embed .text-3798,
+html.spa-admin-embed body.spa-admin-embed .hk-title,
+html.spa-admin-embed body.spa-admin-embed h1:nth-child(n) span,
+html.spa-admin-embed body.spa-admin-embed h1:nth-child(n) em,
+html.spa-admin-embed body.spa-admin-embed h1:nth-child(n) strong,
+html.spa-admin-embed body.spa-admin-embed h2:nth-child(n) span,
+html.spa-admin-embed body.spa-admin-embed h2:nth-child(n) em,
+html.spa-admin-embed body.spa-admin-embed h2:nth-child(n) strong,
+html.spa-admin-embed body.spa-admin-embed h3:nth-child(n) span,
+html.spa-admin-embed body.spa-admin-embed h3:nth-child(n) em,
+html.spa-admin-embed body.spa-admin-embed h3:nth-child(n) strong,
+html.spa-admin-embed body.spa-admin-embed h4:nth-child(n) span,
+html.spa-admin-embed body.spa-admin-embed h4:nth-child(n) em,
+html.spa-admin-embed body.spa-admin-embed h4:nth-child(n) strong,
+html.spa-admin-embed body.spa-admin-embed h5:nth-child(n) span,
+html.spa-admin-embed body.spa-admin-embed h5:nth-child(n) em,
+html.spa-admin-embed body.spa-admin-embed h5:nth-child(n) strong,
+html.spa-admin-embed body.spa-admin-embed h6:nth-child(n) span,
+html.spa-admin-embed body.spa-admin-embed h6:nth-child(n) em,
+html.spa-admin-embed body.spa-admin-embed h6:nth-child(n) strong,
+html.spa-admin-embed body.spa-admin-embed .text-4143 span,
+html.spa-admin-embed body.spa-admin-embed .text-4143 em,
+html.spa-admin-embed body.spa-admin-embed .text-4143 strong,
+html.spa-admin-embed body.spa-admin-embed .text-47 span,
+html.spa-admin-embed body.spa-admin-embed .text-47 em,
+html.spa-admin-embed body.spa-admin-embed .text-47 strong,
+html.spa-admin-embed body.spa-admin-embed .text-3308 span,
+html.spa-admin-embed body.spa-admin-embed .text-3308 em,
+html.spa-admin-embed body.spa-admin-embed .text-3308 strong,
+html.spa-admin-embed body.spa-admin-embed .text-3554 span,
+html.spa-admin-embed body.spa-admin-embed .text-3554 em,
+html.spa-admin-embed body.spa-admin-embed .text-3554 strong,
+html.spa-admin-embed body.spa-admin-embed .text-3798 span,
+html.spa-admin-embed body.spa-admin-embed .text-3798 em,
+html.spa-admin-embed body.spa-admin-embed .text-3798 strong,
+html.spa-admin-embed body.spa-admin-embed .hk-title span,
+html.spa-admin-embed body.spa-admin-embed .hk-title em,
+html.spa-admin-embed body.spa-admin-embed .hk-title strong {
+  color: #000 !important;
+}
+
+/* Checkout uses an h2 for its page title rather than an h1. */
+
+html.spa-admin-embed body.spa-admin-embed .invoice-tag h2 {
+  font-size: 40px !important;
+}
+
+/* Spa heroes sit on a dark photo, so their titles must stay light even inside the Admin frame. */
+
+html.spa-admin-embed body.spa-admin-embed .gh-hero:not(.gh-hero--plain) h1:nth-child(n),
+html.spa-admin-embed body.spa-admin-embed .gh-hero:not(.gh-hero--plain) h1:nth-child(n) span,
+html.spa-admin-embed body.spa-admin-embed .gh-hero:not(.gh-hero--plain) h1:nth-child(n) strong {
+  color: #fff !important;
+}
+
+html.spa-admin-embed body.spa-admin-embed .gh-hero:not(.gh-hero--plain) h1:nth-child(n) em {
+  color: #d6d0bc !important;
+}

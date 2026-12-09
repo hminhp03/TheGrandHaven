@@ -1,0 +1,71 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 3: khung làm việc của nhân viên (sidebar tối + thanh trên), cùng bố cục với khung Lễ tân (rc-top.jspf)
+     nhưng chữ lớn hơn một chút. Dùng cho trang Therapist; đóng khung bằng staff-bottom.jspf.
+     Trang gọi đặt trước khi include: navActive (therapist | services), staffCrumb (tên trang hiện tại),
+     tuỳ chọn staffCrumbParent (tên trang cha) và staffCrumbParentHref (đường dẫn của trang cha, mặc định là lịch trị liệu).
+     Đây là fragment của Module 3 và có pageEncoding riêng (tránh lỗi mojibake khi include tĩnh).
+     Đổi ngôn ngữ dùng đúng cơ chế của Module 3 (.pt-lang[data-lang-switch] do gh-spa.js xử lý: giữ vị trí cuộn). --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="staffParentHref" value="${empty staffCrumbParentHref ? '/spa/therapist/schedule' : staffCrumbParentHref}"/>
+<a class="gh-skip" href="#main">${L['header.skip']}</a>
+<div class="gh-staff-shell">
+  <aside class="gh-staff-side">
+    <div class="gh-staff-brand">
+      <a class="gh-staff-brand__link" href="${ctx}/">
+        <span class="gh-staff-brand__name">The Grand Haven</span>
+        <span class="gh-staff-brand__sub">${L['staff.sub']}</span>
+      </a>
+    </div>
+
+    <div class="gh-staff-label">${L['staff.workspace']}</div>
+    <span class="gh-staff-badge">${L['staff.onShift']}</span>
+
+    <nav aria-label="${L['staff.navAria']}">
+      <ul class="gh-staff-nav">
+        <c:if test="${spaUser.manager}">
+          <li><a href="${ctx}/admin/dashboard">Admin dashboard</a></li>
+        </c:if>
+        <li><a href="${ctx}/spa/therapist/schedule" class="${navActive == 'therapist' ? 'is-active' : ''}"
+               <c:if test="${navActive == 'therapist'}">aria-current="page"</c:if>>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>${L['nav.therapist']}</span></a></li>
+        <li><a href="${ctx}/spa-services" class="${navActive == 'services' ? 'is-active' : ''}"
+               <c:if test="${navActive == 'services'}">aria-current="page"</c:if>>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6 2.4-.5 4.9-2 5.9-3"/></svg>
+            <span>${L['nav.services']}</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="gh-staff-property">
+      <div class="gh-staff-property__label">${L['staff.property']}</div>
+      <div class="gh-staff-property__name">The Grand Haven</div>
+      <div class="gh-staff-property__meta" data-staff-today></div>
+    </div>
+
+    <div class="gh-staff-user">
+      <div class="gh-staff-user__name"><c:out value="${spaUser.fullName}"/></div>
+      <div class="gh-staff-user__role"><c:out value="${spaUser.roleLabel}"/></div>
+    </div>
+  </aside>
+
+  <div class="gh-staff-main">
+    <c:if test="${spaDevLogin}">
+      <div class="gh-devbar">${L['header.devbar']} ·
+        <a href="${ctx}/spa-dev/login">${L['header.switchAccount']}</a></div>
+    </c:if>
+    <header class="gh-staff-top">
+      <div class="gh-staff-crumb">Grand Haven / <c:choose>
+          <c:when test="${not empty staffCrumbParent}"><a href="${ctx}/spa/therapist/schedule">${L['staff.crumbRole']}</a> / <a href="${ctx}${staffParentHref}"><c:out value="${staffCrumbParent}"/></a> / <span><c:out value="${staffCrumb}"/></span></c:when>
+          <c:otherwise>${L['staff.crumbRole']} / <span><c:out value="${staffCrumb}"/></span></c:otherwise>
+        </c:choose></div>
+      <div class="gh-staff-top__right">
+        <span class="gh-staff-date" data-staff-today-short></span>
+        <a class="pt-lang gh-staff-lang" data-lang-switch data-lang="${spaLang == 'en' ? 'en' : 'vi'}"
+           href="<c:out value="${spaLang == 'en' ? spaLangViHref : spaLangEnHref}"/>"
+           hreflang="${spaLang == 'en' ? 'vi' : 'en'}" aria-label="${L['lang.toggleAria']}" title="${L['lang.toggleAria']}">${spaLang == 'en' ? 'VIE' : 'EN'}</a>
+        <a class="gh-staff-logout" href="${ctx}${spaDevLogin ? '/spa-dev/logout' : '/auth/logout'}">${L['header.logout']}</a>
+      </div>
+    </header>
+    <div class="gh-staff-body">
+
+<script defer src="${pageContext.request.contextPath}/assets/js/staff-workspace.js?v=20261104-spa-detail-11"></script>

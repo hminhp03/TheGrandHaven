@@ -1,0 +1,59 @@
+/* fnb-lock.css — Dòng giờ khoá chỉnh sửa món + nút "Chỉnh sửa món" (Module 4 · UC16). Dùng biến màu của fnb.css. */
+/* .fnb-lockline → xếp các con theo hàng (flex), cho xuống hàng, căn dọc các con, khoảng cách giữa các con, lề ngoài,
+   đệm trong */
+.fnb-lockline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0 0; padding: 10px 14px;
+  /* Tiếp: nền, viền, bo góc */
+  background: var(--fnb-soft); border: 1px solid var(--fnb-line); border-radius: var(--fnb-radius); }
+/* .fnb-lockline__icon → rộng 18px, cao 18px, co giãn trong hàng, màu tô SVG, màu nét SVG, độ dày nét SVG */
+.fnb-lockline__icon { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--fnb-olive); stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }   /* Tiếp: stroke-linecap: round, stroke-linejoin: round */
+/* .fnb-lockline__text → co giãn trong hàng, lề ngoài, cỡ chữ 13px, giãn dòng 1.5, màu chữ */
+.fnb-lockline__text { flex: 1 1 240px; margin: 0; font-size: 13px; line-height: 1.5; color: var(--fnb-text); }
+.fnb-lockline__closed { display: none; }   /* .fnb-lockline__closed → ẩn đi */
+/* .fnb-lockline__btn → co giãn trong hàng, đệm trong, bo góc, viền */
+.fnb-lockline__btn { flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--fnb-olive);
+  /* Tiếp: nền, màu chữ, cỡ chữ 12.5px, độ đậm 600, gạch chân */
+  background: var(--fnb-white); color: var(--fnb-olive-dark); font-size: 12.5px; font-weight: 600; text-decoration: none;
+  transition: opacity .3s ease, background .2s ease; }   /* Tiếp: hiệu ứng chuyển mượt */
+/* a.fnb-lockline__btn:hover khi rê chuột → nền, màu chữ */
+a.fnb-lockline__btn:hover { background: var(--fnb-olive); color: var(--fnb-white); }
+
+/* Đã qua phút thứ 5: đổi chữ, làm mờ nút */
+/* .fnb-lockline.is-locked .fnb-lockline__open khi có trạng thái locked → ẩn đi */
+.fnb-lockline.is-locked .fnb-lockline__open { display: none; }
+/* .fnb-lockline.is-locked .fnb-lockline__closed khi có trạng thái locked → hiện trong dòng */
+.fnb-lockline.is-locked .fnb-lockline__closed { display: inline; }
+/* .fnb-lockline.is-locked .fnb-lockline__icon khi có trạng thái locked → màu nét SVG */
+.fnb-lockline.is-locked .fnb-lockline__icon { stroke: var(--fnb-muted); }
+/* .fnb-lockline.is-locked .fnb-lockline__text khi có trạng thái locked → màu chữ */
+.fnb-lockline.is-locked .fnb-lockline__text { color: var(--fnb-muted); }
+/* Cũng áp cho .fnb-lockline.is-locked .fnb-lockline__btn khi có trạng thái locked */
+.fnb-lockline.is-locked .fnb-lockline__btn,
+/* .fnb-lockline__btn[aria-disabled="true"] khi bị vô hiệu → độ đậm/mờ .4, không nhận chuột, kiểu con trỏ chuột */
+.fnb-lockline__btn[aria-disabled="true"] { opacity: .4; pointer-events: none; cursor: not-allowed; }
+/* .fnb-btn.is-disabled khi có trạng thái disabled → độ đậm/mờ .4, không nhận chuột, kiểu con trỏ chuột */
+.fnb-btn.is-disabled { opacity: .4; pointer-events: none; cursor: not-allowed; }
+/* .fnb-meal.is-expired .fnb-dishes khi có trạng thái expired → độ đậm/mờ .55, không nhận chuột */
+.fnb-meal.is-expired .fnb-dishes { opacity: .55; pointer-events: none; }
+.fnb-meal > .fnb-lockline { margin-top: 18px; }   /* .fnb-meal > .fnb-lockline → lề trên */
+
+/* Chỉ áp dụng khi màn rộng ≤ 560px: .fnb-lockline__btn → kích thước gốc, căn chữ center */
+@media (max-width: 560px) { .fnb-lockline__btn { flex-basis: 100%; text-align: center; } }
+
+/* Tóm tắt ngày: gom danh sách món gọi thêm */
+.fnb-xsum { margin: 2px 0 6px; }   /* .fnb-xsum → lề ngoài */
+/* .fnb-xsum > summary → khối flex nằm trong dòng, căn dọc các con, khoảng cách giữa các con, đệm trong, màu chữ, cỡ
+   chữ 13px … */
+.fnb-xsum > summary { display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; color: #716C50; font-size: 13px; font-weight: 600; cursor: pointer; list-style: none; }
+/* .fnb-xsum > summary::-webkit-details-marker → ẩn đi */
+.fnb-xsum > summary::-webkit-details-marker { display: none; }
+/* .fnb-xsum > summary::after (phần trang trí phía sau) → nội dung chèn, hiệu ứng chuyển mượt */
+.fnb-xsum > summary::after { content: "\25BE"; transition: transform .25s ease; }
+/* .fnb-xsum[open] > summary::after (phần trang trí phía sau) khi đang mở → biến hình (dịch/xoay/phóng) */
+.fnb-xsum[open] > summary::after { transform: rotate(180deg); }
+/* .fnb-xsum .fnb-xmore__close, .fnb-xsum[open] .… khi đang mở → ẩn đi */
+.fnb-xsum .fnb-xmore__close, .fnb-xsum[open] .fnb-xmore__open { display: none; }
+/* .fnb-xsum[open] .fnb-xmore__close khi đang mở → hiện trong dòng */
+.fnb-xsum[open] .fnb-xmore__close { display: inline; }
+/* .fnb-xsum__list → cao tối đa, tràn dọc, đệm phải */
+.fnb-xsum__list { max-height: 240px; overflow-y: auto; padding-right: 4px; }

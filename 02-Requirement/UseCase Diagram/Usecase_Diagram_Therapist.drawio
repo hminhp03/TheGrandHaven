@@ -1,0 +1,58 @@
+<mxfile host="65bd71144e">
+    <diagram id="uc-therapist-v2" name="UC - Therapist v2">
+        <mxGraphModel dx="812" dy="784" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="650" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="boundary" value="&lt;b&gt;The Grand Haven System&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#333333;strokeWidth=2;fillColor=none;verticalAlign=top;spacingTop=6;fontSize=13;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="100" width="780" height="508" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_login" value="Log In System" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="138" width="240" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_logout" value="Log Out System" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="210" width="240" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_view_daily_schedule" value="View Daily Schedule" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="282" width="240" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_view_guest_health_notes" value="View Guest Health Notes" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="354" width="240" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_update_session_status" value="Mark Session as Completed or No-Show" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="295" y="436" width="290" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_cancel_own_session" value="Cancel Own Spession" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="326" y="517" width="240" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_filter_treatment_health_data" value="Enforce RBAC: Physical&lt;br&gt;Treatment Data Only" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1E88E5;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="695" y="354" width="240" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="spa_therapist" value="Spa Therapist /&lt;br&gt;Yoga Instructor" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" parent="1" vertex="1">
+                    <mxGeometry x="75" y="284" width="30" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="as1" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="spa_therapist" target="uc_login" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="as2" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="spa_therapist" target="uc_logout" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="as3" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="spa_therapist" target="uc_view_daily_schedule" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="as4" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="spa_therapist" target="uc_view_guest_health_notes" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="as5" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="spa_therapist" target="uc_update_session_status" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="as6" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="spa_therapist" target="uc_cancel_own_session" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="in6" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#1565C0;strokeWidth=1.3;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;fontColor=#1565C0;" parent="1" source="uc_view_guest_health_notes" target="uc_filter_treatment_health_data" edge="1">
+                    <mxGeometry x="0.24" relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

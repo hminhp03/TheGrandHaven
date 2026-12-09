@@ -1,0 +1,195 @@
+@startuml WF04_Dietary_FB_Management
+
+' ============================================================
+' WF04: Dietary F&B Order Lifecycle
+' Covers: UC16, UC17, UC18, UC19, UC20
+' Level: Requirements Analysis (System & Actors)
+' ============================================================
+
+skinparam backgroundColor #F0F8FF
+skinparam shadowing true
+skinparam roundCorner 12
+
+skinparam activity {
+    BackgroundColor #BBDEFB
+    BorderColor #1565C0
+    FontColor #0D47A1
+    FontSize 12
+    FontName Inter
+}
+
+skinparam arrow {
+    Color #1565C0
+    FontColor #0D47A1
+    FontSize 10
+}
+
+skinparam note {
+    BackgroundColor #E3F2FD
+    BorderColor #42A5F5
+    FontColor #0D47A1
+}
+
+skinparam partition {
+    BackgroundColor #E8EAF6
+    BorderColor #3F51B5
+    FontColor #1A237E
+}
+
+title <size:18><b><color:#0D47A1>WF04: Dietary F&B Order Lifecycle</color></b></size>\n<size:12><color:#1565C0>Covers: UC16 (Auto-Filter Menu) · UC17 (Chef Dashboard) · UC18 (Meal Status) · UC19 (A-la-carte) · UC20 (Data Masking)</color></size>
+
+|#E3F2FD| **Guest** |
+|#BBDEFB| **System** |
+|#FFECB3| **Chef / F&B Staff** |
+
+' === GUEST PRE-SELECT MEALS (UC16) ===
+
+partition "**Khách chọn bữa ăn theo hồ sơ dinh dưỡng (UC16)**" #E8EAF6 {
+
+    |**Guest**|
+    start
+    :1. Truy cập "Menu Hôm nay"\n(đã checked-in);
+
+    |**System**|
+    :2. Truy xuất DIETARY_PROFILE\ncủa khách (giải mã);
+
+    :3. Tự động lọc menu:\n• Loại bỏ món chứa\n  allergen (VD: đậu phộng\n  cho khách dị ứng đậu phộng)\n• Ưu tiên hiển thị món\n  phù hợp dietary preference\n  (VD: chỉ hiển thị món Vegan);
+
+    if (Khách có dietary profile?) then (Chưa có)
+        :EF16-1. Hiển thị full menu\nvới cảnh báo:\n"Vui lòng hoàn thành\nhồ sơ dinh dưỡng\nđể lọc menu tự động";
+    else (Đã có)
+        :4. Hiển thị menu đã lọc\nan toàn cho khách,\nchia theo bữa:\n• Breakfast\n• Lunch\n• Dinner\n(kèm thông tin calories);
+    endif
+
+    |**Guest**|
+    :5. Chọn món cho từng\nbữa ăn trong ngày;
+
+    |**System**|
+    :6. Kiểm tra giờ chốt đơn\n(Cutoff Time);
+
+    if (Đã quá giờ chốt?) then (Quá giờ)
+        :EF16-2. "Đặt món cho bữa\nnày đã đóng"\n(2 giờ trước bữa ăn);
+        stop
+    else (Còn thời gian)
+    endif
+
+    |**Guest**|
+    :7. Xác nhận chọn món;
+
+    |**System**|
+    :8. Lưu MEAL_ORDER\n(Order_Type = "PACKAGE_MEAL")\nvà các MEAL_ORDER_ITEM;
+
+    :9. Gửi đơn đến\nKitchen Dashboard;
+
+    note right
+      **UC16 hoàn thành**
+      Khách chọn bữa ăn
+      an toàn theo profile
+    end note
+}
+
+' === CHEF DASHBOARD & DATA MASKING (UC17 + UC20) ===
+
+partition "**Chef xem Dashboard & Cảnh báo dị ứng (UC17 + UC20)**" #E8EAF6 {
+
+    |**Chef / F&B Staff**|
+    :10. Mở "Daily Meal Prep\nDashboard";
+
+    |**System**|
+    note right
+      **UC20: Data Masking**
+      (BR-03: Data Minimization)
+      RBAC enforced at
+      SQL query + Controller
+    end note
+
+    :11. [UC20] Xác minh vai trò\nngười truy cập = Chef/F&B Staff;
+
+    :12. [UC20] Thực thi SQL query\nvới WHERE category =\n'FOOD_ALLERGY'\n→ ẨN toàn bộ:\n  • Medical history\n  • Physical health\n  • Mental health;
+
+    :13. [UC20] Chỉ trả về\ndữ liệu dị ứng\nthực phẩm cho Controller;
+
+    :14. Tổng hợp đơn theo bữa\n(Breakfast / Lunch / Dinner);
+
+    :15. Hiển thị Dashboard:\n• Tên món — Số lượng\n• Số villa\n• ⚠ Cảnh báo dị ứng:\n  "⚠ Villa 12 — Peanut Allergy"\n  "⚠ Villa 5 — Vegan";
+
+    note right
+      **UC17 + UC20 hoàn thành**
+      Chef CHỈ thấy food allergies
+      KHÔNG thấy medical data
+    end note
+}
+
+' === UPDATE MEAL STATUS (UC18) ===
+
+partition "**Cập nhật trạng thái bữa ăn (UC18)**" #E8EAF6 {
+
+    |**Chef / F&B Staff**|
+    :16. Xem đơn trong queue\n"Đang chuẩn bị"\n(Status = "Ordered");
+
+    :17. Chọn đơn để cập nhật;
+
+    |**System**|
+    :18. Hiển thị chi tiết đơn;
+
+    |**Chef / F&B Staff**|
+    :19. Cập nhật trạng thái:\n"Ordered" → "Preparing"\n→ "Ready for Delivery";
+
+    |**System**|
+    :20. Ghi nhận trạng thái\nvới timestamp;
+
+    :21. Thông báo cho\nnhân viên giao món;
+
+    note right
+      **UC18 hoàn thành**
+      Meal pipeline tracking
+    end note
+}
+
+' === A-LA-CARTE EXTRA ORDERS (UC19) ===
+
+partition "**Đặt thêm A-la-carte ngoài gói (UC19)**" #E8EAF6 {
+
+    |**Guest**|
+    :22. Truy cập "Menu Extra /\nA-la-carte"\n(đồ uống, thức ăn thêm);
+
+    |**System**|
+    :23. Hiển thị danh sách\nmón a-la-carte với giá;
+
+    |**Guest**|
+    :24. Chọn món và số lượng;
+
+    |**System**|
+    :25. Tính tổng tiền;
+
+    |**Guest**|
+    :26. Xác nhận đơn;
+
+    |**System**|
+    :27. Lưu MEAL_ORDER\n(Order_Type = "A_LA_CARTE"\nIs_Package_Included = false);
+
+    :28. Thêm chi phí vào\nVilla Folio\n(FOLIO_LINE_ITEM,\nCharge_Category = "EXTRA_FB");
+
+    :29. Gửi đơn đến\nKitchen Dashboard;
+
+    note right
+      **UC19 hoàn thành**
+      Extra F&B charge → Folio
+      để tổng hợp khi checkout
+    end note
+}
+
+stop
+
+legend right
+  |= Màu |= Vai trò |
+  | <#E3F2FD> | Guest (Khách hàng) |
+  | <#BBDEFB> | System (Hệ thống) |
+  | <#FFECB3> | Chef / F&B Staff (Đầu bếp) |
+  |= BR |= Business Rule |
+  | BR-03 | Data Minimization (RBAC) — Chef chỉ xem food allergies |
+end legend
+
+footer <size:10><color:#1565C0>WF04 — FA26-ISP392-IS2005-G4 | The Grand Haven | Generated: 2026-09-21</color></size>
+
+@enduml

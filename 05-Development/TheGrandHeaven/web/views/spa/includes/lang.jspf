@@ -1,0 +1,8 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 3: nút đổi ngôn ngữ VI / EN (góc phải header). Link do SpaLocaleFilter đặt: spaLangViHref, spaLangEnHref. --%>
+<nav class="gh-lang" aria-label="${L['lang.aria']}">
+  <a href="<c:out value='${spaLangViHref}'/>" lang="vi" hreflang="vi" title="Tiếng Việt"
+     <c:if test="${spaLang != 'en'}">aria-current="true"</c:if>>VIE</a>
+  <a href="<c:out value='${spaLangEnHref}'/>" lang="en" hreflang="en" title="English"
+     <c:if test="${spaLang == 'en'}">aria-current="true"</c:if>>EN</a>
+</nav>

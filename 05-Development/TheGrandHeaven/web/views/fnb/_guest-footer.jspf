@@ -1,0 +1,13 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · chân trang khách dùng chung với Spa & Trị liệu (fragments/site-footer.jspf)
+     + câu cho fnb.js theo ngôn ngữ đang chọn (JSON, không chứa dữ liệu khách). --%>
+<%@ include file="/views/fragments/site-footer.jspf" %><%-- Chèn footer chung của cả website --%>
+<script type="application/json" id="fnb-text">{<%-- Khối JSON chứa chữ đã dịch cho fnb.js (hàm text() dòng 69 đọc) --%>
+  "serving": "<fmt:message key='js.serving'/>", "servings": "<fmt:message key='js.servings'/>",<%-- Chữ suất / các suất --%>
+  "item": "<fmt:message key='js.item'/>", "items": "<fmt:message key='js.items'/>",<%-- Chữ món / các món --%>
+  "each": "<fmt:message key='js.each'/>", "allCategories": "<fmt:message key='js.allCategories'/>",<%-- Chữ "mỗi món", "Tất cả nhóm" --%>
+  "cartEmpty": "<fmt:message key='js.cartEmpty'/>",<%-- Chữ giỏ trống --%>
+  "unsavedTitle": "<fmt:message key='js.unsavedTitle'/>", "unsavedBody": "<fmt:message key='js.unsavedBody'/>",<%-- Chữ hộp thoại rời trang --%>
+  "stay": "<fmt:message key='js.stay'/>", "leave": "<fmt:message key='js.leave'/>",<%-- Chữ 2 nút của hộp thoại --%>
+  "loadError": "<fmt:message key='js.loadError'/>"<%-- Chữ lỗi tải --%>
+}</script><%-- Hết khối JSON --%>

@@ -1,0 +1,41 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · phần mở đầu trang khách. Trang đặt trước: fnbPageKey = select | confirm | alacarte
+     (khoá câu trong bundle: page.<fnbPageKey>.script / .title / .lead). --%>
+<section class="fnb-intro"><%-- Đoạn mở đầu của trang khách --%>
+  <div class="fnb-wrap"><%-- Khung căn giữa --%>
+    <div class="fnb-intro__grid"><%-- Lưới 2 cột --%>
+      <div class="fnb-intro__text"><%-- Phần chữ (fnb.js làm mờ khi đổi màn) --%>
+        <p class="fnb-intro__script"><fmt:message key="page.${fnbPageKey}.script"/><%-- VI: Mỗi bữa ăn, một nhịp thư thái. | Từ buổi sáng thong thả đến buổi tối lung linh. | Từ buổi sáng thong thả đến buổi tối lung linh. | Thêm chút hương vị, bất cứ khi nào bạn muốn. | Mỗi biệt thự, một bàn ăn riêng. --%></p>
+        <h1 class="fnb-intro__title"><fmt:message key="page.${fnbPageKey}.title"/><%-- VI: Chọn bữa ăn trong ngày | Bữa ăn của bạn đã được xác nhận | Bàn ăn trong ngày | Gọi thêm món | Chọn biệt thự để đặt món --%></h1>
+        <p class="fnb-intro__lead"><fmt:message key="page.${fnbPageKey}.lead"/><%-- VI: Chọn trước các bữa có trong gói cho từng ngày. Món không hợp hồ sơ ăn uống của bạn sẽ hiện mờ. | Bữa sáng, bữa tối và các món gọi thêm trong ngày, gói gọn trong một kế hoạch. | Bữa sáng, bữa tối và các món gọi thêm trong ngày, gói gọn trong một kế hoạch. | Món ăn và đồ uống ngoài gói, do bếp Ember chuẩn bị và cộng vào hoá đơn biệt thự. | Bạn đang lưu trú ở nhiều biệt thự. Hãy chọn biệt thự muốn đặt món — mỗi biệt thự có gói ăn và hoá đơn riêng. --%></p>
+      </div>
+      <c:if test="${not empty plan}"><%-- Có plan thì… --%>
+        <div class="fnb-residence"><%-- …thẻ villa đang ở --%>
+          <div class="fnb-residence__icon" aria-hidden="true"><%-- …biểu tượng --%>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#716C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg><%-- …hình ngôi nhà (SVG) --%>
+          </div>
+          <div><%-- …phần chữ --%>
+            <div class="fnb-eyebrow"><fmt:message key="intro.residence"/><%-- VI: Nơi lưu trú --%></div>
+            <div class="fnb-residence__villa"><fmt:message key="common.villa"/><%-- VI: Biệt thự --%> <c:out value="${plan.stay.villaNumber}"/></div>
+            <div class="fnb-residence__meta"><c:out value="${gh:stayRange(plan.stay, L)}"/> · <fmt:message key="intro.nightsGuests"><fmt:param value="${plan.stay.nights}"/><fmt:param value="${plan.stay.guestCount}"/></fmt:message></div><%-- …kỳ ở · số đêm · số khách --%>
+            <%-- Khách ở nhiều villa: ghi gói của villa đang chọn + nút đổi sang villa khác (màn /fnb/stays) --%>
+            <c:if test="${fnbStayCount gt 1}"><%-- Khách ở nhiều villa thì… --%>
+              <div class="fnb-residence__pkg"><c:out value="${plan.stay.packageName}"/></div><%-- …hiện tên gói --%>
+              <%-- [ĐIỀU HƯỚNG] LINK "Đổi phòng" (stays.switch)
+                   → Đích            : GET /fnb/stays?to=<meals|alacarte>&date=<ngày>
+                   → Servlet xử lý   : StaySelectServlet.java doGet() dòng 76 để hiện trang chọn villa
+                   → Trang hiển thị : stay-selection.jsp (StaySelectServlet.java forward dòng 125 để hiện
+                       stay-selection.jsp); khách chỉ có 1
+                       phòng thì redirect (dòng 94)
+                   → Chứng minh      : bấm nút → thanh địa chỉ đổi thành
+                       /fnb/stays?to=<meals|alacarte>&date=<ngày> ; F12 > Network thấy GET Status 200 (Ctrl+click
+                       để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- DoiBietThu-1 → StaySelectServlet.java dòng 47 --%>              <a class="fnb-residence__switch" href="${ctx}/fnb/stays?to=${fnbPageKey eq 'alacarte' ? 'alacarte' : 'meals'}&amp;date=${fn:escapeXml(plan.isoDate)}"><fmt:message key="stays.switch"/><%-- VI: Đổi biệt thự --%> <span aria-hidden="true">→</span></a>
+            </c:if>
+          </div>
+        </div>
+      </c:if>
+    </div>
+    <%@ include file="_guest-steps.jspf" %><%-- Chèn thanh bước Chọn món → Xác nhận → Gọi thêm --%>
+  </div>
+</section>

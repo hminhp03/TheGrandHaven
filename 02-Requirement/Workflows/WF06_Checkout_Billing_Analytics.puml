@@ -1,0 +1,248 @@
+@startuml WF06_Checkout_Billing_Analytics
+
+' ============================================================
+' WF06: Consolidated Checkout, Billing & Analytics
+' Covers: UC21, UC22, UC23, UC24, UC25
+' Level: Requirements Analysis (System & Actors)
+' ============================================================
+
+skinparam backgroundColor #F0F8FF
+skinparam shadowing true
+skinparam roundCorner 12
+
+skinparam activity {
+    BackgroundColor #BBDEFB
+    BorderColor #1565C0
+    FontColor #0D47A1
+    FontSize 12
+    FontName Inter
+}
+
+skinparam arrow {
+    Color #1565C0
+    FontColor #0D47A1
+    FontSize 10
+}
+
+skinparam note {
+    BackgroundColor #E3F2FD
+    BorderColor #42A5F5
+    FontColor #0D47A1
+}
+
+skinparam partition {
+    BackgroundColor #E8EAF6
+    BorderColor #3F51B5
+    FontColor #1A237E
+}
+
+title <size:18><b><color:#0D47A1>WF06: Consolidated Checkout, Billing & Analytics</color></b></size>\n<size:12><color:#1565C0>Covers: UC21 (Invoice) · UC22 (Payment + Villa) · UC23 (Review) · UC24 (Dashboard) · UC25 (Export Report)</color></size>
+
+|#E3F2FD| **Guest** |
+|#BBDEFB| **System** |
+|#C8E6C9| **Receptionist** |
+|#D1C4E9| **Payment Gateway (SYS-01)** |
+|#FFF9C4| **Admin / Manager** |
+
+' === GENERATE CONSOLIDATED INVOICE (UC21) ===
+
+partition "**Tạo hóa đơn tổng hợp — Check-Out (UC21)**" #E8EAF6 {
+
+    |**Receptionist**|
+    start
+    :1. Khởi tạo quy trình\nCheck-Out cho khách;
+
+    |**System**|
+    :2. Truy xuất tất cả charges\nliên kết qua Booking_ID\n(BR-07: Guest Folio Aggregation);
+
+    :3. Kiểm tra pending/unpaid\nSpa và F&B orders;
+
+    if (Còn đơn chưa thanh toán?) then (Có)
+        :EF21-1. CHẶN checkout:\n"Không thể trả phòng:\nCòn X đơn chưa thanh toán.\nVui lòng thanh toán\ntrước khi tiếp tục"\n(BR-02);
+        stop
+    else (Không — tất cả đã settled)
+    endif
+
+    :4. Tổng hợp FOLIO:\n━━━━━━━━━━━━━━━━━━\n(+) Chi phí gói Package\n(+) Extra Spa services\n(+) Extra F&B orders\n(+) Minibar consumption\n(+) Laundry services\n(−) Deposit đã thanh toán\n━━━━━━━━━━━━━━━━━━\n= **Số dư phải thanh toán**;
+
+    :5. Hiển thị FOLIO chi tiết\nvới từng FOLIO_LINE_ITEM;
+
+    |**Receptionist**|
+    :6. Xem lại hóa đơn\ncùng khách;
+
+    if (Khách phản đối\nmột khoản phí?) then (Có)
+        :AF21-1. Receptionist điều chỉnh\nhoặc xóa dòng phí cụ thể;
+        |**System**|
+        :7a. Tính lại tổng;
+        |**Receptionist**|
+        :Xem lại hóa đơn\nđã cập nhật;
+    else (Không — đồng ý)
+    endif
+
+    |**Receptionist**|
+    :7. Xác nhận hóa đơn\nlà chính xác;
+
+    |**System**|
+    :8. Chốt hóa đơn\n(Folio_Status = "Finalized");
+
+    note right
+      **UC21 hoàn thành**
+      Invoice tổng hợp
+      đã được tạo
+    end note
+}
+
+' === PROCESS FINAL PAYMENT (UC22) ===
+
+partition "**Thanh toán cuối & Đổi trạng thái Villa (UC22)**" #E8EAF6 {
+
+    |**Receptionist**|
+    :9. Chọn phương thức\nthanh toán cùng khách\n(Credit Card, Bank Transfer,\nCash...);
+
+    |**System**|
+    :10. Hiển thị số dư\ncòn phải thanh toán\n(Balance_Due);
+
+    |**Receptionist**|
+    :11. Khởi tạo thanh toán;
+
+    |**System**|
+    :12. Gửi yêu cầu thanh toán\nđến Payment Gateway (SYS-01);
+
+    |**Payment Gateway (SYS-01)**|
+    :13. Xử lý thanh toán\nsố dư còn lại;
+
+    |**System**|
+    if (Thanh toán thành công?) then (Thất bại)
+        :EF22-1. Giữ nguyên\ntrạng thái checked-in:\n"Thanh toán không được\nxử lý. Vui lòng thử\nlại hoặc dùng phương\nthức khác";
+        |**Receptionist**|
+        :Quay lại bước 9;
+        detach
+    else (Thành công)
+    endif
+
+    :14. Ghi nhận PAYMENT record\n(Payment_Type = "FINAL_CHECKOUT"\nPayment_Status = "Success");
+
+    :15. Cập nhật Booking Status\n= "Checked-Out";
+
+    :16. Chuyển Villa Status\n→ "Needs Cleaning"\n(để Housekeeper dọn — WF05);
+
+    :17. Cập nhật lịch sử\nlưu trú của khách;
+
+    :18. Gửi email tóm tắt\ncheckout cho khách;
+
+    note right
+      **UC22 hoàn thành**
+      Thanh toán xong
+      Villa giải phóng
+      → Housekeeper dọn dẹp
+    end note
+}
+
+' === SUBMIT REVIEW (UC23) ===
+
+partition "**Khách đánh giá trải nghiệm (UC23)**" #E8EAF6 {
+
+    |**System**|
+    :19. Gửi email post-checkout\nvới link đánh giá;
+
+    |**Guest**|
+    :20. Nhấn link hoặc\ntruy cập từ "Booking\ncủa tôi";
+
+    |**System**|
+    :21. Hiển thị form đánh giá:\n• Xếp hạng sao (1-5)\n• Nhận xét văn bản;
+
+    |**Guest**|
+    :22. Nhập đánh giá\nvà xếp hạng;
+
+    :23. Gửi đánh giá;
+
+    |**System**|
+    :24. Kiểm tra:\n• Độ dài nội dung tối thiểu\n• Nội dung không phù hợp;
+
+    :25. Lưu REVIEW record;
+
+    :26. Cập nhật điểm\ntrung bình resort;
+
+    note right
+      **UC23 hoàn thành**
+      Đánh giá được lưu
+      Rating tổng hợp
+      được cập nhật
+    end note
+}
+
+' === REVENUE DASHBOARD (UC24) ===
+
+partition "**Dashboard Doanh thu — Admin (UC24)**" #E8EAF6 {
+
+    |**Admin / Manager**|
+    :27. Truy cập\n"Revenue Dashboard";
+
+    |**System**|
+    :28. Tổng hợp dữ liệu\ndoanh thu từ PAYMENT\nvà FOLIO_LINE_ITEM;
+
+    :29. Render biểu đồ:\n• Pie Chart: phân bổ\n  doanh thu theo\n  Packages / Spa / F&B\n• Bar Chart: xu hướng\n  doanh thu theo tháng;
+
+    |**Admin / Manager**|
+    :30. Chọn bộ lọc\nkhoảng thời gian;
+
+    |**System**|
+    :31. Tính lại và làm mới\nbiểu đồ theo khoảng\nthời gian đã chọn;
+
+    |**Admin / Manager**|
+    :32. Drill down vào\nmột hạng mục;
+
+    |**System**|
+    :33. Hiển thị chi tiết\ntừng dòng giao dịch;
+
+    note right
+      **UC24 hoàn thành**
+      Visual analytics
+      cho quản lý
+    end note
+}
+
+' === EXPORT REPORT (UC25) ===
+
+partition "**Xuất báo cáo Occupancy & Utilization (UC25)**" #E8EAF6 {
+
+    |**Admin / Manager**|
+    :34. Truy cập mục "Báo cáo"\nvà chọn "Occupancy &\nTherapist Utilization";
+
+    :35. Chọn tháng và năm;
+
+    |**System**|
+    :36. Tính toán:\n• Tỷ lệ lấp đầy villa (%)\n  theo từng villa category\n• Tỷ lệ sử dụng Therapist (%)\n  theo từng therapist;
+
+    :37. Tạo file Excel (.xlsx)\nvới các sheet được format:\n• Sheet 1: Villa Occupancy\n• Sheet 2: Therapist Utilization\n• Sheet 3: Summary;
+
+    |**Admin / Manager**|
+    :38. Nhấn "Export to Excel";
+
+    |**System**|
+    :39. Trình duyệt tải\nfile .xlsx xuống;
+
+    note right
+      **UC25 hoàn thành**
+      Excel report
+      cho quản lý
+    end note
+}
+
+stop
+
+legend right
+  |= Màu |= Vai trò |
+  | <#E3F2FD> | Guest (Khách hàng) |
+  | <#BBDEFB> | System (Hệ thống) |
+  | <#C8E6C9> | Receptionist (Lễ tân) |
+  | <#D1C4E9> | Payment Gateway (SYS-01) |
+  | <#FFF9C4> | Admin / Manager |
+  |= BR |= Business Rule |
+  | BR-02 | Consolidated Billing Constraint |
+  | BR-07 | Guest Folio Aggregation (via Booking_ID) |
+end legend
+
+footer <size:10><color:#1565C0>WF06 — FA26-ISP392-IS2005-G4 | The Grand Haven | Generated: 2026-09-21</color></size>
+
+@enduml

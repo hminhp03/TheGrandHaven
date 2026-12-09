@@ -1,0 +1,44 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · thanh tiến trình (Figma daily-meal-progress): 1 Chọn món → 2 Xác nhận · À-la-carte là tuỳ chọn --%>
+<ol class="fnb-steps-bar" aria-label="<fmt:message key='steps.label'/>" data-swap="steps"><%-- Thanh bước; data-swap=steps để fnb.js thay khi đổi ngày --%>
+  <li class="${fnbStep == 'select' ? 'is-active' : 'is-done'}"><%-- Bước Chọn món: đang ở thì is-active, không thì is-done --%>
+    <%-- [ĐIỀU HƯỚNG] BƯỚC 1 thanh tiến trình: "Chọn món"
+         → Đích            : GET /fnb/meals?edit=1&date=<ngày> (hoặc /fnb/meals nếu chưa có plan)
+         → Servlet xử lý   : PreselectMealServlet.java doGet() dòng 108 để mở trang chọn món hoặc trang xác nhận
+         → Trang hiển thị : meal-selection.jsp (VIEW_SELECTION dòng 64, forward dòng 284)
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /fnb/meals?edit=1&date=<ngày> ; F12 > Network
+             thấy GET Status 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở
+             trên. --%>
+<%-- BuocChonMon-1 → fnb.js dòng 1158 --%>    <a href="${ctx}/fnb/meals${empty plan ? '' : '?edit=1&amp;date='}${fn:escapeXml(empty plan ? '' : plan.isoDate)}"><span class="fnb-steps-bar__dot">${fnbStep == 'select' ? '1' : '✓'}</span><fmt:message key="steps.select"/><%-- VI: Chọn món trong ngày --%></a>
+    <%-- Bước "Chọn món" trên thanh các bước
+         fnb.js dòng 1158 bắt click, tải trang ở nền bằng fetch
+         → PreselectMealServlet.java dòng 67 để Tomcat chọn đúng servlet nhận /fnb/meals, doGet dòng 108 --%>
+  </li>
+  <li class="${fnbStep == 'confirm' ? 'is-active' : ''}"><%-- Bước Xác nhận --%>
+    <%-- [ĐIỀU HƯỚNG] BƯỚC 2 thanh tiến trình: "Xác nhận"
+         → Đích            : GET /fnb/meals/confirmation?date=<ngày>
+         → Servlet xử lý   : PreselectMealServlet.java doGet() dòng 108 để mở trang chọn món hoặc trang xác nhận
+         → Trang hiển thị : meal-order-confirmation.jsp (VIEW_CONFIRMATION dòng 66, forward dòng 284)
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /fnb/meals/confirmation?date=<ngày> ; F12 >
+             Network thấy GET Status 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử
+             lý" ở trên. --%>
+<%-- BuocXacNhan-1 → fnb.js dòng 1158 --%>    <a href="${ctx}/fnb/meals/confirmation${empty plan ? '' : '?date='}${fn:escapeXml(empty plan ? '' : plan.isoDate)}"><span class="fnb-steps-bar__dot">2</span><fmt:message key="steps.confirm"/><%-- VI: Xác nhận --%></a>
+    <%-- Bước "Xác nhận" trên thanh các bước
+         fnb.js dòng 1158 bắt click, tải trang ở nền bằng fetch
+         → PreselectMealServlet.java dòng 67 để Tomcat chọn đúng servlet nhận /fnb/meals, doGet dòng 108
+             (confirmation = true) --%>
+  </li>
+  <li class="fnb-steps-bar__optional ${fnbStep == 'alacarte' ? 'is-active' : ''}"><%-- Bước Gọi thêm (tuỳ chọn) --%>
+    <%-- [ĐIỀU HƯỚNG] BƯỚC 3 thanh tiến trình: "Gọi thêm"
+         → Đích            : GET /fnb/alacarte?date=<ngày>
+         → Servlet xử lý   : OrderAlacarteServlet.java doGet() dòng 101 để mở trang gọi thêm
+         → Trang hiển thị : alacarte-selection.jsp (OrderAlacarteServlet.java forward dòng 266 để hiện
+             alacarte-selection.jsp)
+         → Chứng minh      : bấm nút → thanh địa chỉ đổi thành /fnb/alacarte?date=<ngày> ; F12 > Network thấy
+             GET Status 200 (Ctrl+click để mở link thật trong tab mới). Mở code theo dòng "Servlet xử lý" ở trên. --%>
+<%-- BuocGoiThem-1 → fnb.js dòng 1158 --%>    <a href="${ctx}/fnb/alacarte${empty plan ? '' : '?date='}${fn:escapeXml(empty plan ? '' : plan.isoDate)}"><span class="fnb-steps-bar__dot">+</span><fmt:message key="steps.alacarte"/><%-- VI: Gọi thêm món --%> <em><fmt:message key="steps.optional"/><%-- VI: không bắt buộc --%></em></a>
+    <%-- Bước "+ Gọi thêm" trên thanh các bước
+         fnb.js dòng 1158 bắt click, tải trang ở nền bằng fetch
+         → OrderAlacarteServlet.java dòng 60 để Tomcat chọn đúng servlet nhận /fnb/alacarte, doGet dòng 101 --%>
+  </li>
+</ol>

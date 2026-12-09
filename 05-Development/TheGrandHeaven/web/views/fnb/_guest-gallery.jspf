@@ -1,0 +1,60 @@
+<%-- [HIỆU ỨNG] === MỤC LỤC HIỆU ỨNG MODULE 4 — tìm bằng từ khóa "[HIỆU ỨNG" hoặc từ khóa tiếng Việt bên dưới ===
+     TRANG ĐẶT MÓN CỦA KHÁCH (/fnb/meals, /fnb/alacarte...; màn hình rộng ≥ 1648px mới thấy dây ảnh):
+       #1 DÂY THỪNG + KẸP GỖ + ẢNH POLAROID ĐUNG ĐƯA hai bên lề   · từ khóa: dây thừng, kẹp gỗ, ảnh đung đưa,
+           fnb-rope, fnb-hang, fnb-swing, fnb-sway
+       #2 DÂY DÀI RA KHI CUỘN, ảnh hiện tới đâu đung đưa tới đó      · từ khóa: cuộn trang, dây dài ra,
+           revealGallery, --fnb-rope
+       #3 LÁ NHIỆT ĐỚI ĐUNG ĐƯA hai bên lề (1500–1647px)             · từ khóa: lá cây, botanical, fnb-sway
+       #4 ĐỐM NẮNG / SAO LẤP LÁNH làm nền                           · từ khóa: bokeh, sao lấp lánh, fnb-amb, fnb-ambient
+       #5 ĐỔI NGÀY: nội dung TRƯỢT + MỜ DẦN, không tải lại trang     · từ khóa: đổi ngày, trượt, fnb-swap, navigateMeals
+       #6 ĐỔI TUẦN: hàng 7 ô ngày TRƯỢT trái/phải                    · từ khóa: đổi tuần, fnb-days__list, switchWeek
+       #7 Ô NGÀY nhấc lên khi rê chuột, đổi màu ngay khi bấm         · từ khóa: ô ngày, fnb-day:hover, is-selected
+       #8 HỘP THOẠI "Rời đi mà chưa xác nhận?" hiện dần              · từ khóa: hộp thoại rời trang, confirmLeave,
+           fnb-dialog
+       #9 THÔNG BÁO NHỎ góc phải dưới trượt vào rồi tự tắt            · từ khóa: toast, thông báo nhỏ, guestToast
+      #10 NÚT "THÊM" biến thành bộ +/− khi bấm                       · từ khóa: nút Thêm, stepper, is-zero
+      #11 ĐỔI NGÔN NGỮ EN/VI: chữ mờ dần rồi hiện lại, không tải lại · từ khóa: đổi ngôn ngữ, switchLanguage,
+          is-translating
+      #12 CHUYỂN TRANG MƯỢT giữa các trang (trang cũ mờ, trang M4 hiện) · từ khóa: view-transition, fnb-vt-in,
+          fnb-vt-out
+      #13 THEO DÕI ĐƠN: chấm nhấp nháy, bước đổi màu, ô nháy viền     · từ khóa: theo dõi đơn, fnb-track, fnbLive,
+          refreshStatus
+     MÀN BẾP: #14 THẺ ĐƠN NHÁY VIỀN khi vừa chuyển cột (fnb-arrive) · #15 HỘP THOẠI HỎI LẠI Hủy/Xác nhận
+         (fnb-confirm-in, askConfirm)
+     TRANG GIỚI THIỆU ẨM THỰC CÔNG KHAI (/dining, file views/pages/dining.jsp):
+      #16 QUYỂN THỰC ĐƠN LẬT TRANG (Trang 1/4, nút ‹ ›)             · từ khóa: lật trang, thực đơn, mb-flip, menu-book
+      #17 ĐỒNG HỒ ĐẾM NGƯỢC tới bữa ăn (giờ : phút : giây)            · từ khóa: đồng hồ đếm ngược, meal-clock,
+          mc-digits
+      #18 DÂY THỪNG + ẢNH POLAROID trang /dining (ẢNH ĐỨNG YÊN, dây hiện sẵn, KHÔNG đung đưa) · từ khóa: gd-rope,
+          gd-hang
+      #19 ĐỐM NẮNG / SAO LẤP LÁNH nền trang /dining                  · từ khóa: gd-ambient, gd-sky
+      #20 ĐỔI NGÔN NGỮ MỜ DẦN trang /dining                           · từ khóa: gh-vt-lang, gh-lang-in --%>
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · ảnh treo trên dây thừng ở hai bên lề (chỉ màn hình rộng ≥ 1648px, xem fnb.css / fnb.js).
+     Đây chỉ là "kho ảnh": fnb.js xáo ngẫu nhiên mỗi lần tải trang, treo ảnh dọc theo sợi dây
+     ở lề trái và lề phải, cuộn tới đâu ảnh hiện ra tới đó. Ảnh lấy từ web/images của nhóm. --%>
+
+<%-- Hiệu ứng #1: kho ảnh ẩn cho dây thừng và ảnh polaroid
+     fnb.js buildGallery (dòng 1328) lấy ảnh từ đây, xáo ngẫu nhiên rồi kẹp lên dây --%>
+<div class="fnb-gallery-pool" hidden aria-hidden="true"><%-- Kho ảnh ẩn (không hiện); fnb.js buildGallery dòng 1329 lấy ảnh từ đây --%>
+  <img data-src="${ctx}/images/feature-image-7372.png" alt="<fmt:message key='gallery.breakfast'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/feature-image-7406.png" alt="<fmt:message key='gallery.chef'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/chef-image-7417.png" alt="<fmt:message key='gallery.garden'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/feature-image-7408.png" alt="<fmt:message key='gallery.dinner'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/ember-kitchen-2637.png" alt="<fmt:message key='gallery.ember'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/feature-image-7794.png" alt="<fmt:message key='gallery.sunset'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/image-7360.png" alt="<fmt:message key='gallery.beach'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/image-7366.png" alt="<fmt:message key='gallery.veranda'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/hero-image-6287.png" alt="<fmt:message key='gallery.seaside'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/hero-image-7336.png" alt="<fmt:message key='gallery.terrace'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/image-7766.png" alt="<fmt:message key='gallery.pool'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/featured-image-8041.png" alt="<fmt:message key='gallery.villa'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/feature-image-6174.png" alt="<fmt:message key='gallery.lagoon'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/feature-image-7839.png" alt="<fmt:message key='gallery.cove'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+  <img data-src="${ctx}/images/gallery-image-6170.png" alt="<fmt:message key='gallery.forage'/>"><%-- Ảnh trong kho: data-src = đường dẫn ảnh, alt = chú thích đã dịch --%>
+</div>
+
+<%-- Hiệu ứng #1: hai dây thừng trái và phải, khung ảnh do JS gắn vào khi chạy
+     Chỉ hiện ở màn hình ≥ 1648px; dây dài ra khi cuộn (fnb.js revealGallery dòng 1394) --%>
+<div class="fnb-gallery fnb-gallery--left" aria-hidden="true"><span class="fnb-rope"></span></div><%-- Khung dây bên trái (sợi dây .fnb-rope, ảnh do fnb.js gắn vào) --%>
+<div class="fnb-gallery fnb-gallery--right" aria-hidden="true"><span class="fnb-rope"></span></div><%-- Khung dây bên phải --%>

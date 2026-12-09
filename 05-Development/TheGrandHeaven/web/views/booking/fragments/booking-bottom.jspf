@@ -1,0 +1,38 @@
+<%-- Phần cuối dùng chung của wizard booking. --%>
+<%-- Footer cũ được giữ lại để tham khảo nhưng bị ẩn; footer chuẩn hồ sơ được include bên dưới. --%>
+<div style="display:none">
+<footer class="bk-footer">
+    <div class="bk-footer-top">
+        <div class="bk-footer-brand">
+            <span class="bk-footer-name">The Grand Haven</span>
+            <span class="bk-footer-tag">A secluded tropical retreat</span>
+            <div class="bk-social">
+                <a href="https://www.instagram.com/" aria-label="Instagram"><img src="${pageContext.request.contextPath}/images/vector-7046.svg" alt=""></a>
+                <a href="https://www.facebook.com/" aria-label="Facebook"><img src="${pageContext.request.contextPath}/images/vector-7049.svg" alt=""></a>
+                <a href="https://www.x.com/" aria-label="X"><img src="${pageContext.request.contextPath}/images/vector-7052.svg" alt=""></a>
+                <a href="https://www.youtube.com/" aria-label="YouTube"><img src="${pageContext.request.contextPath}/images/vector-7055.svg" alt=""></a>
+            </div>
+        </div>
+        <div class="bk-footer-contact">
+            <span class="bk-footer-heading">Find us</span>
+            <p><img src="${pageContext.request.contextPath}/images/vector-7062.svg" alt="">A secluded tropical shore &middot; Arrival details shared with confirmed guests</p>
+            <p><img src="${pageContext.request.contextPath}/images/vector-7066.svg" alt="">stay@thegrandhaven.com</p>
+            <p><img src="${pageContext.request.contextPath}/images/vector-7070.svg" alt="">+1 (888) 472-6836</p>
+            <p><img src="${pageContext.request.contextPath}/images/vector-7075.svg" alt="">Check-in: 3:00 PM</p>
+            <p><img src="${pageContext.request.contextPath}/images/vector-7079.svg" alt="">Check-out: 12:00 PM</p>
+        </div>
+    </div>
+    <div class="bk-footer-bottom">
+        <span>&copy; 2026 The Grand Haven. All rights reserved.</span>
+        <span class="bk-footer-links">
+            <span>FAQs</span><span>Privacy Policy</span><span>Terms of Stay</span><span>Cookie Preferences</span><span>Accessibility</span>
+        </span>
+        <span>&#9671;&nbsp; Secure, encrypted booking</span>
+    </div>
+</footer>
+</div>
+<%-- Nạp từ điển villa/gói để các ngăn chi tiết ở trang chọn villa và gói giá dùng lại cùng bản dịch. --%>
+<script src="${pageContext.request.contextPath}/assets/js/i18n-public.js?v=20261030-utf8-all"></script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n-packages.js?v=20261104-i18n-1"></script>
+<script src="${pageContext.request.contextPath}/assets/js/i18n-booking.js?v=20261112-i18n-2"></script>
+<%@ include file="../../fragments/profile-footer.jspf" %>

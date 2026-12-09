@@ -1,0 +1,291 @@
+/* Shared navigation for authenticated guest pages. */
+.top-nav,
+.signed-in-header-464,
+.top-navbar {
+  width: 100% !important;
+  height: 84px !important;
+  min-height: 84px !important;
+  max-height: 84px !important;
+  display: grid !important;
+  grid-template-columns: minmax(250px, 1fr) auto minmax(250px, 1fr) !important;
+  align-items: center !important;
+  padding: 0 64px !important;
+  margin: 0 !important;
+  background: #faf9f6 !important;
+  border: 0 !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  z-index: 1000 !important;
+}
+
+.top-nav > :first-child,
+.signed-in-header-464 > :first-child,
+.top-navbar > :first-child { justify-self: start !important; }
+
+.main-menu,
+.primary-links-468,
+.top-navbar .nav-links {
+  justify-self: center !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 32px !important;
+  height: 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  white-space: nowrap !important;
+}
+
+.main-menu a,
+.primary-links-468 a,
+.primary-links-468 span,
+.top-navbar .nav-links a {
+  color: #1b211d !important;
+  font: 400 16px/1 'Inter', sans-serif !important;
+  text-decoration: none !important;
+}
+
+.top-nav > .user-actions,
+.signed-in-header-464 > .guest-actions-474,
+.top-navbar > .user-actions {
+  justify-self: end !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 24px !important;
+  height: 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+
+.sub-nav,
+.guest-portal-links-483,
+.sub-navbar {
+  width: 100% !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 64px !important;
+  margin: 0 !important;
+  background: #ebe9e1 !important;
+  box-sizing: border-box !important;
+}
+
+.sub-nav-menu,
+.sub-nav-links {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 48px !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 56px !important;
+  white-space: nowrap !important;
+}
+
+.guest-portal-links-483 {
+  gap: 48px !important;
+  white-space: nowrap !important;
+}
+
+.sub-nav-menu li,
+.guest-portal-links-483 .nav-tab-item,
+.sub-nav-links li,
+.sub-nav-links a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 56px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #716C50 !important;
+  font: 400 14px/1 'Inter', sans-serif !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+
+.sub-nav-menu li a,
+.sub-nav-links li a {
+  color: inherit !important;
+  text-decoration: none !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+}
+
+.sub-nav-menu li.active,
+.sub-nav-menu li.active a,
+.guest-portal-links-483 .nav-tab-item.active,
+.guest-portal-links-483 .nav-tab-item.active span,
+.guest-portal-links-483 .nav-tab-item.active p span,
+.sub-nav-links a.active,
+.sub-nav-links li.active a {
+  color: #1B211D !important;
+  font-weight: 600 !important;
+}
+
+.sub-nav-menu li.active::after,
+.guest-portal-links-483 .nav-tab-item.active::after,
+.sub-nav-links a.active::after,
+.sub-nav-links li.active::after {
+  content: '' !important;
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 2px !important;
+  background: #716C50 !important;
+}
+
+@media (max-width: 1100px) {
+  .top-nav,
+  .signed-in-header-464,
+  .top-navbar { padding: 0 28px !important; grid-template-columns: 1fr auto 1fr !important; }
+  .main-menu,
+  .primary-links-468,
+  .top-navbar .nav-links { gap: 20px !important; }
+  .sub-nav,
+  .guest-portal-links-483,
+  .sub-navbar { justify-content: flex-start !important; padding: 0 28px !important; overflow-x: auto !important; }
+}
+
+/* Health pages use the same footer palette and proportions as the public site. */
+.unified-health-footer {
+  margin-top: 60px !important;
+  padding: 40px 80px 48px !important;
+  background: #716c50 !important;
+  color: #f6f3ec !important;
+}
+.unified-health-footer .footer-grid,
+.unified-health-footer .footer-bottom {
+  width: 100% !important;
+  max-width: none !important;
+}
+.unified-health-footer .footer-grid {
+  grid-template-columns: 290px 170px 220px minmax(260px, 1fr) !important;
+  gap: 56px !important;
+}
+.unified-health-footer .footer-legal-links { display:flex !important; gap:20px !important; align-items:center !important; }
+.unified-health-footer .site-legal-link { color: rgba(255,255,255,.62) !important; }
+
+@media (max-width: 900px) {
+  .unified-health-footer { padding: 36px 28px !important; }
+  .unified-health-footer .footer-grid { grid-template-columns: 1fr 1fr !important; gap:32px !important; }
+  .unified-health-footer .footer-bottom { align-items:flex-start !important; flex-direction:column !important; gap:20px !important; }
+  .unified-health-footer .footer-legal-links { flex-wrap:wrap !important; }
+}
+
+/* User Actions & Dropdown Navigation */
+.top-navbar .user-actions,
+.top-nav .user-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+}
+
+.notification-bell {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: #F6F3EC !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  position: relative !important;
+  cursor: pointer !important;
+  border: none !important;
+}
+
+.notification-dot {
+  width: 8px !important;
+  height: 8px !important;
+  background: #D97757 !important;
+  border-radius: 50% !important;
+  position: absolute !important;
+  top: 10px !important;
+  right: 12px !important;
+}
+
+.user-profile,
+.user-dropdown {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  position: relative !important;
+  padding: 8px 0 !important;
+  color: #1B211D !important;
+  user-select: none !important;
+}
+
+.user-profile::after,
+.user-dropdown::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 14px !important;
+  background: transparent !important;
+}
+
+.user-profile:hover .dropdown-menu,
+.user-profile.open .dropdown-menu,
+.user-dropdown:hover .dropdown-menu,
+.user-dropdown.open .dropdown-menu {
+  display: block !important;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute !important;
+  top: 100% !important;
+  right: 0 !important;
+  margin-top: 12px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #EBE9E1 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+  min-width: 220px !important;
+  z-index: 5000 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+.dropdown-menu a {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 12px 16px !important;
+  color: #1B211D !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: background 0.15s ease !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+.dropdown-menu a:hover {
+  background: #F6F3EC !important;
+}
+
+.dropdown-menu .dropdown-divider {
+  height: 1px !important;
+  background: #EBE9E1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+

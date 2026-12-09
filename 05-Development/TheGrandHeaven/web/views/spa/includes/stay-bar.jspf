@@ -1,0 +1,15 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Module 3: thanh "Đang đặt cho phòng …" + nút "Đổi gói". Chỉ hiện khi tài khoản có từ 2 phòng Checked-In.
+     Trang gọi đặt barStay (page hoặc spaCredit — có multiStay, villaNumber, packageName, bookingCode) và barTo (nơi quay
+     lại sau khi chọn lại phòng: schedule, services hoặc detail&amp;id=N). --%>
+<c:if test="${not empty barStay and barStay.multiStay}">
+  <div class="gh-staybar" role="note">
+    <p class="gh-staybar__text">
+      <span class="gh-staybar__label">${L['stays.current']}</span>
+      <strong>${L['stays.villaLabel']} <c:out value="${barStay.villaNumber}"/></strong>
+      <c:if test="${not empty barStay.packageName}"> · <c:out value="${barStay.packageName}"/></c:if>
+      <c:if test="${not empty barStay.bookingCode}"> · <span class="gh-staybar__code"><c:out value="${barStay.bookingCode}"/></span></c:if>
+    </p>
+    <a class="gh-btn gh-btn--outline gh-btn--sm" href="${ctx}/spa/stays?to=${barTo}">${L['stays.change']}</a>
+  </div>
+</c:if>

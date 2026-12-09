@@ -1,0 +1,124 @@
+<mxfile host="65bd71144e">
+    <diagram id="ad-module1-5-create-staff" name="AD - Module 1.5 Create Staff Account">
+        <mxGraphModel dx="900" dy="600" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="700" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="title" value="&lt;b&gt;BF-05 · Create Staff Account (UC03)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="20" width="900" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="pool" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B7A55B;strokeWidth=1.5;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="110" width="2054" height="495" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_admin" value="&lt;b&gt;System Manager&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#FFF9E0;strokeColor=#B7A55B;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="110" width="32" height="200" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_system" value="&lt;b&gt;System&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#FFF9E0;strokeColor=#B7A55B;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="310" width="32" height="295" as="geometry" />
+                </mxCell>
+                <mxCell id="lane_divider" value="" style="endArrow=none;html=1;strokeColor=#B7A55B;strokeWidth=1.5;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="20" y="310" as="sourcePoint" />
+                        <mxPoint x="2074" y="310" as="targetPoint" />
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="start" value="Start" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="90" y="188" width="44" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="a_open_add" value="Open Staff Management and Click Add New Staff" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="254" y="182" width="170" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="a_enter_details" value="Enter Staff Details (Name, Email, Phone)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="544" y="182" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_check_email" value="Check Email Uniqueness" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="544" y="361" width="160" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="d_email_used" value="Email Already Used?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="824" y="350" width="160" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="s_show_error" value="Show Email Already Exists Error" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="834" y="515" width="140" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="a_select_role" value="Select Role: Therapist, Chef or Receptionist" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1104" y="182" width="170" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_display_perms" value="Display Role Permissions Preview" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="1104" y="361" width="170" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="a_submit" value="Submit Form" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.2;fontSize=10;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1414" y="182" width="130" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_create" value="Create Account and Send Welcome Email" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="1394" y="361" width="170" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="s_rbac" value="Apply RBAC Permissions" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontSize=10;fontColor=#000000;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="1694" y="361" width="150" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="end" value="End" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="1964" y="371" width="70" height="36" as="geometry" />
+                </mxCell>
+                <mxCell id="e1" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="start" target="a_open_add" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="a_open_add" target="a_enter_details" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="a_enter_details" target="s_check_email" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="s_check_email" target="d_email_used" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" value="Yes – email exists" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_email_used" target="s_show_error" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e6" value="re-enter" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="s_show_error" target="a_enter_details" edge="1">
+                    <mxGeometry relative="1" as="geometry" x="0.04">
+                        <Array as="points"><mxPoint x="806" y="543" /><mxPoint x="806" y="210" /></Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e7" value="No – email is new" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="d_email_used" target="a_select_role" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"><mxPoint x="904" y="210" /></Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e8" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="a_select_role" target="s_display_perms" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e9" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="s_display_perms" target="a_submit" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"><mxPoint x="1300" y="389" /><mxPoint x="1300" y="210" /></Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e10" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="a_submit" target="s_create" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e11" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="s_create" target="s_rbac" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e12" value="staff created" style="rounded=0;html=1;endArrow=classic;endFill=1;endSize=6;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="s_rbac" target="end" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

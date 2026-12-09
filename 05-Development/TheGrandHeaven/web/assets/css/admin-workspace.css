@@ -1,0 +1,64 @@
+/* Keep the Admin shell fixed; operational pages scroll inside their own viewport. */
+.sidebar > .sidebar-nav > li > a,
+.sidebar > .sidebar-nav > li > button.sidebar-menu-toggle { box-sizing: border-box; display: flex; align-items: center; width: 100%; min-height: 39px; margin-bottom: 2px; padding: 10px 12px; font-family: 'Inter', Arial, sans-serif; font-size: 13px; font-weight: 500; line-height: 19px; color: #fff; }
+.sidebar > .sidebar-nav > li > a.active,
+.sidebar > .sidebar-nav > li > button.sidebar-menu-toggle.active { font-weight: 600; }
+.sidebar .sidebar-subnav { display: none; list-style: none; margin: 3px 0 10px 14px; padding: 0 0 0 12px; border-left: 1px solid rgba(255, 255, 255, 0.149); }
+.sidebar .sidebar-subnav.is-open { display: block; }
+.sidebar .sidebar-subnav a { display: flex; align-items: center; justify-content: flex-start; box-sizing: border-box; width: 100%; min-height: 34px; padding: 8px 12px; font-size: 12.5px; line-height: 18px; text-decoration: none; color: rgba(255, 255, 255, 0.702); border-radius: 5px; }
+.sidebar .sidebar-subnav a.active { background: rgba(255, 255, 255, 0.078); color: #fff; }
+.sidebar .sidebar-menu-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; box-sizing: border-box; min-height: 39px; padding: 10px 12px; margin-bottom: 2px; border: 0; border-radius: 6px; background: transparent; color: rgba(255, 255, 255, 0.651); font-family: 'Inter', Arial, sans-serif; font-size: 13px; font-weight: 500; line-height: 19px; text-align: left; cursor: pointer; }
+.sidebar .sidebar-menu-toggle:hover { background-color: var(--sidebar-hover); color: #fff; }
+.sidebar .sidebar-menu-toggle::after { content: ''; width: 6px; height: 6px; flex: 0 0 6px; margin-left: auto; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: .5; }
+.sidebar .sidebar-menu-toggle.is-expanded::after { transform: rotate(225deg); }
+/* Use one CSS arrow for both generated and server-rendered menu buttons. */
+.sidebar .sidebar-menu-toggle .expand-arrow { display: none; }
+.sidebar .sidebar-menu-toggle.active { color: #fff; }
+body.admin-workspace-active { overflow: hidden; }
+body.admin-workspace-active #staffOpsFrame:not(.is-current) { opacity: 0; }
+body.admin-workspace-active > .main-content {
+  height: 100vh !important; min-height: 0 !important; overflow: hidden !important;
+}
+body.admin-workspace-active > .main-content > .topbar { flex: 0 0 52px; }
+body.admin-workspace-active > .main-content > main.page-main {
+  position: relative; display: block !important; flex: 1 1 0 !important;
+  width: 100% !important; max-width: none !important; height: auto !important;
+  min-height: 0 !important; padding: 0 !important;
+  margin: 0 !important; overflow: hidden !important;
+}
+.admin-workspace-host {
+  position: absolute !important; top: 0; right: 0; bottom: 0; left: 0; width: 100% !important;
+  height: 100% !important; min-height: 0 !important;
+  overflow: hidden !important; background: #f5f4ef;
+}
+.admin-workspace-host > iframe.admin-workspace-frame {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: block; width: 100% !important;
+  height: 100% !important; min-height: 0 !important;
+  border: 0; opacity: 0; pointer-events: none; background: #f5f4ef;
+}
+.admin-workspace-host > iframe.admin-workspace-frame.is-current { opacity: 1; pointer-events: auto; }
+.admin-workspace-host.is-busy > iframe.is-current { pointer-events: none; }
+.admin-workspace-progress {
+  position: absolute; z-index: 5; top: 0; left: 0; right: 0;
+  height: 3px; overflow: hidden; pointer-events: none;
+}
+.admin-workspace-host.is-busy .admin-workspace-progress::before {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 35%; background: #a87946;
+  animation: admin-workspace-progress 1s ease-in-out infinite;
+}
+.admin-workspace-status {
+  position: absolute; z-index: 6; top: 16px; right: 20px; width: 420px; max-width: 90%; box-sizing: border-box;
+  padding: 10px 16px; border: 1px solid #ded8cc; border-radius: 8px;
+  background: #fff; color: #4a5148; box-shadow: 0 3px 16px rgba(0, 0, 0, 0.051);
+  font: 400 13px/1.5 'Inter',sans-serif;
+}
+.admin-workspace-status[hidden] { display: none; }
+@keyframes admin-workspace-progress { from { transform: translateX(-100%); } to { transform: translateX(390%); } }
+@media (prefers-reduced-motion: reduce) { .admin-workspace-host.is-busy .admin-workspace-progress::before { animation: none; width: 100%; } }
+
+/* The server marks Spa Therapist pages .is-therapist-operations; an older rule (!important) then collapsed the frame holder to 0px high,
+   so a browser reload showed a blank page. Keep the holder filling the viewport like every other Admin workspace. */
+body.admin-workspace-active > .main-content.is-therapist-operations > main.page-main.is-therapist-operations {
+  display: block !important; flex: 1 1 0 !important; block-size: auto !important; height: auto !important;
+  min-block-size: 0 !important; min-height: 0 !important; overflow: hidden !important;
+}

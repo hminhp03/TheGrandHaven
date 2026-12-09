@@ -1,0 +1,15 @@
+<%@ page pageEncoding="UTF-8" %><%-- Khai báo mã hoá UTF-8 --%>
+<%-- Module 4 · ghi chú nhãn chế độ ăn, đặt ở đầu thực đơn để khách hiểu ngay trước khi chọn món. --%>
+<div class="fnb-dietkey" role="note"><%-- Khung chú thích ký hiệu chế độ ăn --%>
+  <span class="fnb-dietkey__icon" aria-hidden="true">i</span><%-- Biểu tượng i --%>
+  <div class="fnb-dietkey__body"><%-- Nội dung --%>
+    <div class="fnb-dietkey__row"><%-- Hàng ký hiệu --%>
+      <span class="fnb-dietkey__label"><fmt:message key="chef.diet"/><%-- VI: Chế độ ăn --%></span>
+      <span class="fnb-tag fnb-tag--plant"><fmt:message key="chef.diet.vegetarian"/><%-- VI: Ăn chay --%></span>
+      <span class="fnb-tag fnb-tag--plant"><fmt:message key="chef.diet.vegan"/><%-- VI: Thuần chay --%></span>
+      <span class="fnb-tag"><fmt:message key="chef.diet.dairy-free"/><%-- VI: Không sữa --%></span>
+      <span class="fnb-tag"><fmt:message key="chef.diet.gluten-free"/><%-- VI: Không gluten --%></span>
+    </div>
+    <p class="fnb-dietkey__note"><fmt:message key="legend.disclaimer"/><%-- VI: Nhãn chỉ mô tả nguyên liệu, không đảm bảo an toàn tuyệt đối cho người dị ứng. --%></p>
+  </div>
+</div>

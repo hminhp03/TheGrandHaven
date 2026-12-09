@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net">
+    <diagram id="uc-receptionist-v3" name="UC - Receptionist v3">
+        <mxGraphModel dx="1261" dy="527" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1032" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="boundary" value="&lt;b&gt;The Grand Haven System&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#333333;strokeWidth=2;fillColor=none;verticalAlign=top;spacingTop=6;fontSize=13;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="100" width="780" height="812" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_login" value="Log In System" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="150" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_logout" value="Securely Log Out" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="240" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_view_expected_arrivals" value="View Expected Arrivals" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="330" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_perform_check_in" value="Check In Guest" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="420" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_manage_villa_status" value="Manage Villa Status" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="510" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_generate_consolidated_invoice" value="Generate Consolidated Invoice" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="600" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_book_extra_spa_service" value="Book Extra Spa Service" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="690" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_check_out_guest" value="Check Out Guest" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="780" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_collect_residence_declaration_data" value="Collect Residence Declaration&lt;br&gt;Data (All Occupants)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1E88E5;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="420" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_validate_unpaid_orders" value="Validate Unpaid Orders" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1E88E5;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="600" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_find_available_spa_slot" value="Find Available Spa Slot" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1E88E5;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="672" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_post_charge_to_guest_folio" value="Post Charge to Guest Folio" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#F57C00;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="744" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="uc_process_payment" value="Process Payment" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1E88E5;strokeWidth=1.5;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="816" width="210" height="56" as="geometry" />
+                </mxCell>
+                <mxCell id="receptionist" value="Receptionist" style="labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=4;shape=umlActor;html=1;outlineConnect=0;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" parent="1" vertex="1">
+                    <mxGeometry x="75" y="463" width="30" height="60" as="geometry" />
+                </mxCell>
+                <mxCell id="e01" value="Payment Gateway&lt;br&gt;(VNPay)" style="labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=4;shape=umlActor;html=1;outlineConnect=0;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" parent="1" vertex="1">
+                    <mxGeometry x="1145" y="814" width="30" height="60" as="geometry" />
+                </mxCell>
+                <mxCell id="as1" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="receptionist" target="uc_login" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="as2" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="receptionist" target="uc_logout" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="as3" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="receptionist" target="uc_view_expected_arrivals" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="as4" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="receptionist" target="uc_perform_check_in" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="as5" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="receptionist" target="uc_manage_villa_status" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="as6" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="receptionist" target="uc_generate_consolidated_invoice" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="as7" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="receptionist" target="uc_book_extra_spa_service" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="as8" style="entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="receptionist" target="uc_check_out_guest" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="as9" style="entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;html=1;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" parent="1" source="e01" target="uc_process_payment" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="in10" value="«include»" style="exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#1565C0;strokeWidth=1.3;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;fontColor=#1565C0;" parent="1" source="uc_perform_check_in" target="uc_collect_residence_declaration_data" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="in11" value="«include»" style="exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#1565C0;strokeWidth=1.3;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;fontColor=#1565C0;" parent="1" source="uc_generate_consolidated_invoice" target="uc_validate_unpaid_orders" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="in12" value="«include»" style="exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#1565C0;strokeWidth=1.3;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;fontColor=#1565C0;" parent="1" source="uc_book_extra_spa_service" target="uc_find_available_spa_slot" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="ex13" value="«extend»" style="exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#E65100;strokeWidth=1.3;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;fontColor=#E65100;" parent="1" source="uc_post_charge_to_guest_folio" target="uc_book_extra_spa_service" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="in15" value="«include»" style="exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#1565C0;strokeWidth=1.3;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;fontColor=#1565C0;" parent="1" source="uc_check_out_guest" target="uc_process_payment" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
